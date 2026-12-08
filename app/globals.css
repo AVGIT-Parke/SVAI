@@ -379,3 +379,8 @@ body.stud{overflow:hidden}
 @media print{.fcard.roll{animation:none}.private,.stepname{color:#7a5a10!important;background:none!important}.sthead small,.pwrules{color:#333!important}}
 .codebox .btn{white-space:nowrap;flex:none;min-width:96px;justify-content:center}.codebox .pinnote{max-width:190px;word-break:break-word}
 @media print{.stepdots i{color:#081030!important;box-shadow:inset 0 0 0 1px #c9a64a!important;background:#fff!important}.stepdots i.now{background:#d4af37!important}.stepdots i.ok{background:#dff3e5!important;box-shadow:inset 0 0 0 1px #2fae4f!important}.sidehelp li.ok:before{color:#1d7a38}}
+.codebox .pin{gap:5px}.codebox .pin input{width:31px;height:38px;font-size:18px}
+.codenote{margin:8px 0 0;font-size:13px;color:#8d93b5}
+@media print{.codenote{color:#333!important}}
+@media (max-width:1240px){.reg>*{min-width:0}.codebox{gap:12px}.codebox .pin{gap:3px}.codebox .pin input{width:22px;height:34px;font-size:15px}.codebox .btn{min-width:0;padding:0 12px}}
+.stepname{white-space:nowrap}

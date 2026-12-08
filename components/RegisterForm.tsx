@@ -8,7 +8,7 @@ import Arrow from './Arrow';
 
 const LEAD = [
   'Enter the PIN from your SVAI invitation email, your school name and your name.',
-  'Your PIN is accepted. From here on, this is your private space.',
+  'Your PIN is accepted. Let’s verify your email and telephone number.',
   'Last step: set up how you will log in.',
   'Welcome to Silicon Valley AI.',
 ];
@@ -17,10 +17,10 @@ const NAMES = ['One', 'Two', 'Three'];
 export default function RegisterForm() {
   const [step, setStep] = useState(0); // number of steps complete
   const [pin, setPin] = useState(['4', '8', '2', '7', '1', '9']);
-  const [code, setCode] = useState(['', '', '', '', '', '']);
+  const [code, setCode] = useState(['', '', '', '', '', '']), [tcode, setTcode] = useState(['', '', '', '', '', '']);
   const [msg, setMsg] = useState(''), [sentCode, setSentCode] = useState(false);
   const [email, setEmail] = useState(''), [pw, setPw] = useState(''), [show, setShow] = useState(false);
-  const pins = useRef<(HTMLInputElement | null)[]>([]), codes = useRef<(HTMLInputElement | null)[]>([]);
+  const pins = useRef<(HTMLInputElement | null)[]>([]), codes = useRef<(HTMLInputElement | null)[]>([]), tcodes = useRef<(HTMLInputElement | null)[]>([]);
   const school = useRef<HTMLInputElement>(null), pname = useRef<HTMLInputElement>(null);
   const aff = useRef<HTMLInputElement>(null), affd = useRef<HTMLInputElement>(null), phone = useRef<HTMLInputElement>(null);
   const agree = useRef<HTMLInputElement>(null);
@@ -48,6 +48,7 @@ export default function RegisterForm() {
     e.preventDefault();
     if (!sentCode) return sendCode();
     if (code.some(x => !x)) return setMsg('Please type the 6-digit code from your email.');
+    if (tcode.some(x => !x)) return setMsg('Please type the 6-digit code from the text message.');
     setStep(2);
   };
   const rules = [
@@ -101,7 +102,7 @@ export default function RegisterForm() {
         {step === 1 && (
           <form onSubmit={step2} noValidate>
             <Private />
-            <h3 className="sthead">Step Two<small>Your CBSE affiliation and how to reach you. We will email you a code to check your email.</small></h3>
+            <h3 className="sthead">Step Two<small>Your CBSE affiliation and how to reach you. We send one code to your email and one by text message to your phone.</small></h3>
             <div className="fgrid">
               <label className="f"><span>CBSE affiliation number <span className="hi">सीबीएसई संबद्धता संख्या</span></span><input ref={aff} name="aff" placeholder="830XXXX" /></label>
               <label className="f"><span>Date of affiliation <span className="hi">संबद्धता की तिथि</span></span><input ref={affd} name="affd" placeholder="DD / MM / YYYY" /></label>
@@ -109,13 +110,16 @@ export default function RegisterForm() {
               <label className="f"><span>Principal email <span className="hi">ईमेल</span></span><input type="email" name="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="principal@school.edu.in" /></label>
             </div>
             <div className={'codebox' + (sentCode ? ' on' : '')}>
-              <button type="button" className="btn line small" onClick={sendCode}>{sentCode ? 'Send again' : 'Submit'}</button>
-              <div className="f"><span>Verification code <span className="hi">सत्यापन कोड</span></span>
-                <div className="pin">{code.map((v, i) => <input key={i} ref={el => { codes.current[i] = el; }} disabled={!sentCode} maxLength={2} inputMode="numeric" aria-label={'Code digit ' + (i + 1)} value={v} onChange={e => digit(code, setCode, codes, i, e.target.value)} />)}</div>
+              <button type="button" className="btn line small" onClick={sendCode}>{sentCode ? 'Send again' : 'Send codes'}</button>
+              <div className="f"><span>Email code <span className="hi">ईमेल कोड</span></span>
+                <div className="pin">{code.map((v, i) => <input key={i} ref={el => { codes.current[i] = el; }} disabled={!sentCode} maxLength={2} inputMode="numeric" aria-label={'Email code digit ' + (i + 1)} value={v} onChange={e => digit(code, setCode, codes, i, e.target.value)} />)}</div>
               </div>
-              <div className="pinnote">{sentCode ? 'Code sent to ' + email + '. Type it here.' : 'Press Submit. We email you a code to type here.'}</div>
+              <div className="f"><span>Text message code <span className="hi">एसएमएस कोड</span></span>
+                <div className="pin">{tcode.map((v, i) => <input key={i} ref={el => { tcodes.current[i] = el; }} disabled={!sentCode} maxLength={2} inputMode="numeric" aria-label={'Text code digit ' + (i + 1)} value={v} onChange={e => digit(tcode, setTcode, tcodes, i, e.target.value)} />)}</div>
+              </div>
             </div>
-            <Footer n={1} label="Check my code" hi="कोड जाँचें" />
+            <p className="codenote">{sentCode ? 'Codes sent to ' + email + ' and by text to your phone. Type them here.' : 'Press Send codes. Then type the code from your email and the code from the text message.'}</p>
+            <Footer n={1} label="Submit verification codes" hi="कोड जमा करें" />
           </form>
         )}
 
