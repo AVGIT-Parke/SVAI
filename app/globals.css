@@ -352,3 +352,30 @@ body.stud{overflow:hidden}
  .lane li,.days i{opacity:1!important;transform:none!important}
  .scroll{max-height:none!important;overflow:visible!important}
 }
+/* ---- SV-01 in three steps (12-08) ---- */
+.sthead{font-size:24px;margin:2px 0 14px}.sthead small{display:block;font:14px system-ui,"Segoe UI",sans-serif;color:var(--soft);margin-top:4px;letter-spacing:0;line-height:1.4}
+.fgrid.one{grid-template-columns:1fr;gap:14px!important}
+.stepname{font:600 16px var(--mf),serif;letter-spacing:.06em;color:var(--gold2);margin-right:auto}
+.fcard.roll{animation:roll .75s cubic-bezier(.2,.7,.3,1) both}
+@keyframes roll{from{opacity:0;transform:translateX(70px)}to{opacity:1;transform:none}}
+.private{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--gold2);background:rgba(212,175,55,.12);border-radius:20px;padding:4px 12px 4px 9px;margin:4px 0 8px}
+.private svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
+.codebox{display:flex;align-items:flex-end;gap:18px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(212,175,55,.18)}
+.codebox .pin input{height:40px}.codebox .pin input:disabled{opacity:.35}
+.codebox .btn{margin-bottom:2px}.codebox .pinnote{margin-bottom:6px}
+.f input.ro{color:var(--gold2);background:rgba(212,175,55,.07)}
+.pwrules{list-style:none;display:flex;gap:22px;margin:12px 0 0;padding:0;font-size:13.5px;color:#8d93b5}
+.pwrules li:before{content:"○";margin-right:6px}.pwrules li.ok{color:#7fd69a}.pwrules li.ok:before{content:"✓"}
+.done.on{display:block;padding:20px 10px 24px}.done.on .private{margin-bottom:18px}
+.stepdots{display:flex;gap:10px;margin:0 0 22px}
+.stepdots i{font:600 14px var(--mf),serif;font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--gold2);box-shadow:inset 0 0 0 1px var(--gold)}
+.stepdots i.now{background:var(--gold);color:#0a1033}.stepdots i.ok{background:rgba(47,174,79,.25);box-shadow:inset 0 0 0 1px #2fae4f;color:#bff0cc}
+.sidehelp li span{display:block;margin-top:4px;color:#c9cde3}
+.sidehelp li.next{opacity:.55}
+.sidehelp li.now b{color:var(--gold2)}
+.sidehelp li.ok:before{content:"✓";background:rgba(47,174,79,.3);box-shadow:inset 0 0 0 1px #2fae4f;color:#bff0cc}
+.sidehelp li.ok b{color:#9fe0b2}
+.sidedone{margin:4px 0 0;padding-top:12px;border-top:1px solid rgba(212,175,55,.35);font-size:14px;color:var(--gold2)}
+@media print{.fcard.roll{animation:none}.private,.stepname{color:#7a5a10!important;background:none!important}.sthead small,.pwrules{color:#333!important}}
+.codebox .btn{white-space:nowrap;flex:none;min-width:96px;justify-content:center}.codebox .pinnote{max-width:190px;word-break:break-word}
+@media print{.stepdots i{color:#081030!important;box-shadow:inset 0 0 0 1px #c9a64a!important;background:#fff!important}.stepdots i.now{background:#d4af37!important}.stepdots i.ok{background:#dff3e5!important;box-shadow:inset 0 0 0 1px #2fae4f!important}.sidehelp li.ok:before{color:#1d7a38}}

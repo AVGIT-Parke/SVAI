@@ -3,6 +3,7 @@
    left menu with the 3D edge, free-floating links top right, splash SV-000, click flash. */
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import RegSideHelp from './RegSideHelp';
 import { useCallback, useEffect, useRef } from 'react';
 
 const MENU = [
@@ -72,14 +73,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
             <Link key={m.href} href={m.href} className={active === m.href ? 'on' : undefined} data-p={m.href === '/register-your-school' ? 'register' : undefined} aria-current={active === m.href ? 'page' : undefined}>{m.label}</Link>
           ))}
         </nav>
-        <div className="sidehelp" aria-label="How to fill in this page">
-          <h4>How to fill in this page</h4>
-          <ol>
-            <li><b>Your PIN.</b> You will receive a PIN from SVAI to use. It is in your invitation email.</li>
-            <li><b>Email check.</b> When you send this form, we will verify your email with a code.</li>
-            <li><b>Your log in.</b> Your email is your username. Please create a unique password.</li>
-          </ol>
-        </div>
+        {onForm && <RegSideHelp />}
       </aside>
 
       <Link className="btn gold small tophome" href="/">Home</Link>
