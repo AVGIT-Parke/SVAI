@@ -25,6 +25,18 @@ export default function RegisterForm() {
   const aff = useRef<HTMLInputElement>(null), affd = useRef<HTMLInputElement>(null), phone = useRef<HTMLInputElement>(null);
   const agree = useRef<HTMLInputElement>(null);
 
+  /* Contact (top right) lines up with the right edge of the form box */
+  const regRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const c = document.querySelector<HTMLElement>('.corner');
+    const fit = () => { // layout position, ignoring the slide-in animation
+      let el = regRef.current as HTMLElement | null; if (!c || !el) return; const w = el.offsetWidth; let x = 0;
+      while (el) { x += el.offsetLeft; el = el.offsetParent as HTMLElement | null; }
+      c.style.right = Math.max(0, document.documentElement.clientWidth - (x + w)) + 'px';
+    };
+    fit(); const t = setTimeout(fit, 400); addEventListener('resize', fit);
+    return () => { clearTimeout(t); removeEventListener('resize', fit); if (c) c.style.right = ''; };
+  }, []);
   useEffect(() => { dispatchEvent(new CustomEvent('svai-regstep', { detail: step })); setMsg(''); }, [step]);
 
   const digit = (arr: string[], set: (a: string[]) => void, refs: typeof pins, i: number, v: string) => {
@@ -73,7 +85,7 @@ export default function RegisterForm() {
   const Private = () => <div className="private"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>Private: only you can see this page</div>;
 
   return (
-    <div className="reg">
+    <div className="reg" ref={regRef}>
       <div>
         <h2>Register your <em>school</em> here<span className="hi" style={{ fontSize: 22, marginTop: 8 }}>अपने विद्यालय का पंजीकरण यहाँ करें</span></h2>
         <p className="lead">{LEAD[step]}</p>
@@ -143,7 +155,7 @@ export default function RegisterForm() {
             <div className="seal"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></div>
             <h3>Thank you for registering</h3>
             <p>Step Three is complete. Your school is registered and you are now logged in.</p>
-            <p>Next time, log in with your email <b>{email}</b> and your password.</p>
+            <p>Next time, log in with your email <b>{email}</b> and your password on the main site page.</p>
             <p className="hi" style={{ fontSize: 14 }}>पंजीकरण के लिए धन्यवाद। आपका विद्यालय पंजीकृत हो गया है और आप अब लॉग इन हैं।</p>
             <p style={{ marginTop: 22 }}><Link className="btn gold" href="/principal">Enter school dashboard <Arrow /></Link></p>
           </div>

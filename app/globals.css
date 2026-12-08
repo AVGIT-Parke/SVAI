@@ -384,3 +384,4 @@ body.stud{overflow:hidden}
 @media print{.codenote{color:#333!important}}
 @media (max-width:1240px){.reg>*{min-width:0}.codebox{gap:12px}.codebox .pin{gap:3px}.codebox .pin input{width:22px;height:34px;font-size:15px}.codebox .btn{min-width:0;padding:0 12px}}
 .stepname{white-space:nowrap}
+body.onform .corner a:last-child{padding-right:0;margin-right:0}
