@@ -349,4 +349,6 @@ body.stud{overflow:hidden}
  .days i{background:#d4af37!important}
  .whobar .who,.stud-top .where,.corner a{color:#081030!important}
  .stud-top{border-bottom:2px solid #d4af37}
+ .lane li,.days i{opacity:1!important;transform:none!important}
+ .scroll{max-height:none!important;overflow:visible!important}
 }
