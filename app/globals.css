@@ -394,3 +394,53 @@ body.onform .corner a:last-child{padding-right:0;margin-right:0}
 .codebox .again:hover{filter:brightness(1.1)}
 @media (max-width:1240px){.codebox .again{font-size:11px;padding:3px 7px}}
 @media print{.codebox .again{background:#fff!important;border:1px solid #c9a64a!important;color:#081030!important}}
+/* ---- PRIN-20 dashboard v4 (12-08) ---- */
+.track{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.tk{position:relative;background:linear-gradient(180deg,rgba(20,30,78,.72),rgba(10,18,56,.72));border-radius:10px;padding:12px 14px 12px;box-shadow:inset 0 0 0 1px rgba(212,175,55,.3);display:flex;flex-direction:column;min-height:206px}
+.tk .n{font:600 12px var(--mf),serif;color:var(--gold2);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--gold);margin-bottom:6px}
+.tk h3{font-size:17px;line-height:1.2;margin:0 0 6px;min-height:41px}
+.tk .big{margin:0;color:var(--soft);font-size:13px}.tk .big b{font:400 30px Georgia,serif;color:var(--ivory);margin-right:4px}
+.bar{height:6px;border-radius:3px;background:rgba(255,255,255,.1);margin:6px 0 8px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--saf),var(--gold2))}
+.tk.ok .bar i{background:var(--grn)}.tk.ok{box-shadow:inset 0 0 0 1px rgba(47,174,79,.6)}
+.tk.ok:after{content:"";position:absolute;right:12px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--grn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.tk.wait{opacity:.7}
+.tnote{margin:0 0 10px;color:#b9bdd6;font-size:13px;line-height:1.35}
+.tk .btn{margin-top:auto;align-self:flex-start}
+.dash2{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+.todo{margin:0;padding-left:20px;font-size:14.5px;line-height:1.75}.todo a{color:var(--ivory);text-decoration:none;border-bottom:1px dotted rgba(212,175,55,.6)}.todo a:hover{color:var(--gold2)}
+.kdates{list-style:none;margin:0;padding:0;font-size:14px}
+.kdates li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid rgba(212,175,55,.12);color:var(--soft)}
+.kdates li b{color:var(--ivory);font-weight:600}.kdates li.now b{color:#ffb98a}.kdates li.gold b{color:var(--gold2)}
+@media (max-width:1240px){.track{grid-template-columns:repeat(3,minmax(0,1fr))}.tk{min-height:0}.tk h3{min-height:0}.dash2{grid-template-columns:1fr 1fr}.todo{font-size:13.5px;line-height:1.6}}
+/* ---- PRIN-21 student spreadsheet (12-08) ---- */
+.sgrid{display:flex;flex-direction:column;height:calc(100vh - 80px);min-height:500px}
+.sghead{display:flex;align-items:flex-end;gap:22px}.sghead>div:first-child{margin-right:auto}.sghead .welcome{margin-bottom:10px}
+.sgcount{text-align:center;padding:0 0 12px}.sgcount b{display:block;font:400 30px Georgia,serif;color:var(--ivory);line-height:1}.sgcount b.red{color:#ff9b85}.sgcount span{font-size:12.5px;color:var(--soft)}
+.sgtools{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.tabs{display:flex;gap:4px;margin-right:auto;flex-wrap:wrap}
+.tabs button{border:0;background:rgba(255,255,255,.05);color:var(--soft);font:600 12.5px system-ui,sans-serif;padding:6px 10px;border-radius:4px;cursor:pointer}
+.tabs button.on{background:var(--gold);color:#0a1033}
+.find{height:30px;width:170px;border:0;border-radius:4px;background:rgba(4,9,32,.75);box-shadow:inset 0 0 0 1px rgba(160,172,220,.28);color:var(--ivory);padding:0 10px;font:13px system-ui,sans-serif}
+.sgwrap{flex:1;min-height:0;overflow:auto;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(212,175,55,.3);background:rgba(4,9,32,.5)}
+.sg{width:100%;border-collapse:collapse;font-size:13.5px}
+.sg th{position:sticky;top:0;z-index:1;background:#0d1745;text-align:left;font:600 11.5px var(--mf),serif;letter-spacing:.04em;color:var(--gold2);padding:7px 6px;border-bottom:1px solid rgba(212,175,55,.5)}
+.sg td{padding:0;border-bottom:1px solid rgba(212,175,55,.1);border-right:1px solid rgba(255,255,255,.04);height:28px}
+.sg td input,.sg td select{width:100%;box-sizing:border-box;height:27px;border:0;background:transparent;color:var(--ivory);font:13.5px system-ui,sans-serif;padding:0 6px;outline:none}
+.sg td select{color:#cfd3ea;background:transparent}.sg td select option{background:#0d1745}
+.sg td input:focus,.sg td select:focus{background:rgba(212,175,55,.12);box-shadow:inset 0 0 0 1.5px var(--gold2)}
+.sg td.err{background:rgba(255,90,70,.22)}.sg tr.bad td.rn{color:#ff9b85;font-weight:700}
+.sg .rn{width:36px;text-align:right;padding:0 8px 0 0;color:#7d83a8;font-size:12px}
+.sg td.auto{padding:0 6px;color:#9aa0c3;font-size:12.5px;white-space:nowrap}
+.sg .x button{border:0;background:none;color:#7d83a8;font-size:17px;cursor:pointer;padding:0 8px}.sg .x button:hover{color:#ff9b85}
+.mini2{border:0;border-radius:3px;background:rgba(212,175,55,.2);color:var(--gold2);font:600 11.5px system-ui,sans-serif;padding:2px 8px;cursor:pointer}
+.sgfoot{display:flex;align-items:center;gap:16px;padding-top:10px}.sgfoot .agree{margin:0 auto 0 0}
+.sentnote{color:#9fe0b2;font-weight:600}
+@media print{.sgrid{height:auto}.sgwrap{overflow:visible;background:#fff!important}.sg td input,.sg td select,.sg td.auto,.sg .rn{color:#081030!important}.sg th{background:#fff!important;color:#9a7414!important}.tabs button,.find,.sgtools .btn,.sg .x,.mini2{display:none}.tk,.tk .big b,.todo a,.kdates b,.sgcount b{color:#081030!important}.tk{background:#fff!important;border:1px solid #c9a64a!important}}
+.anote{top:10px;bottom:auto!important;right:auto!important;left:50%;transform:translateX(-50%)}
+#prin-20{padding-top:62px;padding-bottom:12px}#prin-20 .in{margin:0 auto}#prin-20 h2{font-size:40px}#prin-20 .welcome{margin-bottom:14px;font-size:16px}
+.tk{min-height:186px;padding:11px 12px}.tk .btn{white-space:nowrap}
+.kdates li{padding:3px 0}.dash2 .box{padding:8px 14px}
+.sgbtns{display:flex;gap:8px;margin:0 0 10px}.sghead .welcome{margin-bottom:6px}
+#prin-21{padding-top:62px;padding-bottom:12px}#prin-21 .in{margin:0 auto}#prin-21 h2{font-size:40px}
+@media (max-width:1240px){.sg th{width:auto!important}.sg td select{min-width:150px}.sg td.auto{font-size:11.5px;padding:0 4px}.sgfoot .btn{white-space:nowrap}.sgfoot .agree{font-size:13px}.sghead .sgcount span{font-size:11.5px}}
+.sg td.err{background:rgba(255,90,70,.38);box-shadow:inset 0 0 0 1px rgba(255,140,120,.8)}

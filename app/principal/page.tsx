@@ -2,28 +2,58 @@ import Link from 'next/link';
 import Panel from '@/components/Panel';
 import Arrow from '@/components/Arrow';
 
-/* PRIN-20 School Dashboard (sample data: steps 1 and 2 done, invoice sent, not yet paid) */
+/* PRIN-20 School Dashboard v4 (12-08): follows every job the principal has before test day.
+   Sample data: 186 of 200 students entered, 3 of 4 teachers registered, list not yet sent to SVAI. */
+const TRACK = [
+  { n: '1', t: 'Students entered', big: '186', of: 'of 200', pct: 93, note: '3 rows need fixing', href: '/principal/students', go: 'Students', state: 'now' },
+  { n: '2', t: 'Teachers registered', big: '3', of: 'of 4', pct: 75, note: 'Mr. Suresh Menon has not registered yet', href: '/principal/teachers', go: 'Teachers', state: 'now' },
+  { n: '3', t: 'Test dates set', big: '5', of: 'sessions', pct: 100, note: '14 and 15 January · 200 seats', href: '/principal/test-dates', go: 'Test dates', state: 'ok' },
+  { n: '4', t: 'Students in a test slot', big: '172', of: 'of 186', pct: 92, note: '14 students have no time slot yet', href: '/principal/students', go: 'Slots', state: 'now' },
+  { n: '5', t: 'PIN slips handed out', big: '120', of: 'of 186', pct: 65, note: 'Print the rest from Students', href: '/principal/students', go: 'Slips', state: 'now' },
+  { n: '6', t: 'Payment', big: '—', of: '', pct: 0, note: 'SVAI emails your payment link when you send the full list', href: '/principal/invoice', go: 'Invoice', state: 'wait' },
+];
+const TODO = [
+  ['Fix 3 student rows (shown in red)', '/principal/students'],
+  ['Enter the last 14 students', '/principal/students'],
+  ['Remind Mr. Suresh Menon to register', '/principal/teachers'],
+  ['Put 14 students in a test slot', '/principal/students'],
+  ['Tick parent consent, then send the full list to SVAI', '/principal/students'],
+];
+const DATES = [
+  ['Send full student list', 'by 20 December', 'now'],
+  ['Pay SVAI (payment link)', 'by 5 January', ''],
+  ['Practice log in on school computers', '6 January', ''],
+  ['Testing season opens', '10 January', ''],
+  ['Your test days', '14 and 15 January', 'gold'],
+  ['Results to you (held by SVAI)', 'from 24 hours after', ''],
+];
+
 export default function PrincipalDashboard() {
   return (
     <Panel id="prin-20" inner="area">
       <h2>School <em>dashboard</em></h2>
-      <p className="welcome">Your invoice has been emailed. Test times are confirmed when payment arrives.</p>
-      <div className="steps4">
-        <div className="sbox ok"><span className="n">Step 1</span><h3>Enter students</h3><p>120 students entered, Classes 9 and 10.</p><Link className="btn line mini" href="/principal/students">Students <Arrow /></Link></div>
-        <div className="sbox ok"><span className="n">Step 2</span><h3>Set test dates</h3><p>3 time slots on 14 January 2027.</p><Link className="btn line mini" href="/principal/test-dates">Test dates <Arrow /></Link></div>
-        <div className="sbox now"><span className="n">Step 3</span><h3>Invoice</h3><p>Sent 8 December 2026.<br />Not paid yet. Final date 5 January.</p><Link className="btn gold mini" href="/principal/invoice">See invoice <Arrow /></Link></div>
-        <div className="sbox wait"><span className="n">Step 4</span><h3>Ready to test</h3><p>Opens when your payment arrives.</p></div>
+      <p className="welcome">Delhi Public School, Bengaluru East &middot; 37 days to your first test day. Here is how far your school has come.</p>
+      <div className="track">
+        {TRACK.map(x => (
+          <div key={x.n} className={'tk ' + x.state}>
+            <span className="n">{x.n}</span>
+            <h3>{x.t}</h3>
+            <p className="big"><b>{x.big}</b> {x.of}</p>
+            <div className="bar"><i style={{ width: x.pct + '%' }} /></div>
+            <p className="tnote">{x.note}</p>
+            <Link className="btn line mini" href={x.href}>{x.go} <Arrow /></Link>
+          </div>
+        ))}
       </div>
-      <div className="box">
-        <h4>Next test date &middot; 14 January 2027</h4>
-        <table className="tbl">
-          <thead><tr><th>Time</th><th>Room</th><th>Class</th><th>Students</th><th>Teacher</th></tr></thead>
-          <tbody>
-            <tr><td>9:30 to 10:30</td><td>Computer Lab 1</td><td>Class 9 &middot; CBSE 417</td><td>40</td><td>Mr. Ravi Kumar</td></tr>
-            <tr><td>11:00 to 12:00</td><td>Computer Lab 1</td><td>Class 10 &middot; CBSE 417</td><td>40</td><td>Ms. Priya Nair</td></tr>
-            <tr><td>2:00 to 3:00</td><td>Computer Lab 2</td><td>Class 10 &middot; CBSE 417</td><td>40</td><td>Mr. Ravi Kumar</td></tr>
-          </tbody>
-        </table>
+      <div className="dash2">
+        <div className="box">
+          <h4>To do next</h4>
+          <ol className="todo">{TODO.map(([t, h]) => <li key={t}><Link href={h}>{t}</Link></li>)}</ol>
+        </div>
+        <div className="box">
+          <h4>Key dates</h4>
+          <ul className="kdates">{DATES.map(([t, d, c]) => <li key={t} className={c}><span>{t}</span><b>{d}</b></li>)}</ul>
+        </div>
       </div>
     </Panel>
   );

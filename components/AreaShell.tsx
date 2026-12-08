@@ -28,7 +28,7 @@ export default function AreaShell({ items, who, where, children }: { items: Area
         <Link className="btn gold small" href="/">Log out</Link>
       </div>
       <main>{children}</main>
-      <div className="note">Draft for review &middot; sample data</div>
+      <div className="note anote">Draft for review &middot; sample data</div>
     </>
   );
 }
