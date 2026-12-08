@@ -390,3 +390,7 @@ body.onform .corner a:last-child{padding-right:0;margin-right:0}
 .codebox{align-items:flex-start}.codebox>.btn{margin-top:20px}
 @media print{.codebox .again{color:#7a5a10!important}}
 @media (max-width:1240px){.factions .btn .hi{display:none}.factions{gap:10px}.fmsg{margin-right:0}}
+.codebox .again{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:4px;background:linear-gradient(180deg,#f3d77a,#d4af37);color:#0a1033;font:600 12px system-ui,"Segoe UI",sans-serif;text-decoration:none;box-shadow:0 2px 6px -2px rgba(0,0,0,.6);white-space:nowrap}
+.codebox .again:hover{filter:brightness(1.1)}
+@media (max-width:1240px){.codebox .again{font-size:11px;padding:3px 7px}}
+@media print{.codebox .again{background:#fff!important;border:1px solid #c9a64a!important;color:#081030!important}}
