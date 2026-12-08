@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 
 const STEPS = [
-  { n: 'One', t: 'Your PIN', d: 'Your invitation from SVAI will contain a PIN to allow you to register your school. Enter it with your school name and your name.' },
+  { n: 'One', t: 'Your PIN', d: 'Your invitation from SVAI will contain a PIN to allow you to register your school. Enter it with your school name, address and your name.' },
   { n: 'Two', t: 'Email and phone check', d: 'Your CBSE affiliation, phone and email. We send one code to your email and one by text to your phone.' },
   { n: 'Three', t: 'Your log in', d: 'Your email is your username. Create your own password.' },
 ];

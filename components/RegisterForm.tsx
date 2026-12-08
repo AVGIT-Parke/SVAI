@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 import Arrow from './Arrow';
 
 const LEAD = [
-  'Enter the PIN from your SVAI invitation email, your school name and your name.',
+  'Enter the PIN from your SVAI invitation email, your school name and address, and your name.',
   'Your PIN is accepted. Let’s verify your email and telephone number.',
   'Last step: set up how you will log in.',
   'Welcome to Silicon Valley AI.',
@@ -22,7 +22,7 @@ export default function RegisterForm() {
   const [msg, setMsg] = useState(''), [sentCode, setSentCode] = useState(false);
   const [email, setEmail] = useState(''), [pw, setPw] = useState(''), [show, setShow] = useState(false);
   const pins = useRef<(HTMLInputElement | null)[]>([]), codes = useRef<(HTMLInputElement | null)[]>([]), tcodes = useRef<(HTMLInputElement | null)[]>([]);
-  const school = useRef<HTMLInputElement>(null), pname = useRef<HTMLInputElement>(null);
+  const school = useRef<HTMLInputElement>(null), addr = useRef<HTMLInputElement>(null), pname = useRef<HTMLInputElement>(null);
   const aff = useRef<HTMLInputElement>(null), affd = useRef<HTMLInputElement>(null), phone = useRef<HTMLInputElement>(null);
   const agree = useRef<HTMLInputElement>(null);
 
@@ -48,7 +48,7 @@ export default function RegisterForm() {
   const step1 = (e: React.FormEvent) => {
     e.preventDefault();
     if (pin.some(x => !x)) return setMsg('Please enter the 6-digit PIN from your invitation email.');
-    if (blank(school) || blank(pname)) return setMsg('Please fill in the school name and the principal name.');
+    if (blank(school) || blank(addr) || blank(pname)) return setMsg('Please fill in the school name, address and principal name.');
     setStep(1);
   };
   const sendCode = () => {
@@ -97,7 +97,7 @@ export default function RegisterForm() {
       <div className="fcard roll" key={step}>
         {step === 0 && (
           <form onSubmit={step1} noValidate>
-            <h3 className="sthead">Step One<small>Your PIN, your school and your name</small></h3>
+            <h3 className="sthead">Step One<small>Your PIN, your school, its address and your name</small></h3>
             <div className="pinrow">
               <div className="f"><span>Registration PIN <span className="hi">पंजीकरण पिन</span></span>
                 <div className="pin">{pin.map((v, i) => <input key={i} ref={el => { pins.current[i] = el; }} maxLength={2} inputMode="numeric" aria-label={'PIN digit ' + (i + 1)} value={v} onChange={e => digit(pin, setPin, pins, i, e.target.value)} />)}</div>
@@ -106,6 +106,7 @@ export default function RegisterForm() {
             </div>
             <div className="fgrid one">
               <label className="f"><span>School name <span className="hi">विद्यालय का नाम</span></span><input ref={school} name="school" placeholder="Delhi Public School, Bengaluru East" /></label>
+              <label className="f"><span>School address <span className="hi">विद्यालय का पता</span></span><input ref={addr} name="addr" placeholder="Sy. No. 43, Sulikunte Post, Bengaluru, Karnataka 562125" /></label>
               <label className="f"><span>Principal name <span className="hi">प्रधानाचार्य का नाम</span></span><input ref={pname} name="pname" placeholder="Dr. Anita Rao" /></label>
             </div>
             <Footer n={0} label="Submit" hi="जमा करें" />
