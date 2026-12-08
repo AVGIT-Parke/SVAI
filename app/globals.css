@@ -385,3 +385,8 @@ body.stud{overflow:hidden}
 @media (max-width:1240px){.reg>*{min-width:0}.codebox{gap:12px}.codebox .pin{gap:3px}.codebox .pin input{width:22px;height:34px;font-size:15px}.codebox .btn{min-width:0;padding:0 12px}}
 .stepname{white-space:nowrap}
 body.onform .corner a:last-child{padding-right:0;margin-right:0}
+.codebox .again{display:block;margin-top:5px;padding:0;border:0;background:none;color:var(--gold2);font:12.5px system-ui,"Segoe UI",sans-serif;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.codebox .btn:disabled{opacity:.55;cursor:default}
+.codebox{align-items:flex-start}.codebox>.btn{margin-top:20px}
+@media print{.codebox .again{color:#7a5a10!important}}
+@media (max-width:1240px){.factions .btn .hi{display:none}.factions{gap:10px}.fmsg{margin-right:0}}

@@ -18,6 +18,7 @@ export default function RegisterForm() {
   const [step, setStep] = useState(0); // number of steps complete
   const [pin, setPin] = useState(['4', '8', '2', '7', '1', '9']);
   const [code, setCode] = useState(['', '', '', '', '', '']), [tcode, setTcode] = useState(['', '', '', '', '', '']);
+  const [resent, setResent] = useState('');
   const [msg, setMsg] = useState(''), [sentCode, setSentCode] = useState(false);
   const [email, setEmail] = useState(''), [pw, setPw] = useState(''), [show, setShow] = useState(false);
   const pins = useRef<(HTMLInputElement | null)[]>([]), codes = useRef<(HTMLInputElement | null)[]>([]), tcodes = useRef<(HTMLInputElement | null)[]>([]);
@@ -122,15 +123,17 @@ export default function RegisterForm() {
               <label className="f"><span>Principal email <span className="hi">ईमेल</span></span><input type="email" name="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="principal@school.edu.in" /></label>
             </div>
             <div className={'codebox' + (sentCode ? ' on' : '')}>
-              <button type="button" className="btn line small" onClick={sendCode}>{sentCode ? 'Send again' : 'Send codes'}</button>
+              <button type="button" className="btn line small" onClick={sendCode} disabled={sentCode}>{sentCode ? 'Codes sent' : 'Send codes'}</button>
               <div className="f"><span>Email code <span className="hi">ईमेल कोड</span></span>
                 <div className="pin">{code.map((v, i) => <input key={i} ref={el => { codes.current[i] = el; }} disabled={!sentCode} maxLength={2} inputMode="numeric" aria-label={'Email code digit ' + (i + 1)} value={v} onChange={e => digit(code, setCode, codes, i, e.target.value)} />)}</div>
+                {sentCode && <button type="button" className="again" onClick={() => setResent('Email code sent again.')}>Send email code again</button>}
               </div>
               <div className="f"><span>Text message code <span className="hi">एसएमएस कोड</span></span>
                 <div className="pin">{tcode.map((v, i) => <input key={i} ref={el => { tcodes.current[i] = el; }} disabled={!sentCode} maxLength={2} inputMode="numeric" aria-label={'Text code digit ' + (i + 1)} value={v} onChange={e => digit(tcode, setTcode, tcodes, i, e.target.value)} />)}</div>
+                {sentCode && <button type="button" className="again" onClick={() => setResent('Text message code sent again.')}>Send text code again</button>}
               </div>
             </div>
-            <p className="codenote">{sentCode ? 'Codes sent to ' + email + ' and by text to your phone. Type them here.' : 'Press Send codes. Then type the code from your email and the code from the text message.'}</p>
+            <p className="codenote">{sentCode ? (resent || 'Codes sent to ' + email + ' and by text to your phone. Type them here.') : 'Press Send codes. Then type the code from your email and the code from the text message.'}</p>
             <Footer n={1} label="Submit verification codes" hi="कोड जमा करें" />
           </form>
         )}
