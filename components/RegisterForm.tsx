@@ -141,11 +141,11 @@ export default function RegisterForm() {
           <div className="done on" role="status">
             <Private />
             <div className="seal"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></div>
-            <h3>Step Three Complete</h3>
-            <p>Your school is registered and you are now logged in.</p>
+            <h3>Thank you for registering</h3>
+            <p>Step Three is complete. Your school is registered and you are now logged in.</p>
             <p>Next time, log in with your email <b>{email}</b> and your password.</p>
-            <p className="hi" style={{ fontSize: 14 }}>आपका विद्यालय पंजीकृत हो गया है और आप अब लॉग इन हैं।</p>
-            <p style={{ marginTop: 22 }}><Link className="btn gold" href="/principal">Go to your school dashboard <Arrow /></Link></p>
+            <p className="hi" style={{ fontSize: 14 }}>पंजीकरण के लिए धन्यवाद। आपका विद्यालय पंजीकृत हो गया है और आप अब लॉग इन हैं।</p>
+            <p style={{ marginTop: 22 }}><Link className="btn gold" href="/principal">Enter school dashboard <Arrow /></Link></p>
           </div>
         )}
       </div>

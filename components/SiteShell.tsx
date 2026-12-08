@@ -78,10 +78,10 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
 
       <Link className="btn gold small tophome" href="/">Home</Link>
       <div className="corner">
-        <Link href="/about">About</Link>
+        {!onForm && <Link href="/about">About</Link>}
         <Link href="/contact">Contact</Link>
-        <Link href="/student-vision-2027" className="vision">Student Vision 2027</Link>
-        <Link className="btn gold small" href="/login">Log in</Link>
+        {!onForm && <Link href="/student-vision-2027" className="vision">Student Vision 2027</Link>}
+        {!onForm && <Link className="btn gold small" href="/login">Log in</Link>}
       </div>
 
       <main>{children}</main>
