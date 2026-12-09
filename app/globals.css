@@ -444,3 +444,9 @@ body.onform .corner a:last-child{padding-right:0;margin-right:0}
 #prin-21{padding-top:62px;padding-bottom:12px}#prin-21 .in{margin:0 auto}#prin-21 h2{font-size:40px}
 @media (max-width:1240px){.sg th{width:auto!important}.sg td select{min-width:150px}.sg td.auto{font-size:11.5px;padding:0 4px}.sgfoot .btn{white-space:nowrap}.sgfoot .agree{font-size:13px}.sghead .sgcount span{font-size:11.5px}}
 .sg td.err{background:rgba(255,90,70,.38);box-shadow:inset 0 0 0 1px rgba(255,140,120,.8)}
+/* SV-00 Home: real certificate picture (12-09) */
+.home:has(.cert.real){grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px}
+.cert.real{margin:0;padding:0;background:none;border:0;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(212,175,55,.6)}
+.cert.real:before{display:none}
+.cert.real img{display:block;width:100%;height:auto}
+.cert.real .sample{top:auto;bottom:-24px;right:2px;color:var(--gold2);font-size:12px;letter-spacing:.5px}
