@@ -1,0 +1,81 @@
+/* ===== SVAI admin area (SVAI-10 to SVAI-15), built in thread SVAI-7B. Uses DESIGN.md colours only. ===== */
+section[id^="svai-"]{padding-top:62px;padding-bottom:12px}
+section[id^="svai-"] .in{margin:0 auto}
+section[id^="svai-"] h2{font-size:40px}
+section[id^="svai-"] .welcome{margin-bottom:12px;font-size:16px}
+.ahead{display:flex;align-items:flex-end;gap:18px;margin-bottom:12px}.ahead>div:first-child{margin-right:auto}.ahead .welcome{margin:0}
+.dayflag{display:inline-block;font:600 12px var(--mf),serif;letter-spacing:.05em;color:var(--gold2);border:1px solid rgba(212,175,55,.5);border-radius:3px;padding:3px 9px;margin-left:10px;vertical-align:8px}
+.amsg{margin:8px 0 0;font-size:14px;color:#9fe0b2;min-height:20px}.amsg.warn{color:#ffb98a}
+.lgd{display:flex;gap:14px;font-size:12.5px;color:var(--soft);margin-top:6px;flex-wrap:wrap}
+/* SVAI-11 testing data */
+.vgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:8px}
+.vrow{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:stretch;margin-bottom:10px}
+.vlab{display:flex;flex-direction:column;justify-content:center;border-left:3px solid var(--gold);padding-left:12px}
+.vlab b{font:400 24px Georgia,serif;line-height:1.1}.vlab small{color:var(--soft);font-size:13px}
+.vbox{position:relative;background:linear-gradient(180deg,rgba(20,30,78,.72),rgba(10,18,56,.72));border-radius:8px;box-shadow:inset 0 0 0 1px rgba(212,175,55,.3);padding:9px 11px 10px;font-size:13px;color:var(--soft);transition:box-shadow .3s}
+.vbox h5{margin:0 0 4px;font:600 12.5px var(--mf),serif;letter-spacing:.04em;color:var(--gold2)}
+.vbox .ln{display:flex;justify-content:space-between;line-height:1.55}.vbox .ln b{color:var(--ivory);font-weight:600}
+.vbox .ln b.ok{color:#9fe0b2}.vbox .ln b.no{color:#ffb98a}
+.vbox .acts{display:flex;gap:6px;margin-top:7px}
+.vbox.locked{box-shadow:inset 0 0 0 1px rgba(47,174,79,.6)}
+.upbar{height:5px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:6px}.upbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--saf),var(--gold2));transition:width 1.2s linear}
+.setstrip{display:flex;align-items:center;gap:22px;flex-wrap:wrap;font-size:14.5px;color:var(--soft)}
+.setstrip b{color:var(--ivory);font-weight:600}
+.setstrip input{width:56px;height:30px;border:0;border-radius:4px;background:rgba(4,9,32,.75);box-shadow:inset 0 0 0 1px rgba(160,172,220,.28);color:var(--ivory);padding:0 8px;font:14px system-ui,sans-serif}
+.btn.mini.grey{height:32px}
+/* SVAI-12 students */
+.filt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.filt select{height:30px;border:0;border-radius:4px;background:rgba(4,9,32,.75);box-shadow:inset 0 0 0 1px rgba(160,172,220,.28);color:var(--ivory);padding:0 8px;font:13px system-ui,sans-serif}
+.filt select option{background:#0d1745}
+.listbox{height:calc(100vh - 262px);min-height:250px;overflow:auto;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(212,175,55,.3);background:rgba(4,9,32,.5)}
+.tbl.sm{font-size:13.5px}.tbl.sm td{padding:5px 8px}.tbl.sm th{padding:7px 8px;position:sticky;top:0;background:#0d1745;z-index:1}
+.tbl tr.on td{background:rgba(212,175,55,.1)}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:10px;background:rgba(255,255,255,.08);color:var(--soft)}
+.pill.yes{background:rgba(47,174,79,.2);color:#9fe0b2}.pill.abs{background:rgba(224,82,63,.22);color:#ffb4a0}.pill.book{background:rgba(212,175,55,.18);color:var(--gold2)}
+.totals{font-size:13.5px;color:var(--soft);padding-top:8px}.totals b{color:var(--ivory)}
+/* SVAI-13 invites */
+.invform{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:10px;align-items:end}
+.invform label{display:block;font-size:13px;font-weight:700;color:var(--ivory);margin-bottom:4px}
+.invform input{width:100%;height:38px;border:0;border-radius:5px;background:rgba(4,9,32,.75);box-shadow:inset 0 0 0 1px rgba(160,172,220,.28);color:var(--ivory);padding:0 10px;font:15px system-ui,sans-serif;outline:none}
+.invform input:focus{box-shadow:inset 0 0 0 1.5px var(--gold2),0 0 0 3px rgba(212,175,55,.18)}
+.invform .btn{height:40px}
+.pinshow{margin-top:10px;padding:10px 14px;border-radius:6px;background:rgba(47,174,79,.12);box-shadow:inset 0 0 0 1px rgba(47,174,79,.5);font-size:15px}
+.pinshow b{font:400 26px Georgia,serif;letter-spacing:.12em;color:var(--gold2);margin:0 6px}
+.slidein{animation:slidein .2s ease-out}@keyframes slidein{from{transform:translateY(-8px);opacity:0}to{transform:none;opacity:1}}
+/* SVAI-14 results */
+.rel{font-size:13.5px}.rel td{vertical-align:middle}
+.st{font-weight:700;font-size:12px;letter-spacing:.04em}.st.held{color:#ffb98a}.st.chk{color:var(--gold2)}.st.rel{color:#9fe0b2}
+.spread{display:flex;align-items:flex-end;gap:2px;height:110px;padding:0 2px;border-bottom:1px solid rgba(185,189,211,.35)}
+.spread div{flex:1;background:var(--gold);border-radius:4px 4px 0 0;position:relative;min-height:2px;transition:filter .15s}
+.spread div:hover{filter:brightness(1.25)}
+.spread div span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:11px;color:var(--soft);margin-bottom:2px}
+.spreadx{display:flex;gap:2px;font-size:11px;color:#8d93b5;margin-top:3px}.spreadx span{flex:1;text-align:center}
+.certstrip{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+.spanel.wide{width:430px;overflow:auto}
+.spanel .acts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+/* SVAI-15 test day */
+.rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-content:start}
+.room{text-align:left;border:0;background:linear-gradient(180deg,rgba(20,30,78,.72),rgba(10,18,56,.72));border-radius:10px;padding:11px 14px;box-shadow:inset 0 0 0 1px rgba(212,175,55,.3);color:var(--ivory);transition:transform .2s,box-shadow .2s}
+.room:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1.5px var(--gold2)}
+.room h5{margin:0;font:600 13px var(--mf),serif;letter-spacing:.04em;color:var(--gold2)}
+.room .rm{font-size:13px;color:var(--soft);margin-bottom:6px}
+.room .nums{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;text-align:center}
+.room .nums b{display:block;font:400 22px Georgia,serif;line-height:1.1}.room .nums small{font-size:11px;color:var(--soft)}
+.room .nums .off b{color:#ffb98a}.room .nums .al b{color:#ff9b85}
+.room .clock{margin-top:6px;font-size:13px;color:var(--soft)}.room .clock b{color:var(--ivory)}
+.room.alert{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:inset 0 0 0 1px rgba(224,82,63,.55)}50%{box-shadow:inset 0 0 0 2px rgba(255,120,100,.95),0 0 18px rgba(224,82,63,.35)}}
+.room.fin{opacity:.6}
+.alerts{list-style:none;margin:0;padding:0;font-size:13.5px;max-height:calc(100vh - 230px);overflow:auto}
+.alerts li{padding:6px 0;border-bottom:1px solid rgba(212,175,55,.12);color:var(--soft)}.alerts li b{color:var(--ivory)}.alerts li time{color:#8d93b5;font-size:12px;margin-right:6px}
+.alerts li.new{animation:slidein .3s ease-out}
+.callbox{margin-top:10px;padding:10px 12px;border-radius:6px;background:rgba(255,255,255,.05);font-size:14px}
+.kids{columns:3;font-size:13px;color:var(--soft);margin:6px 0}.kids span{display:block}.kids .t{color:var(--ivory)}.kids .o{color:#ffb98a}.kids .dn{color:#9fe0b2}
+@media (max-width:1240px){.vgrid{gap:7px}.vbox{padding:8px 8px}.vbox .acts .btn{padding:0 9px}.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}.invform{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.vbox,.room,.listbox,.pinshow{background:#fff!important;border:1px solid #c9a64a!important}.vbox .ln b,.vlab b,.room .nums b,.totals b,.alerts li b{color:#081030!important}.vbox h5,.room h5{color:#9a7414!important}.listbox{height:auto;overflow:visible}.filt,.acts,.vbox .acts,.invform .btn{display:none!important}.tbl.sm th{background:#fff!important}.spread div{background:#c9a64a!important}.dayflag{color:#9a7414!important}}
+#svai-10 .scroll{max-height:none;height:calc(100vh - 330px);min-height:180px}
+.ahead .sgcount{white-space:nowrap;padding-bottom:4px}
+.room .rm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#svai-10 .tiles{margin-bottom:12px}
+.spanel{overflow:auto}
+@media print{.listbox{height:auto!important;min-height:0!important}.st.held{color:#b5541a!important}.st.chk{color:#9a7414!important}.st.rel{color:#1d7a38!important}.tbl td span[style],.tbl td[style]{color:#b5541a!important}.sgcount span{color:#333!important}.pill{background:#fff!important;border:1px solid #999;color:#333!important}.pill.yes{border-color:#1d7a38;color:#1d7a38!important}.pill.abs{border-color:#b5541a;color:#b5541a!important}.lgd{color:#333!important}}

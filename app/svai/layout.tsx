@@ -1,4 +1,5 @@
 import AreaShell from '@/components/AreaShell';
+import './admin.css';
 const ITEMS = [
   { href: '/svai', label: 'Dashboard' }, { href: '/svai/testing-data', label: 'Testing data' },
   { href: '/svai/students', label: 'Students' }, { href: '/svai/invites', label: 'Invites' },
