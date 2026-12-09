@@ -20,8 +20,8 @@ const TODO = [
   ['Tick parent consent, then send the full list to SVAI', '/principal/students'],
 ];
 const DATES = [
-  ['Send full student list', 'by 20 December', 'now'],
-  ['Pay SVAI (payment link)', 'by 5 January', ''],
+  ['Send full student list', 'when ready', 'now'],
+  ['Pay SVAI (link sent to you by email)', 'by 5 January', ''],
   ['Practice log in on school computers', '6 January', ''],
   ['Testing season opens', '10 January', ''],
   ['Your test days', '14 and 15 January', 'gold'],
