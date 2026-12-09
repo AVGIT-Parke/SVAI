@@ -450,3 +450,5 @@ body.onform .corner a:last-child{padding-right:0;margin-right:0}
 .cert.real:before{display:none}
 .cert.real img{display:block;width:100%;height:auto}
 .cert.real .sample{top:auto;bottom:-24px;right:2px;color:var(--gold2);font-size:12px;letter-spacing:.5px}
+.consentline{margin:-6px 0 18px;font-size:15px;color:var(--gold2);font-style:italic;max-width:900px}
+@media print{.consentline{color:#7a5a10!important}}
