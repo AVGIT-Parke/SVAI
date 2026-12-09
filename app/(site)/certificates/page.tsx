@@ -16,7 +16,7 @@ export default function Certificates() {
     <Panel id="certificates">
       <h2>What the certificate <em>means</em></h2>
       <p className="intro">More than a mark sheet. It is proof, from California, that the student understands artificial intelligence.</p>
-      <p className="consentline">With consent, student certification may be shared with US and international AI companies for future HR and recruitment reference.</p>
+      <p className="consentline" lang="hi">सहमति से, विद्यार्थी का प्रमाणपत्र भविष्य में एचआर और भर्ती संदर्भ के लिए अमेरिकी और अंतरराष्ट्रीय एआई कंपनियों के साथ साझा किया जा सकता है।</p>
       <div className="six">{SIX.map(([h, p]) => <div key={h}><h3>{h}</h3><p>{p}</p></div>)}</div>
       <Link className="btn line next" href="/testing">Find your test date <Arrow /></Link>
     </Panel>
