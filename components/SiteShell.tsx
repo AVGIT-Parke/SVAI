@@ -15,12 +15,12 @@ const MENU = [
   { href: '/testing', label: 'Testing' },
   { href: '/register-your-school', label: 'Register your school' },
 ];
-const FORM_PAGES = ['/register', '/forgot-password', '/certificate-check', '/privacy']; // SV-01, SV-04, SV-05, SV-06: the home menu does not apply; the sidebar shows instructions
+const FORM_PAGES = ['/register', '/certificate-check', '/privacy']; // SV-01, SV-04, SV-05, SV-06: the home menu does not apply; the sidebar shows instructions
 
 export default function SiteShell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   const onForm = FORM_PAGES.includes(path);
-  const bare = path === '/contact' || path === '/login'; // SV-02, SV-03: no side menu, logos centred, gold Home top left only
+  const bare = ['/contact', '/login', '/forgot-password'].includes(path); // SV-02, SV-03: no side menu, logos centred, gold Home top left only
   const active = path === '/register' ? '/register-your-school' : path;
   const fb = useRef<HTMLImageElement>(null), fn = useRef<HTMLImageElement>(null);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]), anims = useRef<Animation[]>([]);

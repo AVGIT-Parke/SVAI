@@ -6,17 +6,6 @@ const go = (id: string) => (e: React.MouseEvent) => {
 };
 
 export default function SideNote({ path }: { path: string }) {
-  if (path === '/forgot-password') return (
-    <div className="sidehelp">
-      <h4>Forgot your password?</h4>
-      <ol>
-        <li className="now"><b>Type your email</b><span>The one you log in with.</span></li>
-        <li className="now"><b>Open our email</b><span>Click the link inside. It works once, for 30 minutes.</span></li>
-        <li className="now"><b>Make a new password</b><span>Then log in again.</span></li>
-      </ol>
-      <p className="sidenote">Students: your teacher resets a lost PIN.</p>
-    </div>
-  );
   if (path === '/certificate-check') return (
     <div className="sidehelp">
       <h4>Checking a certificate</h4>

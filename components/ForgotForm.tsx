@@ -1,5 +1,5 @@
 'use client';
-/* SV-04. Draft: nothing is sent yet. The real site emails a one-time link (30 minutes) and ends other log ins after a reset. */
+/* SV-04 Forgot password, 4 screens in one card: SV-04a email, 04b check your email, 04c new password (opened from the email link), 04d saved. Draft: nothing is sent yet. The real site emails a one-time link (30 minutes) and ends other log ins after a reset. */
 import Link from 'next/link';
 import { useState } from 'react';
 import Arrow from './Arrow';
@@ -24,16 +24,17 @@ export default function ForgotForm() {
     setMsg(''); setStep(3);
   };
   return (
-    <div className="fcard roll small" key={step}>
+    <div className="fcard roll small login" key={step}>
       {step === 0 && (
         <form onSubmit={send} noValidate>
-          <h3 className="sthead">Step One<small>Type the email you log in with.</small></h3>
+          <h3 className="sthead">Forgot your password?<small>For principals, teachers and SVAI staff. Type the email you log in with and we will email you a link.</small></h3>
           <label className="f"><span>Email</span><input name="email" type="email" placeholder="principal@school.edu.in" autoComplete="email" /></label>
           <div className="factions">
             <Link className="plain" href="/login">Back to log in</Link>
             <span className="fmsg" role="alert">{msg}</span>
             <button className="btn gold" type="submit">Send link <Arrow /></button>
           </div>
+          <p className="lstudent">Students: your teacher resets a lost PIN.</p>
         </form>
       )}
       {step === 1 && (
@@ -46,7 +47,7 @@ export default function ForgotForm() {
       )}
       {step === 2 && (
         <form onSubmit={save} noValidate>
-          <h3 className="sthead">Step Two<small>Make a new password.</small></h3>
+          <h3 className="sthead">Make a new password<small>Then log in with it.</small></h3>
           <label className="f"><span>New password</span><span className="pw"><input type={show ? 'text' : 'password'} value={pw} onChange={e => setPw(e.target.value)} autoComplete="new-password" /><button type="button" onClick={() => setShow(!show)}>{show ? 'Hide' : 'Show'}</button></span></label>
           <ul className="pwrules">{rules.map(r => <li key={r.t} className={r.ok ? 'ok' : ''}>{r.t}</li>)}</ul>
           <label className="f"><span>Type it again</span><input type={show ? 'text' : 'password'} value={pw2} onChange={e => setPw2(e.target.value)} autoComplete="new-password" /></label>
