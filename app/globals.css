@@ -563,4 +563,4 @@ body.oncontact .tophome{left:34px}
 .ccontact .lead{max-width:680px;margin:0 auto 20px}
 .ccontact .fcard{text-align:left}
 .ccontact textarea{min-height:84px;height:84px}
-@media print{body.oncontact main{left:0}.ccontact .cbadge{width:80px}.ccontact .cbanner{width:240px}}
+@media print{body.oncontact main{left:0}.panel .in.ccontact{margin:0 auto!important;max-width:820px!important}.ccontact .cbadge{width:80px}.ccontact .cbanner{width:240px}}
