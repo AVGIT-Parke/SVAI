@@ -17,17 +17,6 @@ export default function SideNote({ path }: { path: string }) {
       <p className="sidenote">Students: your teacher resets a lost PIN.</p>
     </div>
   );
-  if (path === '/login') return (
-    <div className="sidehelp">
-      <h4>Logging in</h4>
-      <ol>
-        <li className="now"><b>Email and password</b><span>The ones you made when you registered.</span></li>
-        <li className="now"><b>Type the 6-digit code</b><span>Principals and SVAI: we email a new code every time. No email? Ask SVAI to call you.</span></li>
-        <li className="now"><b>Your dashboard opens</b><span>Principals, teachers and SVAI each go to their own.</span></li>
-      </ol>
-      <p className="sidenote">Draft preview: any password of 8+ letters and any 6 numbers work. Emails with &ldquo;teacher&rdquo; or &ldquo;svai&rdquo; open those areas.</p>
-    </div>
-  );
   if (path === '/certificate-check') return (
     <div className="sidehelp">
       <h4>Checking a certificate</h4>

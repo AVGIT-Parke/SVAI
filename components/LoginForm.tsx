@@ -1,72 +1,65 @@
 'use client';
-/* SV-03 Log In (staff only: SVAI, principals, teachers). Draft: no back end yet.
-   Step 1 email + password; Step 2 the 6-digit code (SVAI and principals); then each person goes to their own dashboard.
-   Draft sample: any email with "svai" goes to SVAI-10, with "teacher" to TEACH-40 (no code), anything else to PRIN-20. */
+/* SV-03 Log In for everyone (decided 26-12-10): four boxes, then one sub-screen per person.
+   SV-03a Principal -> PRIN-20, SV-03b Teacher -> TEACH-40, SV-03c Student -> STUD-30, SV-03d SVAI -> SVAI-10.
+   Email + password only, no second-step code. Draft: nothing is checked yet. */
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Arrow from './Arrow';
+
+type Who = 'principal' | 'teacher' | 'student' | 'svai';
+const WHO: { k: Who; t: string; p: string; go: string; ph: string }[] = [
+  { k: 'principal', t: 'Principal', p: 'Your school dashboard: students, test dates, payment, results.', go: '/principal', ph: 'principal@school.edu.in' },
+  { k: 'teacher', t: 'Teacher', p: 'Your test rooms on test day.', go: '/teacher', ph: 'teacher@school.edu.in' },
+  { k: 'student', t: 'Student', p: 'Your test, on a school computer.', go: '/student-login', ph: '' },
+  { k: 'svai', t: 'SVAI', p: 'Silicon Valley AI staff.', go: '/svai', ph: 'name@siliconvalleyai.tech' },
+];
 
 export default function LoginForm() {
   const router = useRouter();
-  const [step, setStep] = useState(0); // 0 email+password, 1 code
+  const [who, setWho] = useState<Who | null>(null);
   const [email, setEmail] = useState(''), [pw, setPw] = useState(''), [show, setShow] = useState(false);
-  const [msg, setMsg] = useState(''), [note, setNote] = useState(''), [shake, setShake] = useState(0), [tries, setTries] = useState(0);
-  const [code, setCode] = useState(['', '', '', '', '', '']);
-  const boxes = useRef<(HTMLInputElement | null)[]>([]);
-  const dest = (em: string) => /svai/i.test(em) ? '/svai' : /teacher/i.test(em) ? '/teacher' : '/principal';
+  const [msg, setMsg] = useState(''), [shake, setShake] = useState(0), [tries, setTries] = useState(0);
+  const w = WHO.find(x => x.k === who);
+  useEffect(() => { document.querySelector('.clogin')?.classList.toggle('sub', !!who); }, [who]); // hide "Choose your box" on the sub-screens
   const wrong = (m: string) => { setMsg(m); setShake(s => s + 1); };
+  const pick = (k: Who) => { setWho(k); setMsg(''); setEmail(''); setPw(''); };
 
   const login = (e: React.FormEvent) => {
     e.preventDefault();
     if (tries >= 5) return wrong('Too many tries. Please wait 15 minutes.');
     if (!/^\S+@\S+\.\S+$/.test(email.trim()) || pw.length < 8) { setTries(t => t + 1); return wrong('Email or password is not right.'); }
-    setMsg('');
-    if (dest(email) === '/teacher') return router.push('/teacher'); // teachers: no code (see spec question)
-    setStep(1); setTimeout(() => boxes.current[0]?.focus(), 50);
-  };
-  const digit = (i: number, v: string) => {
-    const d = v.replace(/\D/g, '').slice(-1); const n = [...code]; n[i] = d; setCode(n);
-    if (d && boxes.current[i + 1]) boxes.current[i + 1]!.focus();
-  };
-  const back = (i: number, e: React.KeyboardEvent) => { if (e.key === 'Backspace' && !code[i] && i > 0) boxes.current[i - 1]?.focus(); };
-  const paste = (e: React.ClipboardEvent) => {
-    const d = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 6); if (!d) return;
-    e.preventDefault(); setCode([...d.padEnd(6, ' ')].map(c => c.trim()));
-  };
-  const check = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (code.some(c => !c)) return wrong('Please type all 6 numbers of the code.');
-    setMsg(''); router.push(dest(email));
+    router.push(w!.go);
   };
 
+  if (!w) return (
+    <div className="lchoose roll" key="choose">
+      {WHO.map(x => (
+        <button key={x.k} type="button" onClick={() => pick(x.k)}>
+          <h3>{x.t}</h3><p>{x.p}</p><span className="lgo">Log in <Arrow /></span>
+        </button>
+      ))}
+    </div>
+  );
+
   return (
-    <div className={'fcard roll small login' + (shake ? ' shake' + (shake % 2) : '')} key={step}>
-      {step === 0 && (
+    <div className={'fcard roll small login' + (shake ? ' shake' + (shake % 2) : '')} key={w.k}>
+      {w.k === 'student' ? (
+        <div>
+          <h3 className="sthead">Student log in<small>Students take the SVAI test at school, on a school computer.</small></h3>
+          <p className="lnote">On test day your teacher opens the SVAI Test. You type the school code, badge number and PIN from your school slip.</p>
+          <button className="btn gold wide" type="button" onClick={() => router.push(w.go)}>Go to Student Test Log In <Arrow /></button>
+          <p className="lrow"><button type="button" className="plain" onClick={() => setWho(null)}>Back</button></p>
+        </div>
+      ) : (
         <form onSubmit={login} noValidate>
-          <h3 className="sthead">Staff log in<small>For SVAI, principals and teachers.</small></h3>
-          <label className="f"><span>Email</span><input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="principal@school.edu.in" autoComplete="username" /></label>
+          <h3 className="sthead">{w.t} log in<small>{w.p}</small></h3>
+          <label className="f"><span>Email</span><input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder={w.ph} autoComplete="username" autoFocus /></label>
           <label className="f"><span>Password</span><span className="pw"><input type={show ? 'text' : 'password'} value={pw} onChange={e => setPw(e.target.value)} autoComplete="current-password" /><button type="button" onClick={() => setShow(!show)} aria-label={show ? 'Hide password' : 'Show password'}>{show ? 'Hide' : 'Show'}</button></span></label>
           <p className="fmsg" role="alert">{msg}</p>
           <button className="btn gold wide" type="submit">Log in <Arrow /></button>
-          <p className="lrow"><Link className="plain" href="/forgot-password">Forgot password?</Link></p>
-          <p className="lstudent">Student? Tests start from the SVAI Test icon on your school computer.</p>
-        </form>
-      )}
-      {step === 1 && (
-        <form onSubmit={check} noValidate>
-          <h3 className="sthead">Enter the code we sent you<small>We sent a 6-digit code to {email}. It works for 10 minutes.</small></h3>
-          <div className="pin big" onPaste={paste}>{code.map((v, i) => (
-            <input key={i} ref={el => { boxes.current[i] = el; }} maxLength={2} inputMode="numeric" aria-label={'Code number ' + (i + 1)} value={v} onChange={e => digit(i, e.target.value)} onKeyDown={e => back(i, e)} />
-          ))}</div>
-          <p className="fmsg" role="alert">{msg}</p>
-          <button className="btn gold wide" type="submit">Log in <Arrow /></button>
-          <div className="lagain">
-            <button type="button" className="again" onClick={() => setNote('A new code is on its way to your email.')}>Send code again</button>
-            <button type="button" className="again" onClick={() => setNote('Thank you. SVAI will phone you with your code.')}>Didn&rsquo;t get it? Ask SVAI to call</button>
-          </div>
-          {note && <p className="codenote" role="status">{note}</p>}
-          <p className="lrow"><button type="button" className="plain" onClick={() => { setStep(0); setCode(['', '', '', '', '', '']); setNote(''); setMsg(''); }}>Back</button></p>
+          <p className="lrow"><button type="button" className="plain" onClick={() => setWho(null)}>Back</button><span className="lsep">·</span><Link className="plain" href="/forgot-password">Forgot password?</Link></p>
+          <p className="demo-note">Draft preview: any email and an 8+ letter password work.</p>
         </form>
       )}
     </div>

@@ -15,17 +15,18 @@ const MENU = [
   { href: '/testing', label: 'Testing' },
   { href: '/register-your-school', label: 'Register your school' },
 ];
-const FORM_PAGES = ['/register', '/login', '/forgot-password', '/certificate-check', '/privacy']; // SV-01, SV-04, SV-05, SV-06: the home menu does not apply; the sidebar shows instructions
+const FORM_PAGES = ['/register', '/forgot-password', '/certificate-check', '/privacy']; // SV-01, SV-04, SV-05, SV-06: the home menu does not apply; the sidebar shows instructions
 
 export default function SiteShell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   const onForm = FORM_PAGES.includes(path);
+  const bare = path === '/contact' || path === '/login'; // SV-02, SV-03: no side menu, logos centred, gold Home top left only
   const active = path === '/register' ? '/register-your-school' : path;
   const fb = useRef<HTMLImageElement>(null), fn = useRef<HTMLImageElement>(null);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]), anims = useRef<Animation[]>([]);
 
   useEffect(() => { document.body.classList.toggle('onform', onForm); }, [onForm]);
-  useEffect(() => { document.body.classList.toggle('oncontact', path === '/contact'); }, [path]); // SV-02: gold Home top left, no Contact / Vision / Log in
+  useEffect(() => { document.body.classList.toggle('oncontact', bare); }, [bare]); // SV-02: gold Home top left, no Contact / Vision / Log in
 
   const finish = useCallback(() => {
     timers.current.forEach(clearTimeout); anims.current.forEach(a => a.cancel()); timers.current = []; anims.current = [];
@@ -81,10 +82,10 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
 
       <Link className="btn gold small tophome" href="/">Home</Link>
       <div className="corner">
-        {!onForm && path !== '/contact' && <Link href="/about">About</Link>}
-        {path !== '/contact' && <Link href="/contact">Contact</Link>}
-        {!onForm && path !== '/contact' && <Link href="/student-vision-2027" className="vision">Student Vision 2027</Link>}
-        {((!onForm && path !== '/contact') || path === '/privacy') && <Link className="btn gold small" href="/login">Log in</Link>}
+        {!onForm && !bare && <Link href="/about">About</Link>}
+        {!bare && <Link href="/contact">Contact</Link>}
+        {!onForm && !bare && <Link href="/student-vision-2027" className="vision">Student Vision 2027</Link>}
+        {((!onForm && !bare) || path === '/privacy') && <Link className="btn gold small" href="/login">Log in</Link>}
       </div>
 
       <main>{children}</main>

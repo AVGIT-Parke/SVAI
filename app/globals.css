@@ -572,3 +572,24 @@ body.oncontact .panel{padding-top:22px;padding-bottom:18px}
 .ccontact .lead{max-width:800px;margin-bottom:16px}
 .ccontact textarea{min-height:64px;height:9vh}
 @media (max-height:690px){.ccontact .cbadge{width:16vh}.ccontact .cbanner{width:48vh}.ccontact .lead{margin-bottom:10px}}
+/* SV-03 Log In (26-12-10 T4): four boxes, no side menu */
+.clogin .lchoose{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:6px}
+.panel .in.clogin{max-width:1040px}
+.lchoose button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;cursor:pointer;color:inherit;font:inherit;background:linear-gradient(180deg,rgba(20,30,78,.78),rgba(10,18,56,.78));border:0;border-radius:10px;padding:22px 20px 18px;min-height:190px;box-shadow:inset 0 0 0 1px rgba(212,175,55,.35);transition:transform .2s,box-shadow .2s}
+.lchoose button:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1.5px var(--gold2),0 14px 30px rgba(0,0,0,.35)}
+.lchoose h3{font-size:26px;color:var(--gold2);margin:0 0 8px}
+.lchoose p{margin:0 0 14px;color:var(--soft);font-size:15px;line-height:1.45;flex:1}
+.lchoose .lgo{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px;color:#fff}
+.clogin .fcard.login{max-width:520px;margin:4px auto 0}
+.fcard.login .lnote{font-size:15px;color:var(--soft);margin:6px 0 18px;line-height:1.5}
+.fcard.login .lsep{margin:0 12px;color:var(--soft)}
+.fcard.login .demo-note{text-align:center;margin-top:12px}
+@media print{.lchoose button{background:#fff!important;box-shadow:inset 0 0 0 1px #c9a64a!important}.lchoose .lgo{color:#081030!important}}
+.lchoose .lgo{white-space:nowrap;padding:7px 16px;border-radius:6px;background:linear-gradient(180deg,#f3d77a,#d4af37);color:#0a1033;font-size:14px}
+.lchoose .lgo svg{width:14px;height:14px}
+.fcard.login .lrow .plain{font-size:14px}
+.clogin .fcard.login{padding:20px 28px}
+.clogin.sub .lead{display:none}
+@media print{.lchoose .lgo{background:#fff!important;border:1px solid #c9a64a}}
+.clogin.sub h2{margin-bottom:22px}
+.fcard.login .lrow a.plain{color:var(--gold2)}
