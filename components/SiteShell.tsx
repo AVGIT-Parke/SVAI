@@ -78,6 +78,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
         </nav>
         {path === '/register' && <RegSideHelp />}
         {onForm && path !== '/register' && <SideNote path={path} />}
+        {!onForm && !bare && <Link className="sidelegal" href="/privacy">Privacy and Terms</Link>}
       </aside>
 
       <Link className="btn gold small tophome" href="/">Home</Link>
