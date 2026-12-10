@@ -491,3 +491,41 @@ body.onform .corner a:last-child{padding-right:0;margin-right:0}
 @media print{.legal p,.legal li,.legal h4{color:#111!important}.legal h3,.fill{color:#7a5a10!important}.fill{background:none!important}.sidelist,.legal .tag.draft{color:#7a5a10!important}.certres dd,.certres dt{color:#111!important}#privacy-terms{overflow:visible!important}}
 .fcard .f .checkrow{display:flex;flex-direction:row;gap:10px;margin:0}.checkrow .btn{white-space:nowrap;flex:none}.sidelist a{text-decoration:none}
 @media (max-width:1240px){.reg.narrow{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}.certres dl{grid-template-columns:96px 1fr}}.factions .plain{white-space:nowrap}
+/* SV-08 About (12-09) */
+#about .in{margin:0 auto}
+.about{max-width:1100px;padding-bottom:34px}
+.about h2{margin-bottom:2px}
+.about .hiline{font-size:14px;color:#aeb3cf;margin:2px 0 0;line-height:1.5}
+.about .mission{font-family:Georgia,serif;font-size:26px;line-height:1.3;color:var(--ivory);margin:18px 0 0;max-width:900px}
+.about .values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:24px}
+.about .values div{border-top:1px solid var(--line);padding-top:12px}
+.about .values h3{font:600 17px var(--mf),serif;color:var(--gold2);margin:0 0 6px;letter-spacing:.02em}
+.about .values h3 span{font:400 13px system-ui,sans-serif;color:#aeb3cf;margin-left:4px}
+.about .values p{margin:0;font-size:15px}
+.aboutsec{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);animation:fadein .4s ease both}
+.aboutsec .sech{font:600 22px var(--mf),serif;color:var(--gold2);margin:0 0 16px;letter-spacing:.02em}
+.aboutsec .sech span{font:400 16px system-ui,sans-serif;color:#aeb3cf}
+.aboutsec.two{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.aboutsec.two p{font-size:16px;margin:0 0 4px}
+.aboutsec.two .btn{margin-top:14px}
+.board .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.person{background:linear-gradient(180deg,rgba(20,30,78,.6),rgba(10,18,56,.6));border-radius:10px;padding:20px 22px;box-shadow:inset 0 0 0 1px rgba(212,175,55,.32)}
+.person .ini{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:600 22px var(--mf),serif;color:#0b1033;background:radial-gradient(circle at 35% 30%,#fbe9a6,#d4af37 60%,#8e6c17);margin-bottom:12px}
+.person b{display:block;font-family:Georgia,serif;font-size:21px;font-weight:400;color:#fff}
+.person .role{display:block;font-size:13px;color:var(--gold2);margin:2px 0 10px;letter-spacing:.03em}
+.person p{margin:0;font-size:15px;line-height:1.5}
+.journey{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid rgba(212,175,55,.45)}
+.journey li{position:relative;padding:0 0 12px 8px;font-size:15px}
+.journey li:before{content:"";position:absolute;left:-25px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.journey b{display:block;color:var(--gold2);font-size:13px;letter-spacing:.03em}
+.journey .hiline{display:block}
+.affs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.affs div{padding:14px 16px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(212,175,55,.25)}
+.affs b{display:block;color:#fff;margin-bottom:4px}.affs span{font-size:14px;color:var(--soft)}
+.indep{font-size:13px;color:var(--soft);margin:12px 0 0}
+.joinband{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:34px;padding:20px 24px;border-radius:10px;background:rgba(4,9,32,.6);box-shadow:inset 0 0 0 1px rgba(212,175,55,.4)}
+.joinband div{flex:1;min-width:220px}.joinband b{display:block;font-family:Georgia,serif;font-weight:400;font-size:24px;color:#fff}
+.joinband span{font-size:14px;color:#aeb3cf}
+@media (max-width:1240px){.about .values{grid-template-columns:repeat(2,minmax(0,1fr))}.aboutsec.two{gap:28px}}
+@media print{.about p,.about li,.person b,.affs b,.joinband b{color:#111!important}.about .hiline,.affs span,.indep{color:#444!important}.person,.affs div,.joinband{background:#fff!important}.person .ini{color:#081030}}
+@media print{.person .role,.journey b{color:#7a5a10!important}.about .values h3 span,.aboutsec .sech span,.joinband span{color:#555!important}}
