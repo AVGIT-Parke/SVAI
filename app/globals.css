@@ -549,3 +549,18 @@ body.oncontact .tophome{display:inline-flex}
 @keyframes shakeA{0%,100%{transform:none}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 @keyframes shakeB{0%,100%{transform:none}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 @media print{.fcard.login .again{background:#fff!important;border:1px solid #c9a64a!important;color:#081030!important}.lfoot a{color:#7a5a10!important}}
+/* SV-02 Contact (26-12-10): no side menu, logos centred, one full line background */
+body.oncontact .side{display:none}
+body.oncontact main{left:0}
+body.oncontact .tophome{left:34px}
+.panel .in.ccontact{max-width:820px;text-align:center;transform-origin:50% 50%}
+.panel.on .in.ccontact{animation:zoomc 1.6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes zoomc{0%{transform:scale(.6);opacity:0}70%{opacity:.85}100%{transform:none;opacity:1}}
+.ccontact .clogos{display:flex;align-items:center;justify-content:center;gap:22px;margin-bottom:18px}
+.ccontact .cbadge{width:104px;height:auto}
+.ccontact .cbanner{width:300px;height:auto}
+.ccontact h2{margin-bottom:8px}
+.ccontact .lead{max-width:680px;margin:0 auto 20px}
+.ccontact .fcard{text-align:left}
+.ccontact textarea{min-height:84px;height:84px}
+@media print{body.oncontact main{left:0}.ccontact .cbadge{width:80px}.ccontact .cbanner{width:240px}}
