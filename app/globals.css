@@ -529,3 +529,6 @@ body.onform .corner a:last-child{padding-right:0;margin-right:0}
 @media (max-width:1240px){.about .values{grid-template-columns:repeat(2,minmax(0,1fr))}.aboutsec.two{gap:28px}}
 @media print{.about p,.about li,.person b,.affs b,.joinband b{color:#111!important}.about .hiline,.affs span,.indep{color:#444!important}.person,.affs div,.joinband{background:#fff!important}.person .ini{color:#081030}}
 @media print{.person .role,.journey b{color:#7a5a10!important}.about .values h3 span,.aboutsec .sech span,.joinband span{color:#555!important}}
+
+/* SV-02 Contact (T42): gold Home button top left, like the simple pages */
+body.oncontact .tophome{display:inline-flex}

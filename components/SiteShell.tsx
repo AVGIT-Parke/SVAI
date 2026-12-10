@@ -25,6 +25,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]), anims = useRef<Animation[]>([]);
 
   useEffect(() => { document.body.classList.toggle('onform', onForm); }, [onForm]);
+  useEffect(() => { document.body.classList.toggle('oncontact', path === '/contact'); }, [path]); // SV-02: gold Home top left, no Contact / Vision / Log in
 
   const finish = useCallback(() => {
     timers.current.forEach(clearTimeout); anims.current.forEach(a => a.cancel()); timers.current = []; anims.current = [];
@@ -81,8 +82,8 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
       <Link className="btn gold small tophome" href="/">Home</Link>
       <div className="corner">
         {!onForm && <Link href="/about">About</Link>}
-        <Link href="/contact">Contact</Link>
-        {!onForm && <Link href="/student-vision-2027" className="vision">Student Vision 2027</Link>}
+        {path !== '/contact' && <Link href="/contact">Contact</Link>}
+        {!onForm && path !== '/contact' && <Link href="/student-vision-2027" className="vision">Student Vision 2027</Link>}
         {((!onForm && path !== '/contact') || path === '/privacy') && <Link className="btn gold small" href="/login">Log in</Link>}
       </div>
 
