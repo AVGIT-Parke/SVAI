@@ -18,7 +18,10 @@ export default function Certificates() {
       <p className="intro">More than a mark sheet. It is proof, from California, that the student understands artificial intelligence.</p>
       <p className="consentline" lang="hi">सहमति से, विद्यार्थी का प्रमाणपत्र भविष्य में एचआर और भर्ती संदर्भ के लिए अमेरिकी और अंतरराष्ट्रीय एआई कंपनियों के साथ साझा किया जा सकता है।</p>
       <div className="six">{SIX.map(([h, p]) => <div key={h}><h3>{h}</h3><p>{p}</p></div>)}</div>
-      <Link className="btn line next" href="/testing">Find your test date <Arrow /></Link>
+      <div className="nextrow">
+        <Link className="btn line next" href="/testing">Find your test date <Arrow /></Link>
+        <Link className="btn line next" href="/certificate-check">Verify certificate number <Arrow /></Link>
+      </div>
     </Panel>
   );
 }
