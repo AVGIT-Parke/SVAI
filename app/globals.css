@@ -601,3 +601,4 @@ body.oncontact .panel{padding-top:22px;padding-bottom:18px}
 .cforgot .pwrules{text-align:left}
 .cforgot .pwrules{margin-bottom:12px}
 .nextrow{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:26px}.nextrow .next{margin-top:0}
+.legal b{color:#fff}@media print{.legal b{color:#111!important}}
