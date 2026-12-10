@@ -532,3 +532,20 @@ body.onform .corner a:last-child{padding-right:0;margin-right:0}
 
 /* SV-02 Contact (T42): gold Home button top left, like the simple pages */
 body.oncontact .tophome{display:inline-flex}
+/* SV-03 Log In */
+.fcard.login .wide{width:100%;justify-content:center;margin-top:4px}
+.fcard.login .fmsg{min-height:20px;margin:2px 0 8px}
+.fcard.login .lrow{margin-top:14px;text-align:center}
+.fcard.login .lstudent{margin-top:16px;padding-top:14px;border-top:1px solid rgba(212,175,55,.22);font-size:13px;color:var(--soft);text-align:center}
+.fcard.login .pin.big{display:flex;gap:10px;justify-content:center;margin:18px 0 8px}
+.fcard.login .pin.big input{width:46px;height:54px;font-size:24px;text-align:center}
+.fcard.login .lagain{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.fcard.login .again{display:inline-block;padding:4px 11px;border:0;border-radius:4px;background:linear-gradient(180deg,#f3d77a,#d4af37);color:#0a1033;font:600 12.5px system-ui,"Segoe UI",sans-serif;cursor:pointer;box-shadow:0 2px 6px -2px rgba(0,0,0,.6)}
+.fcard.login .again:hover{filter:brightness(1.1)}
+.fcard.login .codenote{text-align:center;margin-top:10px}
+.lfoot{margin-top:26px;font-size:14px;color:var(--soft)}.lfoot a{color:var(--gold2)}.lfoot span{margin:0 10px}
+.fcard.login.shake0,.fcard.login.shake1{animation:none}
+.fcard.login.shake0{animation:shakeA .3s}.fcard.login.shake1{animation:shakeB .3s}
+@keyframes shakeA{0%,100%{transform:none}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes shakeB{0%,100%{transform:none}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@media print{.fcard.login .again{background:#fff!important;border:1px solid #c9a64a!important;color:#081030!important}.lfoot a{color:#7a5a10!important}}

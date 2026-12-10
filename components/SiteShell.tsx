@@ -15,7 +15,7 @@ const MENU = [
   { href: '/testing', label: 'Testing' },
   { href: '/register-your-school', label: 'Register your school' },
 ];
-const FORM_PAGES = ['/register', '/forgot-password', '/certificate-check', '/privacy']; // SV-01, SV-04, SV-05, SV-06: the home menu does not apply; the sidebar shows instructions
+const FORM_PAGES = ['/register', '/login', '/forgot-password', '/certificate-check', '/privacy']; // SV-01, SV-04, SV-05, SV-06: the home menu does not apply; the sidebar shows instructions
 
 export default function SiteShell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
