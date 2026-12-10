@@ -4,6 +4,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import RegSideHelp from './RegSideHelp';
+import SideNote from './SideNote';
 import { useCallback, useEffect, useRef } from 'react';
 
 const MENU = [
@@ -14,7 +15,7 @@ const MENU = [
   { href: '/testing', label: 'Testing' },
   { href: '/register-your-school', label: 'Register your school' },
 ];
-const FORM_PAGES = ['/register']; // SV-01: the home menu does not apply; the sidebar shows instructions
+const FORM_PAGES = ['/register', '/forgot-password', '/certificate-check', '/privacy']; // SV-01, SV-04, SV-05, SV-06: the home menu does not apply; the sidebar shows instructions
 
 export default function SiteShell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
@@ -73,7 +74,8 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
             <Link key={m.href} href={m.href} className={active === m.href ? 'on' : undefined} data-p={m.href === '/register-your-school' ? 'register' : undefined} aria-current={active === m.href ? 'page' : undefined}>{m.label}</Link>
           ))}
         </nav>
-        {onForm && <RegSideHelp />}
+        {path === '/register' && <RegSideHelp />}
+        {onForm && path !== '/register' && <SideNote path={path} />}
       </aside>
 
       <Link className="btn gold small tophome" href="/">Home</Link>
@@ -81,7 +83,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
         {!onForm && <Link href="/about">About</Link>}
         <Link href="/contact">Contact</Link>
         {!onForm && <Link href="/student-vision-2027" className="vision">Student Vision 2027</Link>}
-        {!onForm && <Link className="btn gold small" href="/login">Log in</Link>}
+        {(!onForm || path === '/privacy') && <Link className="btn gold small" href="/login">Log in</Link>}
       </div>
 
       <main>{children}</main>
