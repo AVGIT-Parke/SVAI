@@ -642,3 +642,13 @@ body.oncontact .panel{padding-top:22px;padding-bottom:18px}
 body.onvision .tophome{display:inline-flex;left:calc(var(--sw) + 61px)}
 .vtitle{position:fixed;top:78px;left:calc(var(--sw) + 61px);z-index:5;margin:0;font-family:var(--mf),serif;font-size:22px;letter-spacing:.08em;color:var(--gold2);font-weight:600;padding-bottom:6px;border-bottom:1px solid var(--line)}
 @media print{.vtitle{position:static;color:#7a5a10}}
+/* SV-08: profile links on board cards + SV-08b/c/d profile (CV) pages */
+.person{display:flex;flex-direction:column}.person .cvlink{margin-top:auto;padding-top:12px;display:inline-flex;align-items:center;gap:8px;color:var(--gold2);font-weight:600;font-size:14px;text-decoration:none}
+.person .cvlink:hover{text-decoration:underline}
+.cvpage{max-width:900px}.cvback{color:var(--gold2);text-decoration:none;font-weight:600;font-size:15px}
+.cvhead{display:flex;align-items:center;gap:24px;margin:26px 0 30px}.cvhead .ini{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font:600 32px var(--mf),serif;color:#0b1033;background:radial-gradient(circle at 35% 30%,#fbe9a6,#d4af37 60%,#8e6c17)}
+.cvhead h2{margin:0}.cvhead .role{margin:4px 0 0;color:var(--gold2);letter-spacing:.03em}
+.cvparts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.cvparts section{background:linear-gradient(180deg,rgba(20,30,78,.6),rgba(10,18,56,.6));border-radius:10px;padding:18px 22px;box-shadow:inset 0 0 0 1px rgba(212,175,55,.32);min-height:120px}
+.cvparts h3{margin:0 0 8px;font-family:Georgia,serif;font-weight:400;color:#fff;font-size:20px}.cvsoon{color:var(--soft);font-style:italic;margin:0}
+@media print{.cvhead .role,.cvback,.person .cvlink{color:#7a5a10!important}.cvparts section{background:#fff!important}.cvparts h3{color:#111!important}}

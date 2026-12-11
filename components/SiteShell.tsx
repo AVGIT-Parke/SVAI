@@ -98,7 +98,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
         {!onForm && !bare && <Link href="/about">About</Link>}
         {!bare && <Link href="/contact">Contact</Link>}
         {!onForm && !bare && !onVision && <Link href="/student-vision-2027" className="vision">Student Vision 2027</Link>}
-        {((!onForm && !bare && !onVision) || path === '/privacy') && <Link className="btn gold small" href="/login">Log in</Link>}
+        {((!onForm && !bare && !onVision && !path.startsWith('/about')) || path === '/privacy') && <Link className="btn gold small" href="/login">Log in</Link>}
       </div>
 
       <main>{children}</main>

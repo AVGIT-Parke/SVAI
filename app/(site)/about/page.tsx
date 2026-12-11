@@ -10,10 +10,10 @@ const VALUES: [string, string, string, string][] = [
   ['Within reach', 'सबकी पहुँच में', 'Taken at their own school, even on weak internet.', 'अपने ही विद्यालय में, कमज़ोर इंटरनेट पर भी।'],
   ['Teachers first', 'शिक्षक पहले', 'We build to save teachers time, not add work.', 'हम शिक्षकों का समय बचाने के लिए बनाते हैं।'],
 ];
-const BOARD: [string, string, string, string, string][] = [
-  ['PM', 'Prajjwal Mazumder', 'Board Member', 'Many years working in education in India.', 'भारत में शिक्षा के क्षेत्र में कई वर्षों का अनुभव।'],
-  ['WC', 'W. Parke Cole', 'Founder and Board Member', 'Entrepreneur and founder of Silicon Valley AI. Has also taught high school mathematics in Los Angeles County.', 'उद्यमी और सिलिकॉन वैली AI के संस्थापक। लॉस एंजेलिस काउंटी में हाई स्कूल के विद्यार्थियों को गणित भी पढ़ाया है।'],
-  ['PS', 'Peter Stockman', 'Board Member', 'Led international education at the Ford Motor Company for more than ten years.', 'फ़ोर्ड मोटर कंपनी में दस वर्ष से अधिक समय तक अंतरराष्ट्रीय शिक्षा का नेतृत्व किया।'],
+const BOARD: [string, string, string, string, string, string][] = [
+  ['PM', 'Prajjwal Mazumder', 'Board Member', 'Many years working in education in India.', 'भारत में शिक्षा के क्षेत्र में कई वर्षों का अनुभव।', 'prajjwal-mazumder'],
+  ['WC', 'W. Parke Cole', 'Founder and Board Member', 'Entrepreneur and founder of Silicon Valley AI.', 'उद्यमी और सिलिकॉन वैली AI के संस्थापक।', 'parke-cole'],
+  ['PS', 'Peter Stockman', 'Board Member', 'Led international education at the Ford Motor Company for more than ten years.', 'फ़ोर्ड मोटर कंपनी में दस वर्ष से अधिक समय तक अंतरराष्ट्रीय शिक्षा का नेतृत्व किया।', 'peter-stockman'],
 ];
 const JOURNEY: [string, string, string][] = [
   ['2026', 'Silicon Valley AI founded in California.', 'कैलिफ़ोर्निया में स्थापना।'],
@@ -37,11 +37,12 @@ export default function Page() {
 
         <section className="aboutsec board">
           <h3 className="sech">Our board &middot; <span lang="hi">हमारा बोर्ड</span></h3>
-          <div className="cards">{BOARD.map(([ini, name, role, p, ph]) => (
+          <div className="cards">{BOARD.map(([ini, name, role, p, ph, slug]) => (
             <div className="person" key={name}>
               <div className="ini">{ini}</div>
               <b>{name}</b><span className="role">{role}</span>
               <p>{p}</p><p className="hiline" lang="hi">{ph}</p>
+              <Link className="cvlink" href={'/about/' + slug}>Read full profile &rarr;</Link>
             </div>
           ))}</div>
         </section>
