@@ -687,3 +687,7 @@ body.onvision .tophome{display:inline-flex;left:calc(var(--sw) + 61px)}
 .box.steps p{margin:6px 0 0;font-size:13px;color:var(--gold2)}
 .tk{min-height:170px}.tk h3{min-height:0}
 @media print{.box.steps li,.box.steps p{color:#333!important}.box.steps li b{color:#081030!important}}
+/* SV-00d T17: Hindi under each certificate box */
+.six p.sixhi{font-size:13.5px;line-height:1.45;color:var(--gold2);opacity:.85;margin-top:4px}
+@media print{.six p.sixhi{color:#7a5a10!important}}
+#certificates .intro{max-width:1000px;margin-bottom:16px}#certificates .consentline{margin:-4px 0 14px}#certificates .six{gap:16px 40px}#certificates .six p:not(.sixhi){font-size:15.5px;line-height:1.5}#certificates .six div{padding-top:10px}
