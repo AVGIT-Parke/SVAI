@@ -5,12 +5,13 @@ import { useState } from 'react';
 
 type V = { q: number; key: boolean; locked: boolean; up: number };
 const TESTS = [{ code: 'CBSE 417', grades: 'Classes 9 and 10' }, { code: 'CBSE 843', grades: 'Classes 11 and 12' }];
-const start = (): V[][] => TESTS.map((_, t) => [0, 1, 2, 3, 4].map(v => ({ q: t === 0 ? (v < 3 ? 40 : 0) : (v < 1 ? 40 : 0), key: t === 0 ? v < 2 : v < 1, locked: false, up: 0 })));
+const QN = 120; // William 12-10 (SVAI-6): leaning to 120 questions, 30 seconds each, 1 hour. Not final.
+const start = (): V[][] => TESTS.map((_, t) => [0, 1, 2, 3, 4].map(v => ({ q: t === 0 ? (v < 3 ? QN : 0) : (v < 1 ? QN : 0), key: t === 0 ? v < 2 : v < 1, locked: false, up: 0 })));
 
 export default function TestingData() {
   const [g, setG] = useState(start);
   const [msg, setMsg] = useState<{ t: string; warn?: boolean }>({ t: '' });
-  const [qn, setQn] = useState(40), [mins, setMins] = useState(60), [pass, setPass] = useState(50);
+  const [qn, setQn] = useState(QN), [mins, setMins] = useState(60), [pass, setPass] = useState(50);
   const allLocked = g.every(r => r.every(v => v.locked));
   const ready = g.every(r => r.every(v => v.q === qn && v.key));
   const set = (t: number, v: number, p: Partial<V>) => setG(old => old.map((r, i) => i !== t ? r : r.map((x, k) => k !== v ? x : { ...x, ...p })));
@@ -18,7 +19,7 @@ export default function TestingData() {
     set(t, v, { up: 100 });
     setTimeout(() => {
       // sample: version 5 of 843 shows what a problem looks like the first time
-      if (t === 1 && v === 4 && g[1][4].q === 0 && !msg.t.startsWith('Row')) { set(t, v, { up: 0, q: 39, key: false }); setMsg({ t: 'Row 17: no correct answer given. Fix the file and upload again.', warn: true }); return; }
+      if (t === 1 && v === 4 && g[1][4].q === 0 && !msg.t.startsWith('Row')) { set(t, v, { up: 0, q: QN - 1, key: false }); setMsg({ t: 'Row 17: no correct answer given. Fix the file and upload again.', warn: true }); return; }
       set(t, v, { up: 0, q: qn, key: true }); setMsg({ t: `${qn} questions loaded for ${TESTS[t].code} Version ${v + 1}.` });
     }, 1300);
   };
