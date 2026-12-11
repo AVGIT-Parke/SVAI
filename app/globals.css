@@ -772,3 +772,5 @@ body.splashing .crumbs{display:none}
 .sgfoot:has(.tsgate){align-items:stretch}.sgfoot .tsgate{display:flex;align-items:center;justify-content:flex-end;box-sizing:border-box;padding:6px 16px}
 .sgfoot .tsgate b{margin-left:4px}.sgfoot:has(.tsgate) .btn.gold{display:inline-flex;align-items:center}
 .sgfoot .tsgate{max-width:680px;font-size:14px;display:block;text-align:right;align-content:center}.sgfoot .tsgate .tsturn{font-style:normal;color:#ffe2a8;margin-left:4px}
+.rsact:has(.tsgate){display:flex;align-items:stretch;gap:14px}.rsact .tsgate{margin-left:0;flex:1;max-width:none;display:block;align-content:center;text-align:right;font-size:14px;padding:6px 16px}
+.rsact .tsgate .tsturn{font-style:normal;color:#ffe2a8;margin-left:4px}.rsact .fmsg:empty{display:none}.rsact:has(.tsgate) .btn.gold{display:inline-flex;align-items:center}
