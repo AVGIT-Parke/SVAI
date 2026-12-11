@@ -736,3 +736,10 @@ body.onvision .tophome{display:inline-flex;left:calc(var(--sw) + 61px)}
 #prin-24 .rsready{text-align:center;font-size:17px;margin:6px auto 14px}
 #prin-24 .rsready.wait{color:#e6c46a;opacity:.85}
 @media print{#prin-24 .rsready.wait{color:#7a5a10!important}#prin-24 .rsready{color:#1d7a38!important}}
+/* Breadcrumb trail (all areas, DESIGN.md "Breadcrumbs"): one quiet line top left of the main space */
+.crumbs{position:fixed;top:26px;left:calc(var(--sw) + 61px);z-index:5;font-size:13px;letter-spacing:.02em;color:rgba(185,189,211,.62);white-space:nowrap}
+.crumbs a{color:rgba(185,189,211,.78);text-decoration:none}.crumbs a:hover{color:var(--gold2);text-decoration:underline}
+.crumbs i{font-style:normal;margin:0 8px;opacity:.6}
+body.onform .crumbs{left:calc(var(--sw) + 134px)}body.oncontact .crumbs{left:134px}body.onvision .crumbs{left:calc(var(--sw) + 161px)}
+body.splashing .crumbs{display:none}
+@media print{.crumbs{display:none!important}}

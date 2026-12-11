@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import RegSideHelp from './RegSideHelp';
 import SideNote from './SideNote';
+import Crumbs, { publicTrail } from './Crumbs';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 const MENU = [
@@ -94,6 +95,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       <Link className="btn gold small tophome" href="/">Home</Link>
+      <Crumbs items={publicTrail(path, vh)} />
       <div className="corner">
         {!onForm && !bare && <Link href="/about">About</Link>}
         {!bare && <Link href="/contact">Contact</Link>}
