@@ -9,7 +9,7 @@ const TRACK = [
   { n: '2', t: 'Teachers registered', big: '3', of: 'of 4', pct: 75, note: 'Mr. Suresh Menon has not registered yet', href: '/principal/teachers', go: 'Teachers', state: 'now' },
   { n: '3', t: 'Test dates set', big: '5', of: 'sessions', pct: 100, note: '14 and 15 January · 200 seats', href: '/principal/test-dates', go: 'Test dates', state: 'ok' },
   { n: '4', t: 'Students in a test slot', big: '172', of: 'of 186', pct: 92, note: '14 students have no time slot yet', href: '/principal/students', go: 'Slots', state: 'now' },
-  { n: '5', t: 'PIN slips handed out', big: '120', of: 'of 186', pct: 65, note: 'Print the rest from Students', href: '/principal/students', go: 'Slips', state: 'now' },
+  { n: '5', t: 'Student list sent to SVAI', big: 'Not yet', of: '', pct: 0, note: 'Tick parent permission, then send the full list', href: '/principal/students', go: 'Send list', state: 'now' },
   { n: '6', t: 'Payment', big: '—', of: '', pct: 0, note: 'SVAI emails your payment link when you send the full list', href: '/principal/invoice', go: 'Invoice', state: 'wait' },
 ];
 const TODO = [
@@ -17,7 +17,7 @@ const TODO = [
   ['Enter the last 14 students', '/principal/students'],
   ['Remind Mr. Suresh Menon to register', '/principal/teachers'],
   ['Put 14 students in a test slot', '/principal/students'],
-  ['Tick parent consent, then send the full list to SVAI', '/principal/students'],
+  ['Tick parent or guardian permission, then send the full list to SVAI', '/principal/students'],
 ];
 const DATES = [
   ['Send full student list', 'when ready', 'now'],

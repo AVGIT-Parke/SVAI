@@ -10,14 +10,15 @@ const COLS: { k: keyof Student; t: string; w: number }[] = [
   { k: 'badge', t: 'Badge no.', w: 92 }, { k: 'first', t: 'First name', w: 150 }, { k: 'last', t: 'Last name', w: 150 },
   { k: 'cls', t: 'Class', w: 62 }, { k: 'sec', t: 'Section', w: 70 },
 ];
-const blank = (): Student => ({ badge: '', first: '', last: '', cls: '', sec: '', slot: '', slip: false });
+const blank = (): Student => ({ badge: '', first: '', last: '', cls: '', sec: '', slot: '', share: false });
 const TEMPLATE = 'Badge no.,First name,Last name,Class,Section\n1001,Aarav,Sharma,9,A\n';
 
 export default function StudentGrid() {
   const [rows, setRows] = useState<Student[]>(sampleStudents);
   const [tab, setTab] = useState('all'), [q, setQ] = useState('');
-  const [consent, setConsent] = useState(false), [sent, setSent] = useState(false), [msg, setMsg] = useState('');
+  const [consent, setConsentRaw] = useState(false), [stamp, setStamp] = useState(''), [sent, setSent] = useState(false), [msg, setMsg] = useState('');
   const file = useRef<HTMLInputElement>(null);
+  const setConsent = (v: boolean) => { setConsentRaw(v); setStamp(v ? new Date().toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : ''); };
 
   const filled = rows.filter(r => Object.values(r).some(v => v && v !== true) && (r.badge || r.first || r.last));
   const dupes = useMemo(() => { const c: Record<string, number> = {}; rows.forEach(r => { if (r.badge) c[r.badge] = (c[r.badge] || 0) + 1; }); return c; }, [rows]);
@@ -32,7 +33,7 @@ export default function StudentGrid() {
   const errors = rows.filter(rowBad).length;
   const counts = { '9': 0, '10': 0, '11': 0, '12': 0 } as Record<string, number>;
   filled.forEach(r => { if (counts[r.cls] !== undefined) counts[r.cls]++; });
-  const noSlot = filled.filter(r => !r.slot).length, slips = filled.filter(r => r.slip).length;
+  const noSlot = filled.filter(r => !r.slot).length;
 
   const set = (i: number, k: keyof Student, v: string | boolean) => setRows(rs => { const n = [...rs]; n[i] = { ...n[i], [k]: v }; return n; });
   /* Paste from Excel: tab-separated lines fill down and across from the cell you paste into */
@@ -62,7 +63,7 @@ export default function StudentGrid() {
   };
   const send = () => {
     if (errors) return setMsg('Please fix the ' + errors + ' rows shown in red first.');
-    if (!consent) return setMsg('Please tick the parent consent box first.');
+    if (!consent) return setMsg('Please tick the parent or guardian permission box first.');
     setSent(true); setMsg('');
   };
 
@@ -97,7 +98,7 @@ export default function StudentGrid() {
 
       <div className="sgwrap">
         <table className="sg">
-          <thead><tr><th className="rn">#</th>{COLS.map(c => <th key={c.k} style={{ width: c.w }}>{c.t}</th>)}<th>Course</th><th>Test slot</th><th>PIN slip</th><th></th></tr></thead>
+          <thead><tr><th className="rn">#</th>{COLS.map(c => <th key={c.k} style={{ width: c.w }}>{c.t}</th>)}<th>Course</th><th>Test slot</th><th className="sharecol" title="Optional. Tick only if this student's parent or guardian agreed. Never needed to take the test.">Share certificate*</th><th></th></tr></thead>
           <tbody>
             {shown.map(({ r, i }) => (
               <tr key={i} className={rowBad(r) ? 'bad' : ''}>
@@ -109,7 +110,7 @@ export default function StudentGrid() {
                 ))}
                 <td className="auto">{course(r.cls)}</td>
                 <td><select value={r.slot} onChange={e => set(i, 'slot', e.target.value)} aria-label={'Test slot row ' + (i + 1)}><option value="">Choose</option>{SLOTS.map(s => <option key={s.id} value={s.id}>{s.label}</option>)}</select></td>
-                <td className="auto">{r.slip ? 'Printed' : (r.badge ? <button className="mini2" onClick={() => set(i, 'slip', true)}>Print</button> : '')}</td>
+                <td className="share">{(r.badge || r.first) ? <input type="checkbox" checked={r.share} disabled={sent} onChange={e => set(i, 'share', e.target.checked)} aria-label={'Share certificate, row ' + (i + 1)} /> : null}</td>
                 <td className="x"><button title="Remove this row" aria-label={'Remove row ' + (i + 1)} disabled={sent} onClick={() => setRows(rs => rs.filter((_, j) => j !== i))}>×</button></td>
               </tr>
             ))}
@@ -118,7 +119,11 @@ export default function StudentGrid() {
       </div>
 
       <div className="sgfoot">
-        <label className="agree"><input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} disabled={sent} /><span>The school holds signed parent consent for every student listed.</span></label>
+        <div className="consents">
+          <label className="agree"><input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} disabled={sent} /><span>The school holds verifiable permission from a parent or legal guardian for every student listed. <b className="req">Required</b></span></label>
+          {consent && <small className="tickrec">Ticked by Dr. Anita Rao, Principal &middot; {stamp}. SVAI keeps a record of who ticked and when.</small>}
+          <small className="sharenote">* Share certificate (optional, per student): share this student&rsquo;s certificate with US and international AI companies for HR and recruitment reference. Tick only with the parent&rsquo;s agreement. Never a condition of taking the test.</small>
+        </div>
         <span className="fmsg" role="status">{msg}</span>
         {sent
           ? <span className="sentnote">Sent to SVAI. SVAI will email your payment link.</span>

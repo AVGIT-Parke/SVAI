@@ -652,3 +652,12 @@ body.onvision .tophome{display:inline-flex;left:calc(var(--sw) + 61px)}
 .cvparts section{background:linear-gradient(180deg,rgba(20,30,78,.6),rgba(10,18,56,.6));border-radius:10px;padding:18px 22px;box-shadow:inset 0 0 0 1px rgba(212,175,55,.32);min-height:120px}
 .cvparts h3{margin:0 0 8px;font-family:Georgia,serif;font-weight:400;color:#fff;font-size:20px}.cvsoon{color:var(--soft);font-style:italic;margin:0}
 @media print{.cvhead .role,.cvback,.person .cvlink{color:#7a5a10!important}.cvparts section{background:#fff!important}.cvparts h3{color:#111!important}}
+/* ---- PRIN-21 v4 (12-10, 7C): PIN slips dropped; share-certificate column + permission record ---- */
+.sg th.sharecol{width:96px;white-space:nowrap;cursor:help}
+.sg td.share{text-align:center}.sg td.share input{width:16px;height:16px;accent-color:#d4af37;cursor:pointer}
+.consents{display:flex;flex-direction:column;gap:3px;margin-right:auto;max-width:760px}
+.consents .agree{margin:0}.consents .req{font:600 11px system-ui,sans-serif;color:#0a1033;background:var(--gold);border-radius:3px;padding:1px 6px;margin-left:6px}
+.consents small{font-size:12px;line-height:1.35;color:var(--soft)}.consents .tickrec{color:#9fe0b2}
+.sgfoot{align-items:flex-end}
+@media print{.consents small{color:#333!important}.consents .tickrec{color:#1d7a38!important}.consents .req{background:#fff!important;border:1px solid #c9a64a}}
+.sgfoot .btn{white-space:nowrap;flex:none}.consents small{font-size:11.5px}.consents .agree{font-size:14px}
