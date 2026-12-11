@@ -691,3 +691,28 @@ body.onvision .tophome{display:inline-flex;left:calc(var(--sw) + 61px)}
 .six p.sixhi{font-size:13.5px;line-height:1.45;color:var(--gold2);opacity:.85;margin-top:4px}
 @media print{.six p.sixhi{color:#7a5a10!important}}
 #certificates .intro{max-width:1000px;margin-bottom:16px}#certificates .consentline{margin:-4px 0 14px}#certificates .six{gap:16px 40px}#certificates .six p:not(.sixhi){font-size:15.5px;line-height:1.5}#certificates .six div{padding-top:10px}
+/* ---- PRIN-22 School numbers and test dates v1 (12-11, 7C T13) ---- */
+#prin-22{padding-top:62px;padding-bottom:12px}#prin-22 .in{margin:0 auto}#prin-22 h2{font-size:40px}#prin-22 .welcome{margin-bottom:10px}
+.tpgrid{display:grid;grid-template-columns:330px minmax(0,1fr);gap:14px}
+.tpt{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:8px}
+.tpt td{padding:3px 0;border-bottom:1px solid rgba(212,175,55,.12);color:var(--ivory)}.tpt td small{color:var(--soft);margin-left:6px;font-size:12px}
+.tpt td:last-child{width:84px;text-align:right}
+.tpt input{width:76px;height:28px;box-sizing:border-box;border:0;border-radius:4px;background:rgba(4,9,32,.75);box-shadow:inset 0 0 0 1px rgba(160,172,220,.28);color:var(--ivory);font:14px system-ui,sans-serif;padding:0 8px;text-align:right}
+.tpt input.lname{width:180px;text-align:left}
+.tpt tr.sum td{color:var(--gold2);border-bottom:0}.tpt tr.sum b{font:400 22px Georgia,serif;color:var(--ivory);padding-right:8px}
+.tpprop{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:8px;border-top:1px solid rgba(212,175,55,.3);font-size:13px;color:var(--soft)}
+.tpprop select,.tps select{background:rgba(4,9,32,.75);color:var(--ivory);border:0;box-shadow:inset 0 0 0 1px rgba(160,172,220,.28);border-radius:4px;height:28px;font:13px system-ui,sans-serif;padding:0 6px;margin-left:6px}
+.tps select{margin:0;width:100%;box-shadow:none;background:transparent;height:27px}.tps select option{background:#0d1745}
+.tpsess{display:flex;flex-direction:column;min-height:0}
+.tpsess h4 span{font:12px system-ui,sans-serif;letter-spacing:0;color:var(--soft);margin-left:10px;text-transform:none}
+.tpchecks{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tpchecks span{font:600 12.5px system-ui,sans-serif;padding:4px 10px;border-radius:4px}
+.tpchecks .ok{background:rgba(47,174,79,.18);color:#9fe0b2}.tpchecks .bad{background:rgba(255,90,70,.22);color:#ffb3a5}
+.tpwrap{max-height:268px;overflow:auto;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(212,175,55,.3)}
+.tps th{padding:6px}.tps tr.bad td{background:rgba(255,90,70,.22)}
+.tpadd{align-self:flex-start;margin-top:8px}
+.tpstatus{font-size:14px;font-weight:600;margin-right:auto}.tpstatus.ok{color:#9fe0b2}.tpstatus.bad{color:#ffb3a5}
+@media print{.tpt td,.tpt input,.tps select{color:#081030!important;background:#fff!important}.tpt tr.sum td,.tpsess h4 span{color:#333!important}.tpchecks .ok{background:#e7f6ea!important;color:#1d7a38!important}.tpchecks .bad{background:#fde5e0!important;color:#a3311d!important}.tpstatus.ok{color:#1d7a38!important}.tpwrap{max-height:none;overflow:visible}}
+/* PRIN-20 v8: six steps in the steps box (3 x 2) */
+.box.steps ol{row-gap:6px}.box.steps li{font-size:13px}.box.steps p{margin-top:4px}
+.tpprop .btn{white-space:nowrap}.tpt td{padding:2px 0}.tpt{margin-bottom:6px}#prin-22 h2{margin-bottom:4px}.tpwrap{max-height:250px}
