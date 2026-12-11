@@ -1,11 +1,13 @@
 'use client';
-/* SV-02 form. Draft: nothing is sent yet; the real site emails the SVAI business inbox. */
-import Link from 'next/link';
-import { useState } from 'react';
+/* SV-02 form. Draft: nothing is sent yet; the real site emails the SVAI business inbox. After Send: "Sent" for 2.5 s, then Home. */
+import { useRouter } from 'next/navigation';
+import { useEffect, useState } from 'react';
 import Arrow from './Arrow';
 
 export default function ContactForm() {
+  const router = useRouter();
   const [msg, setMsg] = useState(''), [sent, setSent] = useState(false);
+  useEffect(() => { if (!sent) return; const t = setTimeout(() => router.push('/'), 2500); return () => clearTimeout(t); }, [sent, router]); // back to Home by itself
   const submit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault(); const f = new FormData(e.currentTarget);
     if (!f.get('name') || !f.get('email') || !f.get('message')) return setMsg('Please add your name, email and message.');
@@ -32,7 +34,7 @@ export default function ContactForm() {
         <div className="seal"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></div>
         <h3>Sent</h3>
         <p>Thank you. SVAI will reply by email.</p>
-        <p style={{ marginTop: 22 }}><Link className="btn line small" href="/">Back to Home</Link></p>
+        <p className="demo-note">Taking you back to Home&hellip;</p>
       </div>
     </div>
   );
