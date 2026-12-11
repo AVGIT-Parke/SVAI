@@ -92,7 +92,7 @@ export default function StudentGrid() {
 
       <div className="sgwrap">
         <table className="sg">
-          <thead><tr><th className="rn">#</th>{COLS.map(c => <th key={c.k} style={{ width: c.w }}>{c.t}</th>)}<th>Course</th><th>Test slot</th><th className="sharecol" title="Optional. Tick only if this student's parent or guardian agreed. Never needed to take the test.">Share certificate*</th><th></th></tr></thead>
+          <thead><tr><th className="rn">#</th>{COLS.map(c => <th key={c.k} style={{ width: c.w }}>{c.t}</th>)}<th>Course</th><th>Test slot</th><th></th></tr></thead>
           <tbody>
             {shown.map(({ r, i }) => (
               <tr key={i} className={rowBad(r) ? 'bad' : ''}>
@@ -104,7 +104,6 @@ export default function StudentGrid() {
                 ))}
                 <td className="auto">{course(r.cls)}</td>
                 <td><select value={r.slot} onChange={e => set(i, 'slot', e.target.value)} aria-label={'Test slot row ' + (i + 1)}><option value="">Choose</option>{SLOTS.map(s => <option key={s.id} value={s.id}>{s.label}</option>)}</select></td>
-                <td className="share">{(r.badge || r.first) ? <input type="checkbox" checked={r.share} disabled={sent} onChange={e => set(i, 'share', e.target.checked)} aria-label={'Share certificate, row ' + (i + 1)} /> : null}</td>
                 <td className="x"><button title="Remove this row" aria-label={'Remove row ' + (i + 1)} disabled={sent} onClick={() => setRows(rs => rs.filter((_, j) => j !== i))}>×</button></td>
               </tr>
             ))}
@@ -114,7 +113,6 @@ export default function StudentGrid() {
 
       <div className="sgfoot">
         <div className="consents">
-          <small className="sharenote">* Share certificate (optional, per student): share this student&rsquo;s certificate with US and international AI companies for HR and recruitment reference. Tick only with the parent&rsquo;s agreement. Never a condition of taking the test.</small>
         </div>
         <span className="fmsg" role="status">{msg}</span>
         {errors

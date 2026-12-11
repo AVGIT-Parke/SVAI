@@ -763,3 +763,8 @@ body.splashing .crumbs{display:none}
 .tsgrid{grid-template-columns:400px minmax(0,1fr)}.tsform input,.tsform select{min-width:0;width:100%}
 .tset .tps td{white-space:nowrap}.tset .tps td:nth-child(5){width:44%}.tset .tpwrap{max-height:310px}
 .tst td{padding:4px}.tst td b{display:inline;margin-right:8px}.tst td small{display:block}
+.tset h4 .tsup{font:600 12px system-ui,sans-serif;padding:3px 9px;border-radius:4px}.tset h4 .tsup.ok{background:rgba(47,174,79,.18);color:#9fe0b2}.tset h4 .tsup.bad{background:rgba(230,196,106,.18);color:#e6c46a}
+.tsgate{margin-left:auto;margin-right:14px;max-width:520px;font:600 15px/1.35 system-ui,sans-serif;padding:10px 14px;border-radius:6px;text-align:right}
+.tsgate.bad{background:rgba(255,90,70,.16);color:#ffc0b3;box-shadow:inset 0 0 0 1px rgba(255,90,70,.45)}.tsgate.ok{background:rgba(47,174,79,.16);color:#9fe0b2;box-shadow:inset 0 0 0 1px rgba(47,174,79,.45)}
+.tset .sgfoot .fmsg:empty{display:none}
+.rsbox .agree.opt{margin-top:10px}.rsbox .optl{font:600 11px system-ui,sans-serif;padding:2px 7px;border-radius:3px;background:rgba(160,172,220,.2);color:var(--soft);margin-left:6px}

@@ -63,7 +63,7 @@ export default function TeacherSetup() {
             <select value={f.course} onChange={e => setF({ ...f, course: e.target.value })} aria-label="Course">{COURSES.map(c => <option key={c}>{c}</option>)}</select>
             <button className="btn line mini" onClick={add}>Add teacher and send code</button>
           </div>
-          <h4>Teachers <span>{ts.length} added &middot; {ts.filter(t => t.status === 'Signed up').length} signed up</span></h4>
+          <h4>Teachers <span className={'tsup ' + (ts.every(t => t.status === 'Signed up') ? 'ok' : 'bad')}>{ts.filter(t => t.status === 'Signed up').length} of {ts.length} signed up {ts.every(t => t.status === 'Signed up') ? '✓' : ''}</span></h4>
           <table className="tst"><tbody>
             {ts.map((t, i) => (
               <tr key={t.email}>
@@ -95,10 +95,10 @@ export default function TeacherSetup() {
         </div>
       </div>
       <div className="sgfoot">
-        <span className={'tpstatus ' + (ok ? 'ok' : 'bad')}>{ok ? 'Every session has a supervising teacher.' : covered < ss.length ? (ss.length - covered) + ' session' + (ss.length - covered > 1 ? 's need' : ' needs') + ' a teacher.' : 'Some sessions need a different teacher (shown in red).'}</span>
+        <span className={'tsgate ' + (ok ? 'ok' : 'bad')}>{ok ? '✓ Every session has a supervising teacher. You can go on to Step 4.' : <>You can&rsquo;t go on to Step 4 until every session has a teacher. <b>{covered < ss.length ? (ss.length - covered) + ' session' + (ss.length - covered > 1 ? 's still need' : ' still needs') + ' one.' : bad + ' session' + (bad > 1 ? 's need' : ' needs') + ' a different teacher (in red).'}</b></>}</span>
         <span className="fmsg" role="status">{msg}</span>
         {ok ? <Link className="btn gold" href="/principal/submit">Save and go to Step 4: Review <Arrow /></Link>
-          : <button className="btn gold" onClick={() => setMsg('Please choose a teacher for every session first.')}>Save and go to Step 4: Review <Arrow /></button>}
+          : <button className="btn gold" onClick={() => setMsg('')}>Save and go to Step 4: Review <Arrow /></button>}
       </div>
     </div>
   );
