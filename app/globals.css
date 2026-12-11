@@ -677,3 +677,13 @@ body.onvision .tophome{display:inline-flex;left:calc(var(--sw) + 61px)}
 .tline li.soon i{background:var(--saf);box-shadow:none}.tline li.soon span{color:#ffb98a}
 .tline li.gold i{background:var(--gold2);box-shadow:none}.tline li.gold b,.tline li.gold span{color:var(--gold2)}
 @media print{.tkgroups span{color:#7a5a10!important}.tline li b{color:#081030!important}.tline li span{color:#333!important}.tline li i{background:#fff!important}.tline li.today i{box-shadow:inset 0 0 0 2px #081030!important}}
+/* ---- PRIN-20 v7 (12-10, 7C T9): steps box above the cards ---- */
+#prin-20 .welcome{margin-bottom:8px}
+.box.steps{padding:8px 16px 8px!important;margin-bottom:10px}
+.box.steps ol{margin:4px 0 2px;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:st}
+.box.steps li{counter-increment:st;position:relative;padding-left:30px;font-size:13.5px;line-height:1.35;color:var(--soft)}
+.box.steps li:before{content:counter(st);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:600 12px var(--mf),serif;background:var(--gold);color:#0a1033}
+.box.steps li b{color:var(--ivory)}
+.box.steps p{margin:6px 0 0;font-size:13px;color:var(--gold2)}
+.tk{min-height:170px}.tk h3{min-height:0}
+@media print{.box.steps li,.box.steps p{color:#333!important}.box.steps li b{color:#081030!important}}
