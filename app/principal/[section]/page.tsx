@@ -1,7 +1,6 @@
 import { notFound } from 'next/navigation';
 import ComingNext from '@/components/ComingNext';
 const PAGES: Record<string, [string, string]> = {
-  'test-dates': ['Test dates', 'PRIN-22 Test Date Setting: pick test days and time slots for each room.'],
   teachers: ['Teachers', 'PRIN-23 Teachers: name the teachers who run each test room.'],
   invoice: ['Invoice', 'PRIN-24 Invoice: the invoice in rupees, to print or save as PDF.'],
   results: ['Results', 'PRIN-25 Results and Certificates: see results once SVAI releases them, and print certificates.'],
