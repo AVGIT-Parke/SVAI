@@ -722,3 +722,17 @@ body.onvision .tophome{display:inline-flex;left:calc(var(--sw) + 61px)}
 .box.steps{margin-top:6px}
 .btn.line.isdone{background:#2fae4f;color:#fff;box-shadow:inset 0 0 0 1px #2fae4f}
 @media print{.dashnote{color:#7a5a10!important}.dashnote.green{color:#1d7a38!important}.btn.line.isdone{background:#2fae4f!important;color:#fff!important;border-color:#2fae4f!important}}
+/* ---- PRIN-24 Review and submit v1 (12-11, 7C T15) ---- */
+#prin-24{padding-top:62px;padding-bottom:12px}#prin-24 .in{margin:0 auto}#prin-24 h2{font-size:40px}
+.track.rs3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px}
+.rsbox{max-width:872px;padding:14px 18px!important;margin-top:4px}
+.rsbox .agree{font-size:15px}.rsbox .req{font:600 11px system-ui,sans-serif;color:#0a1033;background:var(--gold);border-radius:3px;padding:1px 6px;margin-left:6px}
+.rsbox .tickrec{display:block;margin:6px 0 0 30px;font-size:12.5px;color:#9fe0b2}
+.rsact{display:flex;align-items:center;justify-content:flex-end;gap:16px;margin-top:12px}
+.btn.gold.off{filter:grayscale(.7);opacity:.6}
+.rsnote{max-width:872px;font-size:13px;color:var(--soft);margin:12px 0 6px}
+.rsprev{margin-top:2px}
+@media print{.rsnote,.rsbox .agree{color:#333!important}.rsbox .tickrec{color:#1d7a38!important}.rsprev{display:none}}
+#prin-24 .rsready{text-align:center;font-size:17px;margin:6px auto 14px}
+#prin-24 .rsready.wait{color:#e6c46a;opacity:.85}
+@media print{#prin-24 .rsready.wait{color:#7a5a10!important}#prin-24 .rsready{color:#1d7a38!important}}

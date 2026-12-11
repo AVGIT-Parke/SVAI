@@ -16,9 +16,8 @@ const TEMPLATE = 'Badge no.,First name,Last name,Class,Section\n1001,Aarav,Sharm
 export default function StudentGrid() {
   const [rows, setRows] = useState<Student[]>(sampleStudents);
   const [tab, setTab] = useState('all'), [q, setQ] = useState('');
-  const [consent, setConsentRaw] = useState(false), [stamp, setStamp] = useState(''), [sent, setSent] = useState(false), [msg, setMsg] = useState('');
+  const sent = false, [msg, setMsg] = useState('');
   const file = useRef<HTMLInputElement>(null);
-  const setConsent = (v: boolean) => { setConsentRaw(v); setStamp(v ? new Date().toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : ''); };
 
   const filled = rows.filter(r => Object.values(r).some(v => v && v !== true) && (r.badge || r.first || r.last));
   const dupes = useMemo(() => { const c: Record<string, number> = {}; rows.forEach(r => { if (r.badge) c[r.badge] = (c[r.badge] || 0) + 1; }); return c; }, [rows]);
@@ -60,11 +59,6 @@ export default function StudentGrid() {
   const template = () => {
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([TEMPLATE], { type: 'text/csv' }));
     a.download = 'SVAI student list template.csv'; a.click();
-  };
-  const send = () => {
-    if (errors) return setMsg('Please fix the ' + errors + ' rows shown in red first.');
-    if (!consent) return setMsg('Please tick the parent or guardian permission box first.');
-    setSent(true); setMsg('');
   };
 
   const shown = rows.map((r, i) => ({ r, i })).filter(({ r }) => (tab === 'all' || r.cls === tab || (tab === 'fix' && rowBad(r)) || (tab === 'noslot' && (r.badge || r.first) && !r.slot)) && (!q || (r.first + ' ' + r.last + ' ' + r.badge).toLowerCase().includes(q.toLowerCase())));
@@ -120,14 +114,12 @@ export default function StudentGrid() {
 
       <div className="sgfoot">
         <div className="consents">
-          <label className="agree"><input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} disabled={sent} /><span>The school holds verifiable permission from a parent or legal guardian for every student listed. <b className="req">Required</b></span></label>
-          {consent && <small className="tickrec">Ticked by Dr. Anita Rao, Principal &middot; {stamp}. SVAI keeps a record of who ticked and when.</small>}
           <small className="sharenote">* Share certificate (optional, per student): share this student&rsquo;s certificate with US and international AI companies for HR and recruitment reference. Tick only with the parent&rsquo;s agreement. Never a condition of taking the test.</small>
         </div>
         <span className="fmsg" role="status">{msg}</span>
-        {sent
-          ? <span className="sentnote">Sent to SVAI. SVAI will email your payment link.</span>
-          : <button className="btn gold" onClick={send}>Send full list to SVAI <Arrow /></button>}
+        {errors
+          ? <button className="btn gold" onClick={() => setMsg('Please fix the ' + errors + ' rows shown in red first.')}>Save and go to Step 3: Teachers <Arrow /></button>
+          : <a className="btn gold" href="/principal/teachers">Save and go to Step 3: Teachers <Arrow /></a>}
       </div>
     </div>
   );
