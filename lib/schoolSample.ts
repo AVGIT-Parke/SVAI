@@ -1,5 +1,5 @@
 /* Sample data for the principal area (draft). Nothing here is real. */
-export const EXPECTED = 200;
+export const EXPECTED = 186; // = total students from Step 1 (PRIN-21)
 export const SLOTS = [
   { id: 'A', label: '14 Jan · 9:30 · Lab 1', room: 'Computer Lab 1', time: '9:30 to 10:30', day: '14 January 2027', seats: 40 },
   { id: 'B', label: '14 Jan · 11:00 · Lab 1', room: 'Computer Lab 1', time: '11:00 to 12:00', day: '14 January 2027', seats: 40 },

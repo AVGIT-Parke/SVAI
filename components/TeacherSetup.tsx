@@ -95,7 +95,7 @@ export default function TeacherSetup() {
         </div>
       </div>
       <div className="sgfoot">
-        <span className={'tsgate ' + (ok ? 'ok' : 'bad')}>{ok ? '✓ Every session has a supervising teacher. You can go on to Step 4.' : <>You can&rsquo;t go on to Step 4 until every session has a teacher. <b>{covered < ss.length ? (ss.length - covered) + ' session' + (ss.length - covered > 1 ? 's still need' : ' still needs') + ' one.' : bad + ' session' + (bad > 1 ? 's need' : ' needs') + ' a different teacher (in red).'}</b></>}</span>
+        <span className={'tsgate ' + (ok ? 'ok' : 'bad')}>{ok ? '✓ Every session has a supervising teacher. You can go on to Step 4.' : <>You can&rsquo;t go on to Step 4 until every session has a teacher. <b>{covered < ss.length ? (ss.length - covered) + ' session' + (ss.length - covered > 1 ? 's still need' : ' still needs') + ' one.' : bad + ' session' + (bad > 1 ? 's need' : ' needs') + ' a different teacher (in red).'}</b> <i className="tsturn">This will turn green when you&rsquo;re ready.</i></>}</span>
         <span className="fmsg" role="status">{msg}</span>
         {ok ? <Link className="btn gold" href="/principal/submit">Save and go to Step 4: Review <Arrow /></Link>
           : <button className="btn gold" onClick={() => setMsg('')}>Save and go to Step 4: Review <Arrow /></button>}
