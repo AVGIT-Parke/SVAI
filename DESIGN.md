@@ -133,5 +133,6 @@ document is corrected.
 One quiet line at the top left of the main space showing where the user is, e.g. `Home › Certificates` or `Dashboard › Students`. Every step except the last is a link back up the tree. Component: `components/Crumbs.tsx` (`<Crumbs items={[...]} />`, class `.crumbs`, 13 px, soft grey at about 60%, gold on hover, hidden in print and during the splash).
 - Public pages start at **Home** (`publicTrail()` in the same file, used by SiteShell). Sits right of the gold Home button where a page has one.
 - Private areas start at **that role's dashboard** (Principal: Dashboard › ..., Teacher, Student, SVAI the same) and never link out to public pages or to Log in. Logging out stays a separate button.
-- No trail on: the splash, Home itself, Log in and Forgot password, the registration steps (SV-01), and the student test screens (Safe Exam Browser).
+- No trail on: the splash, Home itself, Log in and Forgot password, and the student test screens (Safe Exam Browser).
+- SV-01 registration shows `Home › Register your school › Step One: Your PIN` (then Step Two, Step Three, Registered), following the form (William 12-11).
 - A page one level down shows two steps; screens inside a page (lettered a/b/c) may add a third step (e.g. Student Vision 2027 › For Teachers).
