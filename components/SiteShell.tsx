@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import RegSideHelp from './RegSideHelp';
 import SideNote from './SideNote';
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 const MENU = [
   { href: '/', label: 'Home' },
@@ -15,6 +15,12 @@ const MENU = [
   { href: '/testing', label: 'Testing' },
   { href: '/register-your-school', label: 'Register your school' },
 ];
+const VISION = [
+  { id: 'vision', label: 'A Vision' },
+  { id: 'students', label: 'For Students' },
+  { id: 'teachers', label: 'For Teachers' },
+  { id: 'schools', label: 'For Schools' },
+]; // SV-07 Student Vision 2027: its own side menu (William 26-12-10)
 const FORM_PAGES = ['/register', '/certificate-check', '/privacy']; // SV-01, SV-04, SV-05, SV-06: the home menu does not apply; the sidebar shows instructions
 
 export default function SiteShell({ children }: { children: React.ReactNode }) {
@@ -22,6 +28,9 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
   const onForm = FORM_PAGES.includes(path);
   const bare = ['/contact', '/login', '/forgot-password'].includes(path); // SV-02, SV-03: no side menu, logos centred, gold Home top left only
   const active = path === '/register' ? '/register-your-school' : path;
+  const onVision = path === '/student-vision-2027';
+  const [vh, setVh] = useState('vision');
+  useEffect(() => { const f = () => setVh((location.hash || '#vision').slice(1)); f(); addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, [path]);
   const fb = useRef<HTMLImageElement>(null), fn = useRef<HTMLImageElement>(null);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]), anims = useRef<Animation[]>([]);
 
@@ -72,7 +81,9 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
         <div className="slot-badge" id="slotBadge"><img src="/img/badge.webp" alt="Silicon Valley AI veena logo" /></div>
         <div className="slot-banner" id="slotBanner"><img src="/img/banner.webp" alt="Silicon Valley AI" /></div>
         <nav id="menu" aria-label="Main menu">
-          {MENU.map(m => (
+          {onVision ? VISION.map(v => (
+            <a key={v.id} href={'#' + v.id} className={vh === v.id ? 'on' : undefined} aria-current={vh === v.id ? 'page' : undefined}>{v.label}</a>
+          )) : MENU.map(m => (
             <Link key={m.href} href={m.href} className={active === m.href ? 'on' : undefined} data-p={m.href === '/register-your-school' ? 'register' : undefined} aria-current={active === m.href ? 'page' : undefined}>{m.label}</Link>
           ))}
         </nav>
@@ -85,7 +96,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
       <div className="corner">
         {!onForm && !bare && <Link href="/about">About</Link>}
         {!bare && <Link href="/contact">Contact</Link>}
-        {!onForm && !bare && <Link href="/student-vision-2027" className="vision">Student Vision 2027</Link>}
+        {!onForm && !bare && <Link href="/student-vision-2027" className={'vision' + (onVision ? ' here' : '')}>Student Vision 2027</Link>}
         {((!onForm && !bare) || path === '/privacy') && <Link className="btn gold small" href="/login">Log in</Link>}
       </div>
 
