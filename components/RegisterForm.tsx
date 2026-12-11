@@ -148,7 +148,7 @@ export default function RegisterForm() {
               <label className="f"><span>Create a password <span className="hi">पासवर्ड बनाएँ</span></span><span className="pw"><input name="pw" type={show ? 'text' : 'password'} value={pw} onChange={e => setPw(e.target.value)} autoComplete="new-password" /><button type="button" onClick={() => setShow(!show)}>{show ? 'Hide' : 'Show'}</button></span></label>
             </div>
             <ul className="pwrules">{rules.map(r => <li key={r.t} className={r.ok ? 'ok' : ''}>{r.t}</li>)}</ul>
-            <label className="agree"><input ref={agree} type="checkbox" name="agree" /><span>I agree to the <a href="#" onClick={e => e.preventDefault()}>Terms of Use</a> and <a href="#" onClick={e => e.preventDefault()}>Privacy Policy</a>.<span className="hi">मैं उपयोग की शर्तों और गोपनीयता नीति से सहमत हूँ।</span></span></label>
+            <label className="agree"><input ref={agree} type="checkbox" name="agree" /><span>I agree to the <a href="/privacy#terms" target="_blank">Terms of Use</a> and <a href="/privacy#privacy" target="_blank">Privacy Policy</a>.<span className="hi">मैं उपयोग की शर्तों और गोपनीयता नीति से सहमत हूँ।</span></span></label>
             <Footer n={2} label="Submit" hi="जमा करें" />
           </form>
         )}
