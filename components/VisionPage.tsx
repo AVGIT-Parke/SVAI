@@ -49,7 +49,7 @@ export default function VisionPage() {
         <p className="vkick">For students &middot; <span lang="hi">विद्यार्थियों के लिए</span></p>
         <h2>Practice anywhere, <em>on their own phone.</em></h2>
         <p className="vhi" lang="hi">कहीं भी अभ्यास करें, अपने फ़ोन पर।</p>
-        <p className="vlead wide">Most students in India carry a phone. SVAI turns a few spare minutes into steady AI learning, matched to the CBSE syllabus they are already studying. The SVAI cellular toolset will focus on kinesthetic, auditory, or visual frameworks for learning.</p>
+        <p className="vlead wide">Most students in India carry a phone. SVAI turns a few spare minutes into steady AI learning, matched to the CBSE syllabus they are already studying. The SVAI cellular toolset will get to know each student: what they enjoy, where they do well and where they need help. It then shapes their practice around them, with hands-on, audio and visual ways to learn.</p>
         <div className="six three">
           <div><h3>Five-minute lessons</h3><p>Short lessons and mock tests for CBSE AI 417 and 843. Practice on the bus, at home, or between classes.</p></div>
           <div><h3>In their language</h3><p>Hindi and English first, with more Indian languages to follow, so no student is left behind by the words.</p></div>
