@@ -775,3 +775,4 @@ body.splashing .crumbs{display:none}
 .rsact:has(.tsgate){display:flex;align-items:stretch;gap:14px}.rsact .tsgate{margin-left:0;flex:1;max-width:none;display:block;align-content:center;text-align:right;font-size:14px;padding:6px 16px}
 .rsact .tsgate .tsturn{font-style:normal;color:#ffe2a8;margin-left:4px}.rsact .fmsg:empty{display:none}.rsact:has(.tsgate) .btn.gold{display:inline-flex;align-items:center}
 #prin-24 .rsfoot{margin-top:14px}#prin-24 .rsfoot .sentnote{margin-left:auto}
+#prin-24 .rsready{text-align:left;margin-left:0}
