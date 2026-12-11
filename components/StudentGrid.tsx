@@ -1,5 +1,5 @@
 'use client';
-/* PRIN-21: the school's student list as a spreadsheet inside the site.
+/* PRIN-22 (was PRIN-21 until 12-11): the school's student list as a spreadsheet inside the site.
    Type in the cells, paste many rows straight from Excel, or upload the filled-in template.
    Problems show in red. Draft: sample data, saved only in this browser tab. */
 import { useMemo, useRef, useState } from 'react';

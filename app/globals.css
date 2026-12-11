@@ -716,3 +716,9 @@ body.onvision .tophome{display:inline-flex;left:calc(var(--sw) + 61px)}
 /* PRIN-20 v8: six steps in the steps box (3 x 2) */
 .box.steps ol{row-gap:6px}.box.steps li{font-size:13px}.box.steps p{margin-top:4px}
 .tpprop .btn{white-space:nowrap}.tpt td{padding:2px 0}.tpt{margin-bottom:6px}#prin-22 h2{margin-bottom:4px}.tpwrap{max-height:250px}
+/* PRIN-20 v9 (12-11, 7C T14): centred notes, green button on finished cards */
+.dashnote{text-align:center;font-size:14px;color:var(--gold2);margin:14px 0 10px}
+.dashnote.green{color:#9fe0b2;margin:14px 0 12px;font-weight:600}
+.box.steps{margin-top:6px}
+.btn.line.isdone{background:#2fae4f;color:#fff;box-shadow:inset 0 0 0 1px #2fae4f}
+@media print{.dashnote{color:#7a5a10!important}.dashnote.green{color:#1d7a38!important}.btn.line.isdone{background:#2fae4f!important;color:#fff!important;border-color:#2fae4f!important}}
