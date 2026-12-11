@@ -12,7 +12,7 @@ const TRACK = [
   { n: '3', t: 'Enter your teachers', big: '4', of: 'entered', pct: 75, note: '3 have signed up with their code. A supervisor is chosen for 6 of 7 sessions.', href: '/principal/teachers', go: 'Teachers', state: 'now' },
   { n: '4', t: 'Review and submit', big: 'Not yet', of: '', pct: 0, note: 'Open once steps 1 to 3 are done: tick parent or guardian permission, then submit.', href: '/principal/submit', go: 'Submit', state: 'wait' },
   { n: '5', t: 'Pay SVAI', big: '—', of: '', pct: 0, note: 'Link comes by email after you submit. Suggested by 5 January.', href: '/principal/invoice', go: 'Pay SVAI', state: 'wait' },
-  { n: '6', t: 'Computers checked in', big: '0', of: 'of 60', pct: 0, note: 'Safe Exam Browser and a practice log in on every test computer. By 6 January.', href: '/principal/message', go: 'Ask SVAI', state: 'wait' },
+  { n: '6', t: 'Computers checked in', big: '0', of: 'of 60', pct: 0, note: 'Safe Exam Browser and a practice log in on every test computer. By 6 January.', href: '/principal/computers', go: 'Computers', state: 'wait' },
 ];
 const EVENTS = [
   { t: 'Submitted to SVAI', d: 'after steps 1 to 3', c: 'soon' },
