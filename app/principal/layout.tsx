@@ -3,7 +3,7 @@ const ITEMS = [
   { href: '/principal', label: 'Dashboard' }, { href: '/principal/test-dates', label: 'Test dates' },
   { href: '/principal/students', label: 'Students' }, { href: '/principal/teachers', label: 'Teachers' },
   { href: '/principal/submit', label: 'Submit' },
-  { href: '/principal/invoice', label: 'Pay SVAI' }, { href: '/principal/results', label: 'Results' },
+  { href: '/principal/invoice', label: 'Pay SVAI' }, { href: '/principal/computers', label: 'Computers' }, { href: '/principal/results', label: 'Results' },
   { href: '/principal/message', label: 'Message SVAI' },
 ];
 export default function Layout({ children }: { children: React.ReactNode }) {
