@@ -638,3 +638,7 @@ body.oncontact .panel{padding-top:22px;padding-bottom:18px}
 .vtl b{display:block;font-size:17px;color:var(--gold2);margin-bottom:4px}.vtl span{font-size:15.5px;color:#d9dcec}
 .vcta{display:flex;gap:16px;margin-top:22px}
 @media print{.vpanel{display:block!important}.vhi,.vkick,.vtl b,.vtl-h span,.bsug{color:#7a5a10!important}.vlead,.vsteps li,.vtl span,.vpanel .six p{color:#111!important}.board{background:#fff!important}.phone{box-shadow:none}}
+/* SV-07 T13: gold Home top left (lined up with the screen text), About + Contact far right, page title */
+body.onvision .tophome{display:inline-flex;left:calc(var(--sw) + 61px)}
+.vtitle{position:fixed;top:78px;left:calc(var(--sw) + 61px);z-index:5;margin:0;font-family:var(--mf),serif;font-size:22px;letter-spacing:.08em;color:var(--gold2);font-weight:600;padding-bottom:6px;border-bottom:1px solid var(--line)}
+@media print{.vtitle{position:static;color:#7a5a10}}

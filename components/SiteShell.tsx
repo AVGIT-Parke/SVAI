@@ -35,7 +35,8 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]), anims = useRef<Animation[]>([]);
 
   useEffect(() => { document.body.classList.toggle('onform', onForm); }, [onForm]);
-  useEffect(() => { document.body.classList.toggle('oncontact', bare); }, [bare]); // SV-02: gold Home top left, no Contact / Vision / Log in
+  useEffect(() => { document.body.classList.toggle('oncontact', bare); }, [bare]);
+  useEffect(() => { document.body.classList.toggle('onvision', onVision); }, [onVision]); // SV-07: gold Home top left, About + Contact far right, no Log in // SV-02: gold Home top left, no Contact / Vision / Log in
 
   const finish = useCallback(() => {
     timers.current.forEach(clearTimeout); anims.current.forEach(a => a.cancel()); timers.current = []; anims.current = [];
@@ -96,8 +97,8 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
       <div className="corner">
         {!onForm && !bare && <Link href="/about">About</Link>}
         {!bare && <Link href="/contact">Contact</Link>}
-        {!onForm && !bare && <Link href="/student-vision-2027" className={'vision' + (onVision ? ' here' : '')}>Student Vision 2027</Link>}
-        {((!onForm && !bare) || path === '/privacy') && <Link className="btn gold small" href="/login">Log in</Link>}
+        {!onForm && !bare && !onVision && <Link href="/student-vision-2027" className="vision">Student Vision 2027</Link>}
+        {((!onForm && !bare && !onVision) || path === '/privacy') && <Link className="btn gold small" href="/login">Log in</Link>}
       </div>
 
       <main>{children}</main>

@@ -23,10 +23,11 @@ export default function VisionPage() {
 
   return (
     <>
+      <p className="vtitle">Student Vision 2027</p>
       <P id="vision">
         <div className="vhero">
           <div>
-            <p className="vkick">Student Vision 2027 &middot; <span lang="hi">विद्यार्थी विज़न 2027</span></p>
+            <p className="vkick">A vision &middot; <span lang="hi">एक विज़न</span></p>
             <h2>AI learning in every <em>student&rsquo;s pocket.</em></h2>
             <p className="vhi" lang="hi">हर विद्यार्थी की जेब में AI की पढ़ाई।</p>
             <p className="vlead">The SVAI preparatory tests are one step. The SVAI certificate: a stepping stone to a better future.</p>
