@@ -743,3 +743,23 @@ body.onvision .tophome{display:inline-flex;left:calc(var(--sw) + 61px)}
 body.onform .crumbs{left:calc(var(--sw) + 134px)}body.oncontact .crumbs{left:134px}body.onvision .crumbs{left:calc(var(--sw) + 161px)}
 body.splashing .crumbs{display:none}
 @media print{.crumbs{display:none!important}}
+/* ---- PRIN-23 Teachers v1 (12-11, 7C T19) ---- */
+#prin-23{padding-top:62px;padding-bottom:12px}#prin-23 .in{margin:0 auto}#prin-23 h2{font-size:40px;margin-bottom:4px}#prin-23 .welcome{margin-bottom:10px}
+.tsgrid{grid-template-columns:420px minmax(0,1fr)}
+.tset h4 span{font:12px system-ui,sans-serif;letter-spacing:0;color:var(--soft);margin-left:10px;text-transform:none}
+.tsform{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.tsform input,.tsform select{height:30px;box-sizing:border-box;border:0;border-radius:4px;background:rgba(4,9,32,.75);box-shadow:inset 0 0 0 1px rgba(160,172,220,.28);color:var(--ivory);font:13px system-ui,sans-serif;padding:0 8px}
+.tsform select option{background:#0d1745}.tsform .btn{grid-column:1/-1;justify-self:start}
+.tst{width:100%;border-collapse:collapse;font-size:13px}
+.tst td{padding:5px 4px;border-bottom:1px solid rgba(212,175,55,.12);color:var(--ivory);vertical-align:middle}
+.tst td b{font-weight:600;display:block}.tst td small{color:var(--soft);font-size:11.5px}
+.tst .crs{color:var(--soft);white-space:nowrap}.tst .x button,.tps .x button{background:none;border:0;color:var(--soft);cursor:pointer;font-size:15px}
+.tst .st{font:600 11.5px system-ui,sans-serif;padding:3px 8px;border-radius:4px;white-space:nowrap}
+.tst .st.ok{background:rgba(47,174,79,.18);color:#9fe0b2}.tst .st.wait{background:rgba(230,196,106,.18);color:#e6c46a}
+.tst .mini2{margin-left:6px}
+.tps td.chk{font:600 12px system-ui,sans-serif;white-space:nowrap}.tps td.chk.ok{color:#9fe0b2}.tps td.chk.bad{color:#ffb3a5}
+.tshint{font-size:12.5px;color:var(--soft);margin:8px 0 0}
+@media print{.tsform input,.tsform select,.tst td{color:#081030!important;background:#fff!important}.tps td.chk.ok{color:#1d7a38!important}.tps td.chk.bad{color:#a3311d!important}}
+.tsgrid{grid-template-columns:400px minmax(0,1fr)}.tsform input,.tsform select{min-width:0;width:100%}
+.tset .tps td{white-space:nowrap}.tset .tps td:nth-child(5){width:44%}.tset .tpwrap{max-height:310px}
+.tst td{padding:4px}.tst td b{display:inline;margin-right:8px}.tst td small{display:block}
