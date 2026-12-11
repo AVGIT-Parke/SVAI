@@ -6,7 +6,7 @@ import Panel from '@/components/Panel';
    Placeholders (12-10): William is gathering each person's CV. Each person approves their own page. */
 const PEOPLE: Record<string, { ini: string; name: string; role: string; page: string }> = {
   'prajjwal-mazumder': { ini: 'PM', name: 'Prajjwal Mazumder', role: 'Board Member', page: 'SV-08b' },
-  'parke-cole': { ini: 'WC', name: 'W. Parke Cole', role: 'Founder and Board Member', page: 'SV-08c' },
+  'parke-cole': { ini: 'WC', name: 'W. Parke Cole', role: 'Founder and Chair of the Board', page: 'SV-08c' },
   'peter-stockman': { ini: 'PS', name: 'Peter Stockman', role: 'Board Member', page: 'SV-08d' },
 };
 const PARTS = ['Background', 'Experience', 'Education', 'Role at Silicon Valley AI'];
