@@ -7,14 +7,14 @@ export const SLOTS = [
   { id: 'D', label: '15 Jan · 9:30 · Lab 1', room: 'Computer Lab 1', time: '9:30 to 10:30', day: '15 January 2027', seats: 40 },
   { id: 'E', label: '15 Jan · 11:00 · Lab 1', room: 'Computer Lab 1', time: '11:00 to 12:00', day: '15 January 2027', seats: 40 },
 ];
-export type Student = { badge: string; first: string; last: string; cls: string; sec: string; slot: string; slip: boolean };
+export type Student = { badge: string; first: string; last: string; cls: string; sec: string; slot: string; share: boolean };
 const F = ['Aarav','Diya','Vihaan','Ananya','Arjun','Ishita','Kabir','Saanvi','Rohan','Meera','Aditya','Kavya','Reyansh','Anika','Vivaan','Pooja','Krishna','Riya','Sai','Nisha','Aryan','Tara','Dev','Lakshmi','Rahul','Sneha','Karthik','Divya','Nikhil','Aisha'];
 const L = ['Sharma','Reddy','Iyer','Nair','Patel','Rao','Gupta','Menon','Singh','Kumar','Joshi','Pillai','Shetty','Das','Hegde','Verma','Bhat','Naidu','Kulkarni','Agarwal'];
 export function sampleStudents(): Student[] {
   const out: Student[] = [];
   for (let i = 0; i < 186; i++) {
     const cls = i < 60 ? '9' : i < 120 ? '10' : i < 160 ? '11' : '12';
-    out.push({ badge: String(1001 + i), first: F[(i * 7) % F.length], last: L[(i * 11) % L.length], cls, sec: 'ABCD'[i % 4], slot: i < 172 ? 'ABCDE'[Math.floor(i / 40) % 5] : '', slip: i < 120 });
+    out.push({ badge: String(1001 + i), first: F[(i * 7) % F.length], last: L[(i * 11) % L.length], cls, sec: 'ABCD'[i % 4], slot: i < 172 ? 'ABCDE'[Math.floor(i / 40) % 5] : '', share: i % 3 === 0 });
   }
   out[37].first = ''; // a row that needs fixing
   out[90].badge = '1042'; // duplicate badge
