@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Panel from '@/components/Panel';
 import Arrow from '@/components/Arrow';
 
-/* PRIN-20 School Dashboard v8 (12-11, 7C T13): six-step flow agreed in T12; was v7 (T9), v6 (T7):
+/* PRIN-20 School Dashboard v9 (12-11, 7C T14): centred notes, green buttons when done; PRIN-21 = numbers+dates, PRIN-22 = students; v8 (T13) six-step flow; was v7 (T9), v6 (T7):
    cards 1-3 = the setup steps the principal MUST finish (students, teachers, test dates);
    cards 4-6 = what to do next before test day (teachers registered, payment, school computers);
    bottom = one KEY EVENTS timeline. v5 kept in git history and Working files. Sample data. */
@@ -39,8 +39,8 @@ export default function PrincipalDashboard() {
           <li><b>Pay SVAI.</b> Your payment link comes by email after you submit.</li>
           <li><b>Computers checked in.</b> Safe Exam Browser and a practice log in on every test computer before test day.</li>
         </ol>
-        <p>Each card&rsquo;s button below opens the page where you enter that information.</p>
       </div>
+      <p className="dashnote">Each card&rsquo;s button below opens the page where you enter that information.</p>
       <div className="tkgroups"><span>Set up your school: finish all three</span><span>Then: submit, pay and get ready</span></div>
       <div className="track">
         {TRACK.map(x => (
@@ -50,10 +50,11 @@ export default function PrincipalDashboard() {
             <p className="big"><b>{x.big}</b> {x.of}</p>
             <div className="bar"><i style={{ width: x.pct + '%' }} /></div>
             <p className="tnote">{x.note}</p>
-            <Link className="btn line mini" href={x.href}>{x.go} <Arrow /></Link>
+            <Link className={'btn line mini' + (x.state === 'ok' ? ' isdone' : '')} href={x.href}>{x.go} <Arrow /></Link>
           </div>
         ))}
       </div>
+      <p className="dashnote green">When all the buttons are green, you&rsquo;re fully prepared.</p>
       <div className="box kevents">
         <h4>Key events</h4>
         <ol className="tline">

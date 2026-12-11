@@ -1,5 +1,5 @@
 'use client';
-/* PRIN-22 School Numbers and Test Dates v1 (12-11, 7C T13).
+/* PRIN-21 School Numbers and Test Dates v1 (12-11, 7C T13).
    Step 1 of the principal's setup: students per class + test computers per lab,
    then the test sessions. The site proposes sessions (one class per session, labs filled in turn);
    the principal can change any date, time, lab or class. Draft: sample data, nothing is sent. */
