@@ -92,10 +92,10 @@ export default function TestPlanner() {
         </div>
       </div>
       <div className="sgfoot">
-        <span className={'tpstatus ' + (ok ? 'ok' : 'bad')}>{ok ? 'Every class has a seat for every student. ' + sess.length + ' sessions.' : clashes ? 'Two sessions use the same lab at the same time (shown in red).' : 'Some classes need more seats: add a session or change a class.'}</span>
+        <span className={'tsgate ' + (ok ? 'ok' : 'bad')}>{ok ? '✓ Every class has a seat for every student (' + sess.length + ' sessions). You can go on to Step 2.' : <>You can&rsquo;t go on to Step 2 until every class has a seat for every student. <b>{clashes ? 'Two sessions use the same lab at the same time (in red).' : short.map(c => 'Class ' + c + ' is ' + ((counts[c] || 0) - (seats[c] || 0)) + ' seats short').join(' · ') + '. Add a session or click Suggest sessions.'}</b> <i className="tsturn">This will turn green when you&rsquo;re ready.</i></>}</span>
         <span className="fmsg" role="status">{msg}</span>
         {ok ? <Link className="btn gold" href="/principal/students">Save and go to Step 2: Students <Arrow /></Link>
-          : <button className="btn gold" onClick={() => setMsg('Please give every student a seat first.')}>Save and go to Step 2: Students <Arrow /></button>}
+          : <button className="btn gold" onClick={() => setMsg('')}>Save and go to Step 2: Students <Arrow /></button>}
       </div>
     </div>
   );

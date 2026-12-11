@@ -33,6 +33,9 @@ export default function StudentGrid() {
   const counts = { '9': 0, '10': 0, '11': 0, '12': 0 } as Record<string, number>;
   filled.forEach(r => { if (counts[r.cls] !== undefined) counts[r.cls]++; });
   const noSlot = filled.filter(r => !r.slot).length;
+  const missing = Math.max(0, EXPECTED - filled.length);
+  const ready = !missing && !errors && !noSlot;
+  const gaps = [missing ? missing + ' still to enter' : '', errors ? errors + ' rows need fixing' : '', noSlot ? noSlot + ' have no session' : ''].filter(Boolean).join(' · ') + '.';
 
   const set = (i: number, k: keyof Student, v: string | boolean) => setRows(rs => { const n = [...rs]; n[i] = { ...n[i], [k]: v }; return n; });
   /* Paste from Excel: tab-separated lines fill down and across from the cell you paste into */
@@ -76,7 +79,7 @@ export default function StudentGrid() {
             <button className="btn line mini" onClick={() => { setRows(rs => [...rs, ...Array.from({ length: 10 }, blank)]); setTab('all'); }}>+ 10 rows</button>
           </div>
         </div>
-        <div className="sgcount"><b>{filled.length}</b><span>of {EXPECTED} entered</span></div>
+        <div className="sgcount"><b>{filled.length}</b><span>of {EXPECTED} entered (from Step 1)</span></div>
         <div className="sgcount"><b className={errors ? 'red' : ''}>{errors}</b><span>need fixing</span></div>
         <div className="sgcount"><b>{noSlot}</b><span>no test slot</span></div>
       </div>
@@ -112,11 +115,10 @@ export default function StudentGrid() {
       </div>
 
       <div className="sgfoot">
-        <div className="consents">
-        </div>
+        <span className={'tsgate ' + (ready ? 'ok' : 'bad')}>{ready ? '✓ All ' + EXPECTED + ' students are entered, each with a test session. You can go on to Step 3.' : <>You can&rsquo;t go on to Step 3 until all {EXPECTED} students are entered, each with a test session. <b>{gaps}</b> <i className="tsturn">This will turn green when you&rsquo;re ready.</i></>}</span>
         <span className="fmsg" role="status">{msg}</span>
-        {errors
-          ? <button className="btn gold" onClick={() => setMsg('Please fix the ' + errors + ' rows shown in red first.')}>Save and go to Step 3: Teachers <Arrow /></button>
+        {!ready
+          ? <button className="btn gold" onClick={() => setMsg('')}>Save and go to Step 3: Teachers <Arrow /></button>
           : <a className="btn gold" href="/principal/teachers">Save and go to Step 3: Teachers <Arrow /></a>}
       </div>
     </div>
