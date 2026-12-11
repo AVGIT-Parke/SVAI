@@ -10,7 +10,7 @@ const TRACK = [
   { n: '1', t: 'School numbers and test dates', big: '7', of: 'sessions', pct: 100, note: '186 students, 60 test computers in 2 labs. Every class has a seat for every student.', href: '/principal/test-dates', go: 'Test dates', state: 'ok' },
   { n: '2', t: 'Enter your students', big: '186', of: 'of 186', pct: 95, note: '3 rows need fixing. 14 students have no test session yet.', href: '/principal/students', go: 'Students', state: 'now' },
   { n: '3', t: 'Enter your teachers', big: '4', of: 'entered', pct: 75, note: '3 have signed up with their code. A supervisor is chosen for 6 of 7 sessions.', href: '/principal/teachers', go: 'Teachers', state: 'now' },
-  { n: '4', t: 'Submit to SVAI', big: 'Not yet', of: '', pct: 0, note: 'Open once steps 1 to 3 are done: tick parent or guardian permission, then submit.', href: '/principal/students', go: 'Submit', state: 'wait' },
+  { n: '4', t: 'Review and submit', big: 'Not yet', of: '', pct: 0, note: 'Open once steps 1 to 3 are done: tick parent or guardian permission, then submit.', href: '/principal/submit', go: 'Review and submit', state: 'wait' },
   { n: '5', t: 'Pay SVAI', big: '—', of: '', pct: 0, note: 'Link comes by email after you submit. Suggested by 5 January.', href: '/principal/invoice', go: 'Invoice', state: 'wait' },
   { n: '6', t: 'Computers checked in', big: '0', of: 'of 60', pct: 0, note: 'Safe Exam Browser and a practice log in on every test computer. By 6 January.', href: '/principal/message', go: 'Ask SVAI', state: 'wait' },
 ];
@@ -35,7 +35,7 @@ export default function PrincipalDashboard() {
           <li><b>School numbers and test dates.</b> How many students in each class and test computers in each lab. We suggest the sessions; you change any you like.</li>
           <li><b>Students.</b> Upload the Excel template for each class, or type and paste here. Choose each student&rsquo;s session.</li>
           <li><b>Teachers.</b> Enter each teacher, their course and the sessions they supervise. We email each one a sign-up code.</li>
-          <li><b>Submit to SVAI.</b> When steps 1 to 3 are done, tick parent or guardian permission and submit.</li>
+          <li><b>Review and submit.</b> When steps 1 to 3 are green, tick parent or guardian permission and submit to SVAI.</li>
           <li><b>Pay SVAI.</b> Your payment link comes by email after you submit.</li>
           <li><b>Computers checked in.</b> Safe Exam Browser and a practice log in on every test computer before test day.</li>
         </ol>
