@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Panel from '@/components/Panel';
 import Arrow from '@/components/Arrow';
 
-/* SV-08 About (first build 12-09). English with Hindi under each line. Board facts from William (12-09);
+/* SV-08 About (first build 12-09). English with Hindi under each line. Board facts from William (12-09); 12-11: William is Chair, founded 2026;
    each person approves their own card before launch. Hindi to be checked by the India partner. */
 const VALUES: [string, string, string, string][] = [
   ['Fair', 'निष्पक्ष', 'The same rules and the same clock in every school.', 'हर विद्यालय में एक जैसे नियम और समय।'],
@@ -11,8 +11,8 @@ const VALUES: [string, string, string, string][] = [
   ['Teachers first', 'शिक्षक पहले', 'We build to save teachers time, not add work.', 'हम शिक्षकों का समय बचाने के लिए बनाते हैं।'],
 ];
 const BOARD: [string, string, string, string, string, string][] = [
+  ['WC', 'W. Parke Cole', 'Founder and Chair of the Board', 'Entrepreneur, founder and chair of Silicon Valley AI.', 'उद्यमी, सिलिकॉन वैली AI के संस्थापक और बोर्ड के अध्यक्ष।', 'parke-cole'],
   ['PM', 'Prajjwal Mazumder', 'Board Member', 'Many years working in education in India.', 'भारत में शिक्षा के क्षेत्र में कई वर्षों का अनुभव।', 'prajjwal-mazumder'],
-  ['WC', 'W. Parke Cole', 'Founder and Board Member', 'Entrepreneur and founder of Silicon Valley AI.', 'उद्यमी और सिलिकॉन वैली AI के संस्थापक।', 'parke-cole'],
   ['PS', 'Peter Stockman', 'Board Member', 'Led international education at the Ford Motor Company for more than ten years.', 'फ़ोर्ड मोटर कंपनी में दस वर्ष से अधिक समय तक अंतरराष्ट्रीय शिक्षा का नेतृत्व किया।', 'peter-stockman'],
 ];
 const JOURNEY: [string, string, string][] = [
