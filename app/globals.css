@@ -803,3 +803,13 @@ body.splashing .crumbs{display:none}
 .comp .teachpc{font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:4px;margin:4px 0 10px;text-align:center}
 .comp .teachpc.ok{background:rgba(47,174,79,.18);color:#9fe0b2;box-shadow:inset 0 0 0 1px rgba(47,174,79,.5)}
 .comp .teachpc.wait{background:rgba(160,172,220,.1);color:var(--soft);box-shadow:inset 0 0 0 1px rgba(160,172,220,.3)}
+/* PRIN-27 Results and Certificates */
+.res .rules{margin:-4px 0 10px;font-size:14px;color:var(--soft)}.res .rules b{color:var(--gold2)}
+.sgcount b.green{color:#9fe0b2}
+.sg.rest td{padding:0 6px;color:var(--ivory)}.sg.rest td.auto{color:#cfd3ea;font-size:12.5px}
+.sg.rest .num{text-align:right;white-space:nowrap}.sg.rest td.num small{color:var(--soft);font-size:11.5px}
+.sg.rest .cc{text-align:center;width:90px}.sg.rest .cc input{width:16px;height:16px;accent-color:#2fae4f}
+.res .band{font:600 12px system-ui,sans-serif;padding:2px 8px;border-radius:4px}
+.res .band.excellent{background:rgba(212,175,55,.25);color:#f3d77a}.res .band.good{background:rgba(47,174,79,.22);color:#9fe0b2}
+.res .band.pass{background:rgba(160,172,220,.16);color:#cfd3ea}.res .band.notpassed{background:rgba(192,69,44,.22);color:#f2a493}.res .band.absent{color:var(--soft)}
+.sgcount span{white-space:nowrap}
