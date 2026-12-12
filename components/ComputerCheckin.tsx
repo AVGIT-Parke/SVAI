@@ -35,7 +35,7 @@ export default function ComputerCheckin() {
   return (
     <div className="tplan comp">
       <h2>Computers <em>checked in</em></h2>
-      <p className="welcome">Step 6. Payment received. Your teachers now set up each test computer. Each square turns green when that computer is ready for test day.</p>
+      <p className="welcome">Step 6. Your teachers set up each test computer. Each square turns green when it&rsquo;s ready for test day.</p>
       <div className="complabs">
         {labs.map(l => {
           const r = l.seats.filter(s => s === 'ok').length;
@@ -57,12 +57,11 @@ export default function ComputerCheckin() {
         <div className="box">
           <h4>How a computer checks in</h4>
           <ol>
-            <li><b>A teacher opens Safe Exam Browser</b> on each student computer (free; SVAI emails the install link) and logs in with the school setup code.</li>
-            <li><b>A short practice log in runs.</b> The computer gets its number by itself and its square turns green here.</li>
-            <li><b>The computer&rsquo;s screen turns green too</b>, showing its number. Look down the row: any screen that isn&rsquo;t green needs attention.</li>
-            <li><b>The teacher&rsquo;s own computer</b> just opens the Test Room page in a normal browser. No Safe Exam Browser needed.</li>
+            <li><b>Open Safe Exam Browser</b> on each student computer and log in with the school setup code.</li>
+            <li><b>A practice log in runs.</b> The computer numbers itself and turns green here and on its own screen.</li>
+            <li><b>Teacher&rsquo;s computer:</b> just open the Test Room page in a normal browser.</li>
           </ol>
-          <p className="tshint">No seat numbers to write on desks. Please finish by 6 January. You don&rsquo;t need to do anything on this page; it fills in by itself.</p>
+          <p className="tshint">Finish by 6 January. This page fills in by itself.</p>
         </div>
         <div className="box">
           <h4>Needs attention <span className={'paybadge ' + (probs.length + tLeft ? 'bad' : 'ok')}>{probs.length + tLeft ? probs.length + tLeft + ' computers' : 'None'}</span></h4>
