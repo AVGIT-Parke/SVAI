@@ -880,3 +880,7 @@ body.splashing .crumbs{display:none}
 #prin-21 h2,#prin-22 h2,#prin-23 h2,#prin-24 h2,#prin-25 h2,#prin-26 h2,#prin-27 h2,#prin-28 h2,.sgrid h2{font-size:36px;margin-bottom:2px}
 #prin-23 .tst td{padding-top:3px;padding-bottom:3px}#prin-23 .tst td small{line-height:1.2}
 #prin-24 .rsready{margin:2px 0 10px;font-size:16px}#prin-24 .rsfoot{margin-top:10px}#prin-24 .rsbox{padding-top:8px;padding-bottom:8px}
+#prin-24 .rsbox .rsnote{margin:6px 0 0;font-size:12.5px;color:var(--soft)}
+#prin-24 .rsprev{position:absolute;right:28px;top:14px}
+#prin-24 .welcome{margin-bottom:6px}#prin-24 .rsready{margin:0 0 8px}#prin-24 .rsbox .agree{margin-bottom:4px}
+#prin-20 .tk .tnote{margin:3px 0 5px}#prin-20 .kevents{margin-top:8px}#prin-20 .tkgroups{margin-top:6px}
