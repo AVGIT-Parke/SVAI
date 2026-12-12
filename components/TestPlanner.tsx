@@ -13,7 +13,7 @@ type Sess = { day: string; time: string; lab: number; cls: string };
 const CLASSES = ['9', '10', '11', '12'];
 const COURSE: Record<string, string> = { '9': 'CBSE 417', '10': 'CBSE 417', '11': 'CBSE 843', '12': 'CBSE 843' };
 const DAYS = ['11 Jan', '12 Jan', '13 Jan', '14 Jan', '15 Jan', '16 Jan', '18 Jan', '19 Jan', '20 Jan', '21 Jan', '22 Jan'];
-const TIMES = ['9:30', '11:00', '12:30', '2:00'];
+const TIMES = ['9:00', '11:00', '1:00', '3:00']; // 1-hour test + 1-hour gap (William 12-11: 30 min is tight)
 
 function propose(counts: Record<string, number>, labs: Lab[], startDay: string): Sess[] {
   const out: Sess[] = []; let d = DAYS.indexOf(startDay), t = 0;

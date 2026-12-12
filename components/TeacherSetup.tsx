@@ -18,10 +18,10 @@ const T0: Teacher[] = [
   { name: 'Mr. Suresh Menon', email: 'suresh.menon@dpsbe.edu.in', phone: '', course: COURSES[2], status: 'Code sent' },
 ];
 const S0: Sess[] = [
-  { day: '14 Jan', time: '9:30', lab: 'Computer Lab 1', cls: '9', who: 0 }, { day: '14 Jan', time: '9:30', lab: 'Computer Lab 2', cls: '9', who: 1 },
+  { day: '14 Jan', time: '9:00', lab: 'Computer Lab 1', cls: '9', who: 0 }, { day: '14 Jan', time: '9:00', lab: 'Computer Lab 2', cls: '9', who: 1 },
   { day: '14 Jan', time: '11:00', lab: 'Computer Lab 1', cls: '10', who: 0 }, { day: '14 Jan', time: '11:00', lab: 'Computer Lab 2', cls: '10', who: 1 },
-  { day: '14 Jan', time: '12:30', lab: 'Computer Lab 1', cls: '11', who: 2 }, { day: '14 Jan', time: '12:30', lab: 'Computer Lab 2', cls: '11', who: 3 },
-  { day: '15 Jan', time: '9:30', lab: 'Computer Lab 1', cls: '12', who: -1 },
+  { day: '14 Jan', time: '1:00', lab: 'Computer Lab 1', cls: '11', who: 2 }, { day: '14 Jan', time: '1:00', lab: 'Computer Lab 2', cls: '11', who: 3 },
+  { day: '15 Jan', time: '9:00', lab: 'Computer Lab 1', cls: '12', who: -1 },
 ];
 const fits = (t: Teacher | undefined, cls: string) => !!t && (t.course === 'Both' || t.course.includes(COURSE_OF[cls]));
 
