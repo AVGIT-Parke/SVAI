@@ -5,15 +5,15 @@ import SidePanel from '@/components/admin/SidePanel';
 import { useEffect, useState } from 'react';
 import { SCHOOLS, TEACHER_OF } from '@/lib/adminSample';
 
-type Room = { id: string; school: string; room: string; ready: number; testing: number; offline: number; done: number; alerts: number; mins: number; kids: string[] };
+type Room = { id: string; school: string; room: string; exp: number; teacher: boolean; mon: boolean; ready: number; testing: number; offline: number; done: number; alerts: number; mins: number; kids: string[] };
 const NAMES = ['Aarav', 'Diya', 'Vihaan', 'Ananya', 'Arjun', 'Ishita', 'Kabir', 'Saanvi', 'Rohan', 'Meera', 'Aditya', 'Kavya', 'Reyansh', 'Anika', 'Vivaan', 'Pooja', 'Krishna', 'Riya', 'Sai', 'Nisha', 'Aryan', 'Tara', 'Dev', 'Lakshmi', 'Rahul', 'Sneha', 'Karthik', 'Divya', 'Nikhil', 'Aisha'];
 const START: Room[] = [
-  { id: 'r1', school: 'dps', room: 'Computer Lab 2', ready: 0, testing: 36, offline: 2, done: 1, alerts: 1, mins: 34, kids: NAMES.slice(0, 39) },
-  { id: 'r2', school: 'aps', room: 'Lab 1', ready: 0, testing: 30, offline: 0, done: 4, alerts: 0, mins: 21, kids: NAMES.slice(0, 34) },
-  { id: 'r3', school: 'aps', room: 'Lab 2', ready: 12, testing: 15, offline: 0, done: 0, alerts: 0, mins: 58, kids: NAMES.slice(3, 30) },
-  { id: 'r4', school: 'kvh', room: 'Lab A', ready: 0, testing: 25, offline: 0, done: 8, alerts: 0, mins: 12, kids: NAMES.slice(1, 34) },
-  { id: 'r5', school: 'nps', room: 'Computer Lab 3', ready: 38, testing: 0, offline: 0, done: 0, alerts: 0, mins: 60, kids: NAMES.slice(0, 38) },
-  { id: 'r6', school: 'dps', room: 'Computer Lab 1', ready: 0, testing: 0, offline: 0, done: 40, alerts: 0, mins: 0, kids: NAMES.slice(0, 40) },
+  { id: 'r1', exp: 40, teacher: true, mon: true, school: 'dps', room: 'Computer Lab 2', ready: 0, testing: 36, offline: 2, done: 1, alerts: 1, mins: 34, kids: NAMES.slice(0, 39) },
+  { id: 'r2', exp: 36, teacher: true, mon: true, school: 'aps', room: 'Lab 1', ready: 0, testing: 30, offline: 0, done: 4, alerts: 0, mins: 21, kids: NAMES.slice(0, 34) },
+  { id: 'r3', exp: 30, teacher: true, mon: false, school: 'aps', room: 'Lab 2', ready: 12, testing: 15, offline: 0, done: 0, alerts: 0, mins: 58, kids: NAMES.slice(3, 30) },
+  { id: 'r4', exp: 35, teacher: true, mon: true, school: 'kvh', room: 'Lab A', ready: 0, testing: 25, offline: 0, done: 8, alerts: 0, mins: 12, kids: NAMES.slice(1, 34) },
+  { id: 'r5', exp: 40, teacher: false, mon: true, school: 'nps', room: 'Computer Lab 3', ready: 38, testing: 0, offline: 0, done: 0, alerts: 0, mins: 60, kids: NAMES.slice(0, 38) },
+  { id: 'r6', exp: 40, teacher: true, mon: true, school: 'dps', room: 'Computer Lab 1', ready: 0, testing: 0, offline: 0, done: 40, alerts: 0, mins: 0, kids: NAMES.slice(0, 40) },
 ];
 const short = (id: string) => SCHOOLS.find(s => s.id === id)!.name.split(',')[0];
 type Al = { t: string; text: string; room: string; fresh?: boolean };
@@ -56,7 +56,7 @@ export default function TestDay() {
   return (
     <>
       <div className="ahead">
-        <div><h2>Test day <em>monitor</em><span className="dayflag">Sample test day</span></h2><p className="welcome">Every open test room, live. Read only: the teacher runs the room; SVAI watches and phones the school if something goes wrong.</p></div>
+        <div><h2>Live test <em>monitor</em><span className="dayflag">Sample test day</span></h2><p className="welcome">Every open test room, live: is the teacher ready, is the room monitor on, how many students are online, who dropped out. Read only; SVAI phones the school if something goes wrong.</p></div>
         <div className="sgcount"><b>{running}</b><span>rooms testing &middot; {time}</span></div>
       </div>
       <div className="cols2" style={{ gridTemplateColumns: 'minmax(0,2.3fr) minmax(0,1fr)' }}>
@@ -64,7 +64,7 @@ export default function TestDay() {
           {rooms.map(x => {
             const finished = x.testing + x.offline + x.ready === 0;
             return (
-              <button key={x.id} className={'room' + (x.alerts && !finished ? ' alert' : '') + (finished ? ' fin' : '')} onClick={() => { setOpen(x.id); setCall(false); }}>
+              <button key={x.id} className={'room' + ((x.alerts || !x.mon) && !finished ? ' alert' : '') + (finished ? ' fin' : '')} onClick={() => { setOpen(x.id); setCall(false); }}>
                 <h5>{short(x.school)}</h5>
                 <div className="rm">{x.room} &middot; {TEACHER_OF[x.school].name.replace(/^(Mr|Ms|Mrs|Maj)\. /, '')}</div>
                 <div className="nums">
@@ -72,6 +72,7 @@ export default function TestDay() {
                   <div className={x.offline ? "off" : undefined}><b>{x.offline}</b><small>Offline</small></div><div><b>{x.done}</b><small>Done</small></div>
                   <div className={x.alerts ? "al" : undefined}><b>{x.alerts}</b><small>Alerts</small></div>
                 </div>
+                <div className="flags"><span className={x.teacher ? 'y' : 'x'}>{x.teacher ? '✓' : '✗'} Teacher ready</span><span className={x.mon ? 'y' : 'x'}>{x.mon ? '✓' : '✗'} Monitor on</span><span>Online <b>{x.ready + x.testing + x.done}</b> of {x.exp}</span></div>
                 <div className="clock">{finished ? 'Finished' : x.testing + x.offline === 0 ? 'Not started' : <>Clock: <b>{x.mins} min</b> left</>}</div>
               </button>);
           })}

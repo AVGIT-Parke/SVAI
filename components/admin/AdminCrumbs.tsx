@@ -1,10 +1,13 @@
 'use client';
-/* Breadcrumb trail for the SVAI admin area (DESIGN.md "Breadcrumbs"): Dashboard > page. None on the dashboard itself. */
+/* Breadcrumb trail for the SVAI admin area (DESIGN.md "Breadcrumbs"): Dashboard > area (> sub-screen). None on the dashboard itself. */
 import { usePathname } from 'next/navigation';
 import Crumbs from '@/components/Crumbs';
-export default function AdminCrumbs({ items }: { items: { href: string; label: string }[] }) {
+import { where } from '@/lib/adminNav';
+export default function AdminCrumbs() {
   const path = usePathname() || '';
-  const page = items.find(i => i.href === path);
-  if (!page || path === '/svai') return null;
-  return <Crumbs items={[{ label: 'Dashboard', href: '/svai' }, { label: page.label }]} />;
+  if (path === '/svai') return null;
+  const { area, tab } = where(path);
+  if (!area) return null;
+  const first = !tab || tab === area.tabs?.[0];
+  return <Crumbs items={[{ label: 'Dashboard', href: '/svai' }, first ? { label: area.label } : { label: area.label, href: area.href }, ...(first ? [] : [{ label: tab!.label }])]} />;
 }
