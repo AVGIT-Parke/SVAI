@@ -17,7 +17,7 @@ export default function PaySvai() {
   const total = INV.students * INV.rate;
   return (
     <div className="tplan pay">
-      <h2>Pay <em>SVAI</em></h2>
+      <h2>SVAI <em>Payment</em></h2>
       <p className="welcome">Step 5. Your school is submitted. SVAI has made your invoice and emailed it to you with a payment link.</p>
       <div className="tpgrid paygrid">
         <div className="box">
