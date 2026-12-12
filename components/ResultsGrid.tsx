@@ -7,6 +7,7 @@
 import { useMemo, useState } from 'react';
 import Arrow from './Arrow';
 import { SLOTS, sampleStudents, course, MARKS } from '@/lib/schoolSample';
+import { useRole } from '@/lib/useRole';
 
 const OF = 120; // questions
 type Row = { badge: string; first: string; last: string; cls: string; sec: string; slot: string; score: number | null };
@@ -23,6 +24,7 @@ function sample(): Row[] {
 }
 
 export default function ResultsGrid() {
+  const [role] = useRole();
   const rows = useMemo(sample, []);
   const [cert, setCert] = useState<Record<string, boolean>>({});
   const [cls, setCls] = useState('all'), [res, setRes] = useState('all'), [q, setQ] = useState(''), [msg, setMsg] = useState(''), [sent, setSent] = useState(false);
@@ -48,6 +50,11 @@ export default function ResultsGrid() {
     w.document.close(); w.focus(); w.print();
   };
 
+  if (role === 'admin') return (
+    <div className="rsub resadm">
+      <h2>Results and <em>certificates</em></h2>
+      <div className="box"><p><b>Only the principal can see results and certificates.</b> SVAI sends them to the principal&rsquo;s login. If you need something, ask your principal or use Message SVAI.</p></div>
+    </div>);
   return (
     <div className="sgrid res">
       <div className="sghead">

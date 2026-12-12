@@ -884,3 +884,15 @@ body.splashing .crumbs{display:none}
 #prin-24 .rsprev{position:absolute;right:28px;top:14px}
 #prin-24 .welcome{margin-bottom:6px}#prin-24 .rsready{margin:0 0 8px}#prin-24 .rsbox .agree{margin-bottom:4px}
 #prin-20 .tk .tnote{margin:3px 0 5px}#prin-20 .kevents{margin-top:8px}#prin-20 .tkgroups{margin-top:6px}
+/* School administrator (12-12): view-as switch, admin row on Teachers, results notice */
+.roleswitch{position:fixed;right:18px;bottom:8px;z-index:40;display:flex;gap:4px;align-items:center;font-size:11px;color:var(--soft);background:rgba(8,16,48,.8);border:1px solid rgba(201,166,74,.35);border-radius:4px;padding:3px 6px}
+.roleswitch button{font:inherit;font-size:11px;background:none;border:1px solid transparent;color:var(--soft);padding:2px 7px;border-radius:3px;cursor:pointer}
+.roleswitch button.on{border-color:#c9a64a;color:#f3d77a}
+.tset h4.admh{margin-top:8px}.tset h4.admh span{font-family:inherit;text-transform:none;letter-spacing:0;font-size:11px;color:var(--soft);margin-left:8px}
+.tset .tsform.adm{grid-template-columns:1fr 1fr auto}
+.resadm .box{max-width:720px;margin-top:18px}.resadm .box p{margin:0;font-size:15px;line-height:1.5}
+.rsfoot .btn.gold[disabled]{opacity:.55;cursor:not-allowed}
+@media print{.roleswitch{display:none}}
+.roleswitch{right:auto;left:14px;bottom:10px}
+.tset h4.admh{margin-top:6px}
+.roleswitch{z-index:200}
