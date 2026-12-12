@@ -47,7 +47,7 @@ export default function Invites() {
       </div>
       <div className="box" style={{ marginTop: 14 }}>
         <h4>Invites</h4>
-        <div className="listbox" style={{ height: shown ? 'calc(100vh - 446px)' : 'calc(100vh - 392px)', minHeight: 150, boxShadow: 'none', background: 'none' }}>
+        <div className="listbox invlist" style={{ height: shown ? 'calc(100vh - 446px)' : 'calc(100vh - 392px)', minHeight: 150, boxShadow: 'none', background: 'none' }}>
           <table className="tbl sm">
             <thead><tr><th>School</th><th>Email</th><th>Sent</th><th>Status</th><th></th></tr></thead>
             <tbody>{list.map((x, i) => (

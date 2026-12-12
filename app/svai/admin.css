@@ -79,3 +79,12 @@ section[id^="svai-"] .welcome{margin-bottom:12px;font-size:16px}
 #svai-10 .tiles{margin-bottom:12px}
 .spanel{overflow:auto}
 @media print{.listbox{height:auto!important;min-height:0!important}.st.held{color:#b5541a!important}.st.chk{color:#9a7414!important}.st.rel{color:#1d7a38!important}.tbl td span[style],.tbl td[style]{color:#b5541a!important}.sgcount span{color:#333!important}.pill{background:#fff!important;border:1px solid #999;color:#333!important}.pill.yes{border-color:#1d7a38;color:#1d7a38!important}.pill.abs{border-color:#b5541a;color:#b5541a!important}.lgd{color:#333!important}}
+/* fit one screen at 1280 and 1024 wide (William 12-11: every page must fit a 1366 x 650 laptop view, also check smaller) */
+@media (max-width:1300px){section[id^="svai-"] h2{font-size:34px}section[id^="svai-"] .welcome{font-size:14.5px}#svai-10 .tile{padding:6px 12px}#svai-10 .tile b{font-size:24px}#svai-10 .tbl{font-size:13.5px}#svai-10 .tbl td{padding:6px 8px}}
+@media (max-width:1100px){section[id^="svai-"]{padding-left:24px;padding-right:24px}section[id^="svai-"] h2{font-size:30px}.dayflag{display:none}
+ #svai-10 .tiles{gap:8px;margin-bottom:8px}#svai-10 .box{padding:8px 10px}#svai-10 .scroll{height:calc(100vh - 300px)}
+ .vrow{grid-template-columns:90px 1fr;gap:8px;margin-bottom:6px}.vlab b{font-size:19px}.vbox{font-size:12px;padding:6px 7px}.vbox .ln{line-height:1.4}.vbox h5{font-size:11.5px}.vbox .acts{flex-direction:column;gap:4px}.vbox .acts .btn{height:26px;justify-content:center}.setstrip{gap:10px;font-size:13px}
+ .listbox{height:calc(100vh - 250px)}.invform{gap:8px}.invform input{height:34px}.pinshow{margin-top:6px}
+ .room{padding:8px 10px}.room .nums b{font-size:18px}.room .nums small{font-size:10px}}
+@media (max-width:1100px){#svai-13 .invlist{height:calc(100vh - 506px)!important;min-height:90px!important}#svai-12 .listbox{height:calc(100vh - 266px)}#svai-10 .scroll{height:calc(100vh - 352px)}#svai-10 .tiles small{font-size:12px}}
+@media (max-width:1100px){#svai-10 .cols2{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px}#svai-10 .cols2>div:last-child{gap:8px!important}#svai-10 .cols2>div:last-child .box *{font-size:12.5px!important;line-height:1.35}#svai-10 .cols2>div:last-child>.btn{height:40px;font-size:15px}#svai-10 .lgd{gap:8px;font-size:11.5px}}
