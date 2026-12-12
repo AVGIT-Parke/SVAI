@@ -96,27 +96,26 @@ export default function TestPlanner() {
               </tr>))}
             </tbody></table></div>
           <button className="mini2 tpadd" onClick={() => setSess([...sess, { day: start, time: TIMES[0], lab: 0, cls: '9' }])}>+ Add a session</button>
-        </div>
-      </div>
-      <div className="box tpmarks">
-        <h4>D. Your school&rsquo;s marks <span>used for results and certificates &middot; you can change these until the first test day</span></h4>
-        <div className="mkrow">
-          <label>Grading <select value={sys} onChange={e => pickSys(e.target.value)}>{Object.entries(MARK_SYSTEMS).map(([k, v]) => <option key={k} value={k}>{v.t}</option>)}</select></label>
-          <div className="mkbands">
-            <span className="mkb fail">Not passed <small>below {bands[0]?.min}%</small></span>
-            {bands.map((b, i) => (
-              <span className="mkb" key={i}>
-                {sys === 'own' ? <input className="mkname" value={b.name} onChange={e => setB(i, 'name', e.target.value)} aria-label={'Band ' + (i + 1) + ' name'} /> : <b>{b.name}</b>}
-                <small>from</small><input type="number" min={1} max={100} value={b.min || ''} onChange={e => setB(i, 'min', e.target.value)} aria-label={b.name + ' starts at percent'} /><small>%</small>
-              </span>
-            ))}
-            {sys === 'own' && bands.length < 4 && <button className="mini2" onClick={() => setBands([...bands, { name: '', min: Math.min(100, (bands[bands.length - 1]?.min || 50) + 10) }])}>+ band</button>}
-            {sys === 'own' && bands.length > 1 && <button className="mini2" onClick={() => setBands(bands.slice(0, -1))}>&minus; band</button>}
+          <div className="tpmarks">
+            <h4>D. Your school&rsquo;s marks <span>for results and certificates &middot; you always see each student&rsquo;s score</span></h4>
+            <div className="mkrow">
+              <label>Grading <select value={sys} onChange={e => pickSys(e.target.value)}>{Object.entries(MARK_SYSTEMS).map(([k, v]) => <option key={k} value={k}>{v.t}</option>)}</select></label>
+            <label>Students see <select value={show} onChange={e => setShow(e.target.value)}><option value="band">Their band</option><option value="pf">Pass or not passed only</option></select></label>
+              <div className="mkbands">
+                <span className="mkb fail">Not passed <small>under {bands[0]?.min}%</small></span>
+                {bands.map((b, i) => (
+                  <span className="mkb" key={i}>
+                    {sys === 'own' ? <input className="mkname" value={b.name} onChange={e => setB(i, 'name', e.target.value)} aria-label={'Band ' + (i + 1) + ' name'} /> : <b>{b.name}</b>}
+                    <input type="number" min={1} max={100} value={b.min || ''} onChange={e => setB(i, 'min', e.target.value)} aria-label={b.name + ' starts at percent'} /><small>%</small>
+                  </span>
+                ))}
+                {sys === 'own' && bands.length < 4 && <button className="mini2" onClick={() => setBands([...bands, { name: '', min: Math.min(100, (bands[bands.length - 1]?.min || 50) + 10) }])}>+ band</button>}
+                {sys === 'own' && bands.length > 1 && <button className="mini2" onClick={() => setBands(bands.slice(0, -1))}>&minus; band</button>}
+              </div>
+            </div>
+            {!bandsOk && <p className="mkerr">Each band needs a name and a higher % than the one before.</p>}
           </div>
-          <label>Students see <select value={show} onChange={e => setShow(e.target.value)}><option value="band">Their band</option><option value="pf">Pass or not passed only</option></select></label>
         </div>
-        {!bandsOk && <p className="mkerr">Each band needs a name and a higher % than the one before.</p>}
-        <p className="tshint">You always see each student&rsquo;s actual score. The certificate shows the band.</p>
       </div>
       <div className="sgfoot">
         <span className={'tsgate ' + (ok ? 'ok' : 'bad')}>{ok ? '✓ Every class has a seat for every student (' + sess.length + ' sessions). You can go on to Step 2.' : <>You can&rsquo;t go on to Step 2 until every class has a seat for every student. <b>{!bandsOk ? 'Check your school\'s marks (box D).' : clashes ? 'Two sessions use the same lab at the same time (in red).' : short.map(c => 'Class ' + c + ' is ' + ((counts[c] || 0) - (seats[c] || 0)) + ' seats short').join(' · ') + '. Add a session or click Suggest sessions.'}</b> <i className="tsturn">This will turn green when you&rsquo;re ready.</i></>}</span>

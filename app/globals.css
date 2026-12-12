@@ -828,3 +828,18 @@ body.splashing .crumbs{display:none}
 .tpmarks .mkb small{color:var(--soft);font-size:12px}.tpmarks .mkb input[type=number]{width:54px}.tpmarks .mkb .mkname{width:96px}
 .tpmarks .mkerr{color:#ff9b85;font-size:13px;margin:8px 0 0}.tpmarks .tshint{margin:8px 0 0}
 #prin-27 .sgfoot .fmsg{display:none}
+/* PRIN-21: marks inside box C so the page fits 1366x650 */
+.tpsess .tpmarks{margin-top:10px;padding-top:8px;border-top:1px solid rgba(212,175,55,.3)}
+.tpsess .tpmarks h4{margin-bottom:6px}
+.tpsess .tpmarks .mkrow{gap:8px 14px}
+.tpsess .tpmarks .mkb{padding:2px 6px;font-size:13px}.tpsess .tpmarks select,.tpsess .tpmarks input{height:26px;font-size:13px}
+.tpsess .tpmarks label{font-size:13px}
+.tpwrap{max-height:176px}
+/* PRIN-26 fit 1366x650 */
+#prin-26 h2{font-size:40px;margin-bottom:4px}#prin-26 .welcome{margin-bottom:12px;font-size:16px}
+.comp .seat{height:24px;font-size:12px}.comp .seats{gap:5px}.comp .teachpc{padding:4px 8px;margin:2px 0 6px}.comp .lab .front{margin:2px 30px 8px}
+.complabs{margin-bottom:12px}.comp .compinfo li{margin-bottom:3px;font-size:14px}.comp .probs li{font-size:14px;margin-bottom:2px}
+.comp .compinfo .tshint{margin-top:6px}.comp .legend{margin-top:6px}
+.tpsess .tpmarks .mkbands{flex-basis:100%;gap:6px}.tpsess .tpmarks .mkb input[type=number]{width:46px}
+.tpsess .tpmarks h4 span{font-size:12px}.tpwrap{max-height:150px}.tpsess .tpmarks{margin-top:6px;padding-top:6px}
+#prin-26{padding-top:62px;padding-bottom:12px}#prin-26 .in{margin:0 auto}
