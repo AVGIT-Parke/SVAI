@@ -845,11 +845,11 @@ body.splashing .crumbs{display:none}
 #prin-26{padding-top:62px;padding-bottom:12px}#prin-26 .in{margin:0 auto}
 /* Private-area sidebar on laptop-height screens (1366 x 650): smaller logo + tighter menu so every item shows */
 @media (max-height:780px){
- .side.area{padding-top:14px}
- .side.area .slot-badge{width:46%}
- .side.area .slot-banner{width:80%;margin-top:8px}
- .side.area nav{margin-top:14px;gap:1px}
- .side.area nav a{padding-top:9px;padding-bottom:9px}
+ .side{padding-top:14px}
+ .side .slot-badge{width:52%}
+ .side .slot-banner{width:80%;margin-top:8px}
+ .side nav{margin-top:14px;gap:1px}
+ .side nav a{padding-top:9px;padding-bottom:9px}
 }
 /* SV-00d at laptop height (1366 x 650): everything incl. the two buttons on one screen */
 @media (max-height:720px){
