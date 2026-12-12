@@ -31,6 +31,8 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
   const active = path === '/register' ? '/register-your-school' : path;
   const onVision = path === '/student-vision-2027';
   const [vh, setVh] = useState('vision');
+  const [regStep, setRegStep] = useState(0);
+  useEffect(() => { const on = (e: Event) => setRegStep((e as CustomEvent<number>).detail); addEventListener('svai-regstep', on); return () => removeEventListener('svai-regstep', on); }, []);
   useEffect(() => { const f = () => setVh((location.hash || '#vision').slice(1)); f(); addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, [path]);
   const fb = useRef<HTMLImageElement>(null), fn = useRef<HTMLImageElement>(null);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]), anims = useRef<Animation[]>([]);
@@ -95,7 +97,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       <Link className="btn gold small tophome" href="/">Home</Link>
-      <Crumbs items={publicTrail(path, vh)} />
+      <Crumbs items={publicTrail(path, vh, regStep)} />
       <div className="corner">
         {!onForm && !bare && <Link href="/about">About</Link>}
         {!bare && <Link href="/contact">Contact</Link>}

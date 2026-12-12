@@ -1,5 +1,5 @@
 /* Sample data for the principal area (draft). Nothing here is real. */
-export const EXPECTED = 200;
+export const EXPECTED = 186; // = total students from Step 1 (PRIN-21)
 export const SLOTS = [
   { id: 'A', label: '14 Jan · 9:30 · Lab 1', room: 'Computer Lab 1', time: '9:30 to 10:30', day: '14 January 2027', seats: 40 },
   { id: 'B', label: '14 Jan · 11:00 · Lab 1', room: 'Computer Lab 1', time: '11:00 to 12:00', day: '14 January 2027', seats: 40 },
@@ -27,3 +27,11 @@ export const TEACHERS = [
   { name: 'Mrs. Kavitha Rao', email: 'kavitha.rao@dpsbe.edu.in', status: 'Registered' },
   { name: 'Mr. Suresh Menon', email: 'suresh.menon@dpsbe.edu.in', status: 'Invited, not registered yet' },
 ];
+/* School's marks (set on Step 1, PRIN-21). Bands from lowest to highest; below the first = Not passed. */
+export type Band = { name: string; min: number };
+export const MARK_SYSTEMS: Record<string, { t: string; bands: Band[] }> = {
+  pf: { t: 'Pass / Not passed only', bands: [{ name: 'Pass', min: 60 }] },
+  pge: { t: 'Pass, Good, Excellent', bands: [{ name: 'Pass', min: 60 }, { name: 'Good', min: 75 }, { name: 'Excellent', min: 90 }] },
+  own: { t: 'Our own bands (up to 4)', bands: [{ name: 'Pass', min: 50 }, { name: 'Merit', min: 65 }, { name: 'Distinction', min: 80 }, { name: 'Excellent', min: 92 }] },
+};
+export const MARKS = { system: 'pge', bands: MARK_SYSTEMS.pge.bands, show: 'band' as 'band' | 'pf' }; // sample school choice

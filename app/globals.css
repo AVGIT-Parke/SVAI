@@ -743,3 +743,140 @@ body.onvision .tophome{display:inline-flex;left:calc(var(--sw) + 61px)}
 body.onform .crumbs{left:calc(var(--sw) + 134px)}body.oncontact .crumbs{left:134px}body.onvision .crumbs{left:calc(var(--sw) + 161px)}
 body.splashing .crumbs{display:none}
 @media print{.crumbs{display:none!important}}
+/* ---- PRIN-23 Teachers v1 (12-11, 7C T19) ---- */
+#prin-23{padding-top:62px;padding-bottom:12px}#prin-23 .in{margin:0 auto}#prin-23 h2{font-size:40px;margin-bottom:4px}#prin-23 .welcome{margin-bottom:10px}
+.tsgrid{grid-template-columns:420px minmax(0,1fr)}
+.tset h4 span{font:12px system-ui,sans-serif;letter-spacing:0;color:var(--soft);margin-left:10px;text-transform:none}
+.tsform{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.tsform input,.tsform select{height:30px;box-sizing:border-box;border:0;border-radius:4px;background:rgba(4,9,32,.75);box-shadow:inset 0 0 0 1px rgba(160,172,220,.28);color:var(--ivory);font:13px system-ui,sans-serif;padding:0 8px}
+.tsform select option{background:#0d1745}.tsform .btn{grid-column:1/-1;justify-self:start}
+.tst{width:100%;border-collapse:collapse;font-size:13px}
+.tst td{padding:5px 4px;border-bottom:1px solid rgba(212,175,55,.12);color:var(--ivory);vertical-align:middle}
+.tst td b{font-weight:600;display:block}.tst td small{color:var(--soft);font-size:11.5px}
+.tst .crs{color:var(--soft);white-space:nowrap}.tst .x button,.tps .x button{background:none;border:0;color:var(--soft);cursor:pointer;font-size:15px}
+.tst .st{font:600 11.5px system-ui,sans-serif;padding:3px 8px;border-radius:4px;white-space:nowrap}
+.tst .st.ok{background:rgba(47,174,79,.18);color:#9fe0b2}.tst .st.wait{background:rgba(230,196,106,.18);color:#e6c46a}
+.tst .mini2{margin-left:6px}
+.tps td.chk{font:600 12px system-ui,sans-serif;white-space:nowrap}.tps td.chk.ok{color:#9fe0b2}.tps td.chk.bad{color:#ffb3a5}
+.tshint{font-size:12.5px;color:var(--soft);margin:8px 0 0}
+@media print{.tsform input,.tsform select,.tst td{color:#081030!important;background:#fff!important}.tps td.chk.ok{color:#1d7a38!important}.tps td.chk.bad{color:#a3311d!important}}
+.tsgrid{grid-template-columns:400px minmax(0,1fr)}.tsform input,.tsform select{min-width:0;width:100%}
+.tset .tps td{white-space:nowrap}.tset .tps td:nth-child(5){width:44%}.tset .tpwrap{max-height:310px}
+.tst td{padding:4px}.tst td b{display:inline;margin-right:8px}.tst td small{display:block}
+.tset h4 .tsup{font:600 12px system-ui,sans-serif;padding:3px 9px;border-radius:4px}.tset h4 .tsup.ok{background:rgba(47,174,79,.18);color:#9fe0b2}.tset h4 .tsup.bad{background:rgba(230,196,106,.18);color:#e6c46a}
+.tsgate{margin-left:auto;margin-right:14px;max-width:520px;font:600 15px/1.35 system-ui,sans-serif;padding:10px 14px;border-radius:6px;text-align:right}
+.tsgate.bad{background:rgba(255,90,70,.16);color:#ffc0b3;box-shadow:inset 0 0 0 1px rgba(255,90,70,.45)}.tsgate.ok{background:rgba(47,174,79,.16);color:#9fe0b2;box-shadow:inset 0 0 0 1px rgba(47,174,79,.45)}
+.tset .sgfoot .fmsg:empty{display:none}
+.rsbox .agree.opt{margin-top:10px}.rsbox .optl{font:600 11px system-ui,sans-serif;padding:2px 7px;border-radius:3px;background:rgba(160,172,220,.2);color:var(--soft);margin-left:6px}
+.sgfoot .tsgate{margin-left:auto}.sgfoot .fmsg:empty{display:none}
+.sgfoot:has(.tsgate){align-items:stretch}.sgfoot .tsgate{display:flex;align-items:center;justify-content:flex-end;box-sizing:border-box;padding:6px 16px}
+.sgfoot .tsgate b{margin-left:4px}.sgfoot:has(.tsgate) .btn.gold{display:inline-flex;align-items:center}
+.sgfoot .tsgate{max-width:680px;font-size:14px;display:block;text-align:right;align-content:center}.sgfoot .tsgate .tsturn{font-style:normal;color:#ffe2a8;margin-left:4px}
+.rsact:has(.tsgate){display:flex;align-items:stretch;gap:14px}.rsact .tsgate{margin-left:0;flex:1;max-width:none;display:block;align-content:center;text-align:right;font-size:14px;padding:6px 16px}
+.rsact .tsgate .tsturn{font-style:normal;color:#ffe2a8;margin-left:4px}.rsact .fmsg:empty{display:none}.rsact:has(.tsgate) .btn.gold{display:inline-flex;align-items:center}
+#prin-24 .rsfoot{margin-top:14px}#prin-24 .rsfoot .sentnote{margin-left:auto}
+#prin-24 .rsready{text-align:left;margin-left:0}
+/* ---- PRIN-25 Pay SVAI v1 (12-11, 7C T24) ---- */
+#prin-25{padding-top:62px;padding-bottom:12px}#prin-25 .in{margin:0 auto}#prin-25 h2{font-size:40px;margin-bottom:4px}#prin-25 .welcome{margin-bottom:10px}
+.paygrid{grid-template-columns:440px minmax(0,1fr)}
+.pay h4 .paybadge{font:600 12px system-ui,sans-serif;letter-spacing:0;text-transform:none;padding:3px 9px;border-radius:4px;margin-left:10px}
+.pay h4 .paybadge.ok{background:rgba(47,174,79,.18);color:#9fe0b2}.pay h4 .paybadge.wait{background:rgba(230,196,106,.18);color:#e6c46a}
+.payt{font-size:14px;margin-bottom:12px}.payt td:last-child{text-align:right}.payt small{color:var(--soft)}
+.payt tr.sum td{color:var(--gold2);border-bottom:0}.payt tr.sum b{font:400 24px Georgia,serif;color:var(--ivory)}
+.paysteps ol{margin:4px 0 8px;padding-left:22px;color:var(--ivory);font-size:14.5px;line-height:1.5}.paysteps li{margin-bottom:8px}.paysteps li b{color:var(--gold2);font-weight:600}
+.pay .rsprev{margin-top:10px}
+/* PRIN-26 Computers checked in */
+.complabs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.comp .lab .front{font:600 11px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);text-align:center;border-bottom:2px solid rgba(230,196,106,.5);padding-bottom:4px;margin:4px 30px 12px}
+.comp .seats{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.comp .seat{display:inline-flex;align-items:center;justify-content:center;height:30px;border-radius:4px;font:600 13px system-ui,sans-serif}
+.comp .seat.ok{background:#2fae4f;color:#fff}
+.comp .seat.bad{background:#c0452c;color:#fff}
+.comp .seat.wait{background:rgba(160,172,220,.14);color:var(--soft);box-shadow:inset 0 0 0 1px rgba(160,172,220,.3)}
+.comp h4 .paybadge{font:600 12px system-ui,sans-serif;letter-spacing:0;text-transform:none;padding:3px 9px;border-radius:4px;margin-left:10px}
+.comp h4 .paybadge.ok{background:rgba(47,174,79,.18);color:#9fe0b2}.comp h4 .paybadge.wait{background:rgba(230,196,106,.18);color:#e6c46a}.comp h4 .paybadge.bad{background:rgba(192,69,44,.2);color:#f2a493}
+.compinfo{grid-template-columns:1fr 1fr}
+.comp .compinfo ol{margin:0;padding-left:20px}.comp .compinfo li{margin-bottom:6px}
+.comp .probs{margin:0;padding-left:18px}.comp .probs li{margin-bottom:4px}
+.comp .legend{margin-top:10px;font-size:13px;color:var(--soft)}.comp .legend .seat{width:18px;height:18px;margin:0 4px 0 12px;vertical-align:middle;display:inline-block}
+.comp .legend .seat:first-child{margin-left:0}
+.comp .teachpc{font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:4px;margin:4px 0 10px;text-align:center}
+.comp .teachpc.ok{background:rgba(47,174,79,.18);color:#9fe0b2;box-shadow:inset 0 0 0 1px rgba(47,174,79,.5)}
+.comp .teachpc.wait{background:rgba(160,172,220,.1);color:var(--soft);box-shadow:inset 0 0 0 1px rgba(160,172,220,.3)}
+/* PRIN-27 Results and Certificates */
+.res .rules{margin:-4px 0 10px;font-size:14px;color:var(--soft)}.res .rules b{color:var(--gold2)}
+.sgcount b.green{color:#9fe0b2}
+.sg.rest td{padding:0 6px;color:var(--ivory)}.sg.rest td.auto{color:#cfd3ea;font-size:12.5px}
+.sg.rest .num{text-align:right;white-space:nowrap}.sg.rest td.num small{color:var(--soft);font-size:11.5px}
+.sg.rest .cc{text-align:center;width:90px}.sg.rest .cc input{width:16px;height:16px;accent-color:#2fae4f}
+.res .band{font:600 12px system-ui,sans-serif;padding:2px 8px;border-radius:4px}
+.res .band.excellent{background:rgba(212,175,55,.25);color:#f3d77a}.res .band.good{background:rgba(47,174,79,.22);color:#9fe0b2}
+.res .band.pass{background:rgba(160,172,220,.16);color:#cfd3ea}.res .band.notpassed{background:rgba(192,69,44,.22);color:#f2a493}.res .band.absent{color:var(--soft)}
+.sgcount span{white-space:nowrap}
+.res .tabs .tlab{font:600 11px var(--mf),serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold2);margin:0 4px 0 12px;align-self:center}
+.res .tabs .tlab:first-child{margin-left:0}.res .tabs .tlab:last-child{color:var(--soft);text-transform:none;letter-spacing:0;font:13px system-ui,sans-serif}
+.res .band.b3{background:rgba(212,175,55,.32);color:#ffe08a}
+.res .band.b2{background:rgba(212,175,55,.25);color:#f3d77a}.res .band.b1{background:rgba(47,174,79,.22);color:#9fe0b2}.res .band.b0{background:rgba(160,172,220,.16);color:#cfd3ea}
+/* PRIN-21 D. school marks */
+.tpmarks{margin-top:14px}.tpmarks h4 span{font:400 12.5px system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--soft);margin-left:10px}
+.tpmarks .mkrow{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.tpmarks label{font-size:13.5px;color:var(--soft);display:flex;align-items:center;gap:8px}
+.tpmarks select,.tpmarks input{background:rgba(4,9,32,.6);color:var(--ivory);border:1px solid rgba(212,175,55,.35);border-radius:4px;height:30px;padding:0 6px;font:13.5px system-ui,sans-serif}
+.tpmarks .mkbands{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tpmarks .mkb{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:5px;background:rgba(47,174,79,.12);box-shadow:inset 0 0 0 1px rgba(47,174,79,.35);font-size:13.5px}
+.tpmarks .mkb.fail{background:rgba(192,69,44,.14);box-shadow:inset 0 0 0 1px rgba(192,69,44,.4);color:#f2a493}
+.tpmarks .mkb small{color:var(--soft);font-size:12px}.tpmarks .mkb input[type=number]{width:54px}.tpmarks .mkb .mkname{width:96px}
+.tpmarks .mkerr{color:#ff9b85;font-size:13px;margin:8px 0 0}.tpmarks .tshint{margin:8px 0 0}
+#prin-27 .sgfoot .fmsg{display:none}
+/* PRIN-21: marks inside box C so the page fits 1366x650 */
+.tpsess .tpmarks{margin-top:10px;padding-top:8px;border-top:1px solid rgba(212,175,55,.3)}
+.tpsess .tpmarks h4{margin-bottom:6px}
+.tpsess .tpmarks .mkrow{gap:8px 14px}
+.tpsess .tpmarks .mkb{padding:2px 6px;font-size:13px}.tpsess .tpmarks select,.tpsess .tpmarks input{height:26px;font-size:13px}
+.tpsess .tpmarks label{font-size:13px}
+.tpwrap{max-height:176px}
+/* PRIN-26 fit 1366x650 */
+#prin-26 h2{font-size:40px;margin-bottom:4px}#prin-26 .welcome{margin-bottom:12px;font-size:16px}
+.comp .seat{height:24px;font-size:12px}.comp .seats{gap:5px}.comp .teachpc{padding:4px 8px;margin:2px 0 6px}.comp .lab .front{margin:2px 30px 8px}
+.complabs{margin-bottom:12px}.comp .compinfo li{margin-bottom:3px;font-size:14px}.comp .probs li{font-size:14px;margin-bottom:2px}
+.comp .compinfo .tshint{margin-top:6px}.comp .legend{margin-top:6px}
+.tpsess .tpmarks .mkbands{flex-basis:100%;gap:6px}.tpsess .tpmarks .mkb input[type=number]{width:46px}
+.tpsess .tpmarks h4 span{font-size:12px}.tpwrap{max-height:150px}.tpsess .tpmarks{margin-top:6px;padding-top:6px}
+#prin-26{padding-top:62px;padding-bottom:12px}#prin-26 .in{margin:0 auto}
+/* Private-area sidebar on laptop-height screens (1366 x 650): smaller logo + tighter menu so every item shows */
+@media (max-height:780px){
+ .side{padding-top:14px}
+ .side .slot-badge{width:52%}
+ .side .slot-banner{width:80%;margin-top:8px}
+ .side nav{margin-top:14px;gap:1px}
+ .side nav a{padding-top:9px;padding-bottom:9px}
+}
+/* SV-00d at laptop height (1366 x 650): everything incl. the two buttons on one screen */
+@media (max-height:720px){
+ #certificates{padding-top:62px;padding-bottom:16px}
+ #certificates h2{font-size:42px;margin-bottom:6px}
+ #certificates .intro{font-size:16px;line-height:1.45;margin-bottom:8px}
+ #certificates .consentline{margin:-2px 0 8px;font-size:14px}
+ #certificates .six{gap:8px 36px}
+ #certificates .six div{padding-top:7px}
+ #certificates .six h3{font-size:19px;margin-bottom:3px}
+ #certificates .six p:not(.sixhi){font-size:14.5px;line-height:1.42}
+ #certificates .six p.sixhi{font-size:12.5px;line-height:1.38;margin-top:2px}
+}
+/* PRIN-20 fit 1366x650; Students/Results lists 2 rows shorter */
+#prin-20{padding-top:56px}#prin-20 h2{font-size:36px;margin-bottom:2px}#prin-20 .welcome{margin-bottom:6px;font-size:15px}
+#prin-20 .box.steps ol{row-gap:4px}#prin-20 .box.steps li{font-size:12.5px;line-height:1.3}
+#prin-20 .tkgroups{margin-top:8px}
+#prin-20 .tk{min-height:0;padding:8px 11px}#prin-20 .tk h3{font-size:15.5px;margin-bottom:2px}#prin-20 .tk .big b{font-size:24px}
+#prin-20 .tk .n{margin-bottom:3px}#prin-20 .tk .tnote{margin:4px 0 6px;font-size:12px}#prin-20 .tk .bar{margin-top:4px}
+#prin-20 .dashnote.green{margin:8px 0 6px;font-size:13px}
+.sgrid{height:calc(100vh - 140px)}
+#prin-20 .kevents{margin-top:10px;padding-top:8px;padding-bottom:6px}#prin-20 .kevents h4{display:flex;justify-content:space-between;align-items:baseline}
+#prin-20 .kevents .kgreen{font:600 13px system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#9fe0b2}
+#prin-20 .tline b{font-size:12.5px;line-height:1.25}#prin-20 .tline span{font-size:12px;line-height:1.25}
+@media print{#prin-20 .kevents .kgreen{color:#1d7a38!important}}
+/* PRIN fit with margin at 1366 (browser bars): smaller top padding and titles on step pages */
+#prin-21,#prin-22,#prin-23,#prin-24,#prin-25,#prin-26,#prin-27,#prin-28{padding-top:52px}
+#prin-21 h2,#prin-22 h2,#prin-23 h2,#prin-24 h2,#prin-25 h2,#prin-26 h2,#prin-27 h2,#prin-28 h2,.sgrid h2{font-size:36px;margin-bottom:2px}
+#prin-23 .tst td{padding-top:3px;padding-bottom:3px}#prin-23 .tst td small{line-height:1.2}
+#prin-24 .rsready{margin:2px 0 10px;font-size:16px}#prin-24 .rsfoot{margin-top:10px}#prin-24 .rsbox{padding-top:8px;padding-bottom:8px}

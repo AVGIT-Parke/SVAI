@@ -16,7 +16,7 @@ export default function AreaShell({ items, who, where, children }: { items: Area
   }, []);
   return (
     <>
-      <aside className="side">
+      <aside className="side area">
         <div className="slot-badge" id="slotBadge"><img src="/img/badge.webp" alt="Silicon Valley AI veena logo" /></div>
         <div className="slot-banner" id="slotBanner"><img src="/img/banner.webp" alt="Silicon Valley AI" /></div>
         <nav id="menu" aria-label="Area menu">

@@ -33,6 +33,9 @@ export default function StudentGrid() {
   const counts = { '9': 0, '10': 0, '11': 0, '12': 0 } as Record<string, number>;
   filled.forEach(r => { if (counts[r.cls] !== undefined) counts[r.cls]++; });
   const noSlot = filled.filter(r => !r.slot).length;
+  const missing = Math.max(0, EXPECTED - filled.length);
+  const ready = !missing && !errors && !noSlot;
+  const gaps = [missing ? missing + ' still to enter' : '', errors ? errors + ' rows need fixing' : '', noSlot ? noSlot + ' have no session' : ''].filter(Boolean).join(' · ') + '.';
 
   const set = (i: number, k: keyof Student, v: string | boolean) => setRows(rs => { const n = [...rs]; n[i] = { ...n[i], [k]: v }; return n; });
   /* Paste from Excel: tab-separated lines fill down and across from the cell you paste into */
@@ -76,7 +79,7 @@ export default function StudentGrid() {
             <button className="btn line mini" onClick={() => { setRows(rs => [...rs, ...Array.from({ length: 10 }, blank)]); setTab('all'); }}>+ 10 rows</button>
           </div>
         </div>
-        <div className="sgcount"><b>{filled.length}</b><span>of {EXPECTED} entered</span></div>
+        <div className="sgcount"><b>{filled.length}</b><span>of {EXPECTED} entered (from Step 1)</span></div>
         <div className="sgcount"><b className={errors ? 'red' : ''}>{errors}</b><span>need fixing</span></div>
         <div className="sgcount"><b>{noSlot}</b><span>no test slot</span></div>
       </div>
@@ -92,7 +95,7 @@ export default function StudentGrid() {
 
       <div className="sgwrap">
         <table className="sg">
-          <thead><tr><th className="rn">#</th>{COLS.map(c => <th key={c.k} style={{ width: c.w }}>{c.t}</th>)}<th>Course</th><th>Test slot</th><th className="sharecol" title="Optional. Tick only if this student's parent or guardian agreed. Never needed to take the test.">Share certificate*</th><th></th></tr></thead>
+          <thead><tr><th className="rn">#</th>{COLS.map(c => <th key={c.k} style={{ width: c.w }}>{c.t}</th>)}<th>Course</th><th>Test slot</th><th></th></tr></thead>
           <tbody>
             {shown.map(({ r, i }) => (
               <tr key={i} className={rowBad(r) ? 'bad' : ''}>
@@ -104,7 +107,6 @@ export default function StudentGrid() {
                 ))}
                 <td className="auto">{course(r.cls)}</td>
                 <td><select value={r.slot} onChange={e => set(i, 'slot', e.target.value)} aria-label={'Test slot row ' + (i + 1)}><option value="">Choose</option>{SLOTS.map(s => <option key={s.id} value={s.id}>{s.label}</option>)}</select></td>
-                <td className="share">{(r.badge || r.first) ? <input type="checkbox" checked={r.share} disabled={sent} onChange={e => set(i, 'share', e.target.checked)} aria-label={'Share certificate, row ' + (i + 1)} /> : null}</td>
                 <td className="x"><button title="Remove this row" aria-label={'Remove row ' + (i + 1)} disabled={sent} onClick={() => setRows(rs => rs.filter((_, j) => j !== i))}>×</button></td>
               </tr>
             ))}
@@ -113,12 +115,10 @@ export default function StudentGrid() {
       </div>
 
       <div className="sgfoot">
-        <div className="consents">
-          <small className="sharenote">* Share certificate (optional, per student): share this student&rsquo;s certificate with US and international AI companies for HR and recruitment reference. Tick only with the parent&rsquo;s agreement. Never a condition of taking the test.</small>
-        </div>
+        <span className={'tsgate ' + (ready ? 'ok' : 'bad')}>{ready ? '✓ All ' + EXPECTED + ' students are entered, each with a test session. You can go on to Step 3.' : <>You can&rsquo;t go on to Step 3 until all {EXPECTED} students are entered, each with a test session. <b>{gaps}</b> <i className="tsturn">This will turn green when you&rsquo;re ready.</i></>}</span>
         <span className="fmsg" role="status">{msg}</span>
-        {errors
-          ? <button className="btn gold" onClick={() => setMsg('Please fix the ' + errors + ' rows shown in red first.')}>Save and go to Step 3: Teachers <Arrow /></button>
+        {!ready
+          ? <button className="btn gold" onClick={() => setMsg('')}>Save and go to Step 3: Teachers <Arrow /></button>
           : <a className="btn gold" href="/principal/teachers">Save and go to Step 3: Teachers <Arrow /></a>}
       </div>
     </div>

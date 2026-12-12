@@ -15,12 +15,12 @@ const STEPS = [
 
 export default function ReviewSubmit() {
   const [all, setAll] = useState(false);
-  const [tick, setTick] = useState(false), [stamp, setStamp] = useState(''), [sent, setSent] = useState(false), [msg, setMsg] = useState('');
+  const [share, setShare] = useState(false), [tick, setTick] = useState(false), [stamp, setStamp] = useState(''), [sent, setSent] = useState(false), [msg, setMsg] = useState('');
   const steps = STEPS.map(s => ({ ...s, done: all || s.done }));
   const left = steps.filter(s => !s.done);
   const submit = () => {
-    if (left.length) return setMsg('Please finish step ' + left.map(s => s.n).join(' and ') + ' first.');
-    if (!tick) return setMsg('Please tick the parent or guardian permission box first.');
+    if (left.length) return setMsg('');
+    if (!tick) return setMsg('');
     setSent(true); setMsg('');
   };
   return (
@@ -44,14 +44,19 @@ export default function ReviewSubmit() {
       </div>
       <div className="box rsbox">
         <label className="agree"><input type="checkbox" checked={tick} disabled={sent} onChange={e => { setTick(e.target.checked); setStamp(e.target.checked ? new Date().toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : ''); }} />
-          <span>The school holds verifiable permission from a parent or legal guardian for every student listed. <b className="req">Required</b></span></label>
+          <span>The school holds verifiable permission from a parent or legal guardian for every student to be enrolled. <b className="req">Required</b></span></label>
         {tick && <small className="tickrec">Ticked by Dr. Anita Rao, Principal &middot; {stamp}. SVAI keeps a record of who ticked and when.</small>}
-        <div className="rsact">
-          <span className="fmsg" role="status">{msg}</span>
-          {sent
-            ? <span className="sentnote">Submitted to SVAI. Your payment link will come by email.</span>
-            : <button className={'btn gold' + (left.length || !tick ? ' off' : '')} onClick={submit}>Submit to SVAI <Arrow /></button>}
-        </div>
+        <label className="agree opt"><input type="checkbox" checked={share} disabled={sent} onChange={e => setShare(e.target.checked)} />
+          <span>Share our students&rsquo; certificates with US and international AI companies for HR and recruitment reference, where the parent or guardian agreed. <b className="optl">Optional</b></span></label>
+      </div>
+      <div className="sgfoot rsfoot">
+        {!sent && <span className={'tsgate ' + (!left.length && tick ? 'ok' : 'bad')}>{!left.length && tick
+          ? '✓ Ready. Your school data will be submitted to SVAI.'
+          : <><b>Finish steps 1 to 3, then tick permission.</b> <i className="tsturn">This will turn green when you&rsquo;re ready.</i></>}</span>}
+        <span className="fmsg" role="status">{msg}</span>
+        {sent
+          ? <span className="sentnote">Submitted to SVAI. Your payment link will come by email.</span>
+          : <button className="btn gold" onClick={submit}>Submit to SVAI <Arrow /></button>}
       </div>
       <p className="rsnote">Note: after you submit, your list is locked and SVAI emails your payment link (Step 5). To change anything after submitting, use Message SVAI.</p>
       <button className="mini2 rsprev" onClick={() => setAll(a => !a)}>{all ? 'Preview: show real progress' : 'Preview: show all steps done'}</button>
