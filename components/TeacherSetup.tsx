@@ -52,7 +52,7 @@ export default function TeacherSetup() {
   return (
     <div className="tplan tset">
       <h2>Your <em>teachers</em></h2>
-      <p className="welcome">Step 3. Add each teacher who supervises a test room (we email each a sign-up code), then choose one for every session.</p>
+      <p className="welcome">Step 3. Add each teacher (we email a sign-up code), then choose one for every session.</p>
       <div className="tpgrid tsgrid">
         <div className="box">
           <h4>A. Add a teacher</h4>

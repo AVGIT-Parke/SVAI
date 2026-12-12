@@ -843,3 +843,20 @@ body.splashing .crumbs{display:none}
 .tpsess .tpmarks .mkbands{flex-basis:100%;gap:6px}.tpsess .tpmarks .mkb input[type=number]{width:46px}
 .tpsess .tpmarks h4 span{font-size:12px}.tpwrap{max-height:150px}.tpsess .tpmarks{margin-top:6px;padding-top:6px}
 #prin-26{padding-top:62px;padding-bottom:12px}#prin-26 .in{margin:0 auto}
+/* PRIN-20 fit 1366x650; Students/Results lists 2 rows shorter */
+#prin-20{padding-top:56px}#prin-20 h2{font-size:36px;margin-bottom:2px}#prin-20 .welcome{margin-bottom:6px;font-size:15px}
+#prin-20 .box.steps ol{row-gap:4px}#prin-20 .box.steps li{font-size:12.5px;line-height:1.3}
+#prin-20 .tkgroups{margin-top:8px}
+#prin-20 .tk{min-height:0;padding:8px 11px}#prin-20 .tk h3{font-size:15.5px;margin-bottom:2px}#prin-20 .tk .big b{font-size:24px}
+#prin-20 .tk .n{margin-bottom:3px}#prin-20 .tk .tnote{margin:4px 0 6px;font-size:12px}#prin-20 .tk .bar{margin-top:4px}
+#prin-20 .dashnote.green{margin:8px 0 6px;font-size:13px}
+.sgrid{height:calc(100vh - 140px)}
+#prin-20 .kevents{margin-top:10px;padding-top:8px;padding-bottom:6px}#prin-20 .kevents h4{display:flex;justify-content:space-between;align-items:baseline}
+#prin-20 .kevents .kgreen{font:600 13px system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#9fe0b2}
+#prin-20 .tline b{font-size:12.5px;line-height:1.25}#prin-20 .tline span{font-size:12px;line-height:1.25}
+@media print{#prin-20 .kevents .kgreen{color:#1d7a38!important}}
+/* PRIN fit with margin at 1366 (browser bars): smaller top padding and titles on step pages */
+#prin-21,#prin-22,#prin-23,#prin-24,#prin-25,#prin-26,#prin-27,#prin-28{padding-top:52px}
+#prin-21 h2,#prin-22 h2,#prin-23 h2,#prin-24 h2,#prin-25 h2,#prin-26 h2,#prin-27 h2,#prin-28 h2,.sgrid h2{font-size:36px;margin-bottom:2px}
+#prin-23 .tst td{padding-top:3px;padding-bottom:3px}#prin-23 .tst td small{line-height:1.2}
+#prin-24 .rsready{margin:2px 0 10px;font-size:16px}#prin-24 .rsfoot{margin-top:10px}#prin-24 .rsbox{padding-top:8px;padding-bottom:8px}

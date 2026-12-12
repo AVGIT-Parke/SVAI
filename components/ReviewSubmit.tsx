@@ -52,7 +52,7 @@ export default function ReviewSubmit() {
       <div className="sgfoot rsfoot">
         {!sent && <span className={'tsgate ' + (!left.length && tick ? 'ok' : 'bad')}>{!left.length && tick
           ? '✓ Ready. Your school data will be submitted to SVAI.'
-          : <>When all three boxes are green, tick verifiable permission and your school data will be submitted to SVAI. <i className="tsturn">This will turn green when you&rsquo;re ready.</i></>}</span>}
+          : <><b>Finish steps 1 to 3, then tick permission.</b> <i className="tsturn">This will turn green when you&rsquo;re ready.</i></>}</span>}
         <span className="fmsg" role="status">{msg}</span>
         {sent
           ? <span className="sentnote">Submitted to SVAI. Your payment link will come by email.</span>
