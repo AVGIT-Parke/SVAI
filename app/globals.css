@@ -813,3 +813,18 @@ body.splashing .crumbs{display:none}
 .res .band.excellent{background:rgba(212,175,55,.25);color:#f3d77a}.res .band.good{background:rgba(47,174,79,.22);color:#9fe0b2}
 .res .band.pass{background:rgba(160,172,220,.16);color:#cfd3ea}.res .band.notpassed{background:rgba(192,69,44,.22);color:#f2a493}.res .band.absent{color:var(--soft)}
 .sgcount span{white-space:nowrap}
+.res .tabs .tlab{font:600 11px var(--mf),serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold2);margin:0 4px 0 12px;align-self:center}
+.res .tabs .tlab:first-child{margin-left:0}.res .tabs .tlab:last-child{color:var(--soft);text-transform:none;letter-spacing:0;font:13px system-ui,sans-serif}
+.res .band.b3{background:rgba(212,175,55,.32);color:#ffe08a}
+.res .band.b2{background:rgba(212,175,55,.25);color:#f3d77a}.res .band.b1{background:rgba(47,174,79,.22);color:#9fe0b2}.res .band.b0{background:rgba(160,172,220,.16);color:#cfd3ea}
+/* PRIN-21 D. school marks */
+.tpmarks{margin-top:14px}.tpmarks h4 span{font:400 12.5px system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--soft);margin-left:10px}
+.tpmarks .mkrow{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.tpmarks label{font-size:13.5px;color:var(--soft);display:flex;align-items:center;gap:8px}
+.tpmarks select,.tpmarks input{background:rgba(4,9,32,.6);color:var(--ivory);border:1px solid rgba(212,175,55,.35);border-radius:4px;height:30px;padding:0 6px;font:13.5px system-ui,sans-serif}
+.tpmarks .mkbands{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tpmarks .mkb{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:5px;background:rgba(47,174,79,.12);box-shadow:inset 0 0 0 1px rgba(47,174,79,.35);font-size:13.5px}
+.tpmarks .mkb.fail{background:rgba(192,69,44,.14);box-shadow:inset 0 0 0 1px rgba(192,69,44,.4);color:#f2a493}
+.tpmarks .mkb small{color:var(--soft);font-size:12px}.tpmarks .mkb input[type=number]{width:54px}.tpmarks .mkb .mkname{width:96px}
+.tpmarks .mkerr{color:#ff9b85;font-size:13px;margin:8px 0 0}.tpmarks .tshint{margin:8px 0 0}
+#prin-27 .sgfoot .fmsg{display:none}
