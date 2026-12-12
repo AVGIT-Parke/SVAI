@@ -776,3 +776,12 @@ body.splashing .crumbs{display:none}
 .rsact .tsgate .tsturn{font-style:normal;color:#ffe2a8;margin-left:4px}.rsact .fmsg:empty{display:none}.rsact:has(.tsgate) .btn.gold{display:inline-flex;align-items:center}
 #prin-24 .rsfoot{margin-top:14px}#prin-24 .rsfoot .sentnote{margin-left:auto}
 #prin-24 .rsready{text-align:left;margin-left:0}
+/* ---- PRIN-25 Pay SVAI v1 (12-11, 7C T24) ---- */
+#prin-25{padding-top:62px;padding-bottom:12px}#prin-25 .in{margin:0 auto}#prin-25 h2{font-size:40px;margin-bottom:4px}#prin-25 .welcome{margin-bottom:10px}
+.paygrid{grid-template-columns:440px minmax(0,1fr)}
+.pay h4 .paybadge{font:600 12px system-ui,sans-serif;letter-spacing:0;text-transform:none;padding:3px 9px;border-radius:4px;margin-left:10px}
+.pay h4 .paybadge.ok{background:rgba(47,174,79,.18);color:#9fe0b2}.pay h4 .paybadge.wait{background:rgba(230,196,106,.18);color:#e6c46a}
+.payt{font-size:14px;margin-bottom:12px}.payt td:last-child{text-align:right}.payt small{color:var(--soft)}
+.payt tr.sum td{color:var(--gold2);border-bottom:0}.payt tr.sum b{font:400 24px Georgia,serif;color:var(--ivory)}
+.paysteps ol{margin:4px 0 8px;padding-left:22px;color:var(--ivory);font-size:14.5px;line-height:1.5}.paysteps li{margin-bottom:8px}.paysteps li b{color:var(--gold2);font-weight:600}
+.pay .rsprev{margin-top:10px}
