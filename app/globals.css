@@ -843,6 +843,26 @@ body.splashing .crumbs{display:none}
 .tpsess .tpmarks .mkbands{flex-basis:100%;gap:6px}.tpsess .tpmarks .mkb input[type=number]{width:46px}
 .tpsess .tpmarks h4 span{font-size:12px}.tpwrap{max-height:150px}.tpsess .tpmarks{margin-top:6px;padding-top:6px}
 #prin-26{padding-top:62px;padding-bottom:12px}#prin-26 .in{margin:0 auto}
+/* Private-area sidebar on laptop-height screens (1366 x 650): smaller logo + tighter menu so every item shows */
+@media (max-height:780px){
+ .side{padding-top:14px}
+ .side .slot-badge{width:52%}
+ .side .slot-banner{width:80%;margin-top:8px}
+ .side nav{margin-top:14px;gap:1px}
+ .side nav a{padding-top:9px;padding-bottom:9px}
+}
+/* SV-00d at laptop height (1366 x 650): everything incl. the two buttons on one screen */
+@media (max-height:720px){
+ #certificates{padding-top:62px;padding-bottom:16px}
+ #certificates h2{font-size:42px;margin-bottom:6px}
+ #certificates .intro{font-size:16px;line-height:1.45;margin-bottom:8px}
+ #certificates .consentline{margin:-2px 0 8px;font-size:14px}
+ #certificates .six{gap:8px 36px}
+ #certificates .six div{padding-top:7px}
+ #certificates .six h3{font-size:19px;margin-bottom:3px}
+ #certificates .six p:not(.sixhi){font-size:14.5px;line-height:1.42}
+ #certificates .six p.sixhi{font-size:12.5px;line-height:1.38;margin-top:2px}
+}
 /* PRIN-20 fit 1366x650; Students/Results lists 2 rows shorter */
 #prin-20{padding-top:56px}#prin-20 h2{font-size:36px;margin-bottom:2px}#prin-20 .welcome{margin-bottom:6px;font-size:15px}
 #prin-20 .box.steps ol{row-gap:4px}#prin-20 .box.steps li{font-size:12.5px;line-height:1.3}
