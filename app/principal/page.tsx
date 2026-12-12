@@ -16,12 +16,12 @@ const TRACK = [
 ];
 const EVENTS = [
   { t: 'Submitted to SVAI', d: 'after steps 1 to 3', c: 'soon' },
-  { t: 'Payment link emailed', d: 'after you submit', c: '' },
+  { t: 'Payment link', d: 'after you submit', c: '' },
   { t: 'SVAI payment', d: 'suggested by 5 Jan', c: '' },
-  { t: 'Computers checked in', d: 'by 6 Jan', c: '' },
-  { t: 'Testing season opens', d: '10 Jan', c: '' },
+  { t: 'Computers ready', d: 'by 6 Jan', c: '' },
+  { t: 'Season opens', d: '10 Jan', c: '' },
   { t: 'Your test days', d: '14 and 15 Jan', c: 'gold' },
-  { t: 'Results to you', d: 'when SVAI releases (24 h+)', c: '' },
+  { t: 'Results to you', d: '24 h+ after testing', c: '' },
 ];
 
 export default function PrincipalDashboard() {

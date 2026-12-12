@@ -53,7 +53,7 @@ export default function ResultsGrid() {
       <div className="sghead">
         <div>
           <h2>Results and <em>certificates</em></h2>
-          <p className="welcome">Results released by SVAI on 16 January 2027. Tick each student who should get a certificate.</p>
+          <p className="welcome">Results released by SVAI on 16 January 2027. Tick each student who should get a certificate. Not passed or absent? SVAI offers a retest.</p>
           <p className="rules">Your school&rsquo;s marks (from Step 1): {MARKS.bands.map(b => <span key={b.name}><b>{b.name}</b> {b.min}% &middot; </span>)}{OF} questions</p>
           <div className="sgbtns">
             <button className="btn line mini" onClick={tickShown}>Tick all shown</button>

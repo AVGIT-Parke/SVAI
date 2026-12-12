@@ -1,10 +1,10 @@
 /* Sample data for the principal area (draft). Nothing here is real. */
 export const EXPECTED = 186; // = total students from Step 1 (PRIN-21)
 export const SLOTS = [
-  { id: 'A', label: '14 Jan · 9:30 · Lab 1', room: 'Computer Lab 1', time: '9:30 to 10:30', day: '14 January 2027', seats: 40 },
+  { id: 'A', label: '14 Jan · 9:00 · Lab 1', room: 'Computer Lab 1', time: '9:00 to 10:00', day: '14 January 2027', seats: 40 },
   { id: 'B', label: '14 Jan · 11:00 · Lab 1', room: 'Computer Lab 1', time: '11:00 to 12:00', day: '14 January 2027', seats: 40 },
-  { id: 'C', label: '14 Jan · 2:00 · Lab 2', room: 'Computer Lab 2', time: '2:00 to 3:00', day: '14 January 2027', seats: 40 },
-  { id: 'D', label: '15 Jan · 9:30 · Lab 1', room: 'Computer Lab 1', time: '9:30 to 10:30', day: '15 January 2027', seats: 40 },
+  { id: 'C', label: '14 Jan · 1:00 · Lab 2', room: 'Computer Lab 2', time: '1:00 to 2:00', day: '14 January 2027', seats: 40 },
+  { id: 'D', label: '15 Jan · 9:00 · Lab 1', room: 'Computer Lab 1', time: '9:00 to 10:00', day: '15 January 2027', seats: 40 },
   { id: 'E', label: '15 Jan · 11:00 · Lab 1', room: 'Computer Lab 1', time: '11:00 to 12:00', day: '15 January 2027', seats: 40 },
 ];
 export type Student = { badge: string; first: string; last: string; cls: string; sec: string; slot: string; share: boolean };

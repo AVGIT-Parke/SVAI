@@ -3,7 +3,7 @@
    After the school submits (PRIN-24), SVAI makes the invoice and emails it to the principal with a payment link (EximPe).
    This page shows the invoice summary and whether SVAI has received the payment. When paid, the box turns green
    and the school's teachers are asked to set up the student test computers (Step 6).
-   Draft: sample numbers; price per student and rupee amount not final. */
+   Draft: sample numbers; price per student is set by SVAI for each school (SVAI admin). */
 import Link from 'next/link';
 import { useState } from 'react';
 import Arrow from './Arrow';
@@ -26,7 +26,7 @@ export default function PaySvai() {
             <tr><td>Invoice number</td><td><b>{INV.no}</b></td></tr>
             <tr><td>Date</td><td>{INV.date}</td></tr>
             <tr><td>Students</td><td>{INV.students}</td></tr>
-            <tr><td>Price per student</td><td>{inr(INV.rate)} <small>(sample)</small></td></tr>
+            <tr><td>Price per student</td><td>{inr(INV.rate)} <small>(set for your school)</small></td></tr>
             <tr className="sum"><td>Total</td><td><b>{inr(total)}</b></td></tr>
             <tr><td>Please pay by</td><td>{INV.due}</td></tr>
           </tbody></table>
