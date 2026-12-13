@@ -63,7 +63,7 @@ export default function Page() {
         <section className="aboutsec">
           <h3 className="sech">Affiliations &middot; <span lang="hi">संबद्धताएँ</span></h3>
           <div className="affs">
-            <div><b>Silicon Valley AI</b><span>California, USA.</span></div>
+            <div><b>Silicon Valley AI</b><span>Trade name of RAD Technology LLC, registered in Wyoming, USA; run from California. <Link className="cvlink" href="/about/company">Company registration &rarr;</Link></span></div>
             <div><b>CBSE AI syllabus</b><span>Tests follow courses 417 (Classes 9 to 10) and 843 (Classes 11 to 12).</span></div>
             <div><b>Season one partner schools</b><span>Named here only with each school&rsquo;s OK.</span></div>
           </div>

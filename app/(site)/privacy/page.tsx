@@ -8,7 +8,7 @@ export default function Page() {
     <Panel id="privacy-terms">
       <article className="legal">
         <h2>Privacy and <em>Terms</em></h2>
-        <p className="intro">How Silicon Valley AI protects personal data, and the rules for using the SVAI testing platform.</p>
+        <p className="intro">How Silicon Valley AI (the trade name of RAD Technology LLC, a Wyoming company) protects personal data, and the rules for using the SVAI testing platform.</p>
         <p className="upd">Last updated: 10 December 2026</p>
 
         <section id="privacy">
@@ -41,7 +41,7 @@ export default function Page() {
         <section id="data-contact">
           <h3>Contact for Data (Questions &amp; Grievance Redressal)</h3>
           <p>Questions about how we process your personal data or requests to access, correct, erase, or withdraw consent: <a href="mailto:svaiprivacy@siliconvalleyai.tech">svaiprivacy@siliconvalleyai.tech</a> or simply press the <Link href="/contact">contact button</Link> on the home page. SVAI will confirm that we received your request within 24 hours, and answer it as soon as possible.</p>
-          <p>Person responsible for data questions: the Privacy and Grievance Officer, Silicon Valley AI, California, USA.</p>
+          <p>Person responsible for data questions: the Privacy and Grievance Officer, Silicon Valley AI (RAD Technology LLC), California, USA.</p>
         </section>
       </article>
     </Panel>
