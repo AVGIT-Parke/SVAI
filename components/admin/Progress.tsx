@@ -17,7 +17,7 @@ const P: Record<string, { s: St[]; last: string; note: string[]; stuck?: string 
 };
 export default function Progress() {
   const [open, setOpen] = useState<string | null>(null);
-  const B = (usePathname() || '').startsWith('/svai-b'); /* Version B links stay in Version B */
+  const PP = usePathname() || '', B = PP.startsWith('/svai-b'), C = PP.startsWith('/svai-c'); /* links stay inside their own version */
   const s = SCHOOLS.find(x => x.id === open), p = open ? P[open] : null;
   const full = SCHOOLS.filter(x => P[x.id].s.every(v => v === 'ok')).length;
   return (
@@ -45,8 +45,8 @@ export default function Progress() {
           <p>{s.principal} &middot; {s.phone}</p>
           <ol className="steplist">{STEPS.map((t, i) => <li key={t} className={'k-' + p.s[i]}><b>{t}</b><span>{p.note[i]}</span></li>)}</ol>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
-            <Link className="btn gold mini" href={(B ? '/svai-b/action/progress/principal-view' : '/svai/principal-view') + '?school=' + s.id}>Open principal view</Link>
-            <Link className="btn line mini" href={B ? '/svai-b/action/responding' : '/svai/schools/messages'}>Message principal</Link>
+            <Link className="btn gold mini" href={(C ? '/svai-c/maintenance/principal-view' : B ? '/svai-b/action/progress/principal-view' : '/svai/principal-view') + '?school=' + s.id}>Open principal view</Link>
+            <Link className="btn line mini" href={C ? '/svai-c/action/responding' : B ? '/svai-b/action/responding' : '/svai/schools/messages'}>Message principal</Link>
           </div>
         </>}
       </SidePanel>

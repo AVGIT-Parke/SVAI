@@ -164,3 +164,36 @@ body:has(section[id^="svai-"]) .pgtag{left:auto;right:286px}
 .brow .bcard .big b{font-size:20px}.brow .bcard{padding:8px 11px 9px}
 body:has(section[id^="svai-b"]) .anote,body:has(#svai-10 .brows) .anote{right:378px!important}
 @media (max-width:1300px){.bhead small{display:none}.brows{gap:7px}#svai-13 .pvframe{height:calc(100vh - 272px)}#svai-18 .box{padding-top:6px;padding-bottom:6px}}
+/* ---- Version C (William 12-13): section name heads the sidebar; full-page 1.5 s fade, no slide from the left ---- */
+.cside .cshead{display:block;width:100%;margin:24px 0 -18px;padding:8px 22px 8px 34px;text-decoration:none;font:600 15px var(--mf),serif;letter-spacing:.06em;color:var(--gold2);text-transform:uppercase;border-bottom:1px solid rgba(212,175,55,.35)}
+.cside .cshead:hover,.cside .cshead.on{color:#fff}
+.cside nav a .cpre{display:inline-block;min-width:18px;font-size:11px;color:#8d93b5;margin-right:6px}
+.cside nav a.on .cpre{color:var(--gold2)}
+.cmain .panel.on .in{animation:cfade 1.5s ease both!important;transform:none!important}
+@keyframes cfade{from{opacity:0}to{opacity:1}}
+.ctop a{font-size:13.5px;padding:5px 14px}
+@media (max-width:1300px){.cside .cshead{font-size:13px;margin-top:16px}}
+.cmain #svai-10 .welcome{display:none}.cmain .brows{gap:8px}.cmain .bhead small{display:none}.cmain .brow{grid-template-columns:150px minmax(0,1fr)}
+.cmain .listbox{height:calc(100vh - 282px)}.cmain #svai-13 .pvframe{height:calc(100vh - 276px)}
+@media (max-width:1300px){.cmain #svai-18 .box{padding-top:4px;padding-bottom:4px}}
+.cmain #svai-17a .listbox{height:calc(100vh - 258px)!important}
+/* Version C email pages (12-13) */
+.ehist,.etpl{display:grid;grid-template-columns:250px minmax(0,1fr);gap:14px}
+.elist{display:flex;flex-direction:column;gap:3px;max-height:calc(100vh - 262px);overflow:auto}
+.eschool{display:block;text-align:left;background:none;border:0;border-radius:6px;padding:6px 10px;color:var(--ivory);font:600 13.5px system-ui,sans-serif;cursor:pointer}
+.eschool small{display:block;font-weight:400;font-size:11.5px;color:#8d93b5}.eschool:hover{background:rgba(255,255,255,.06)}.eschool.on{background:rgba(212,175,55,.18);box-shadow:inset 3px 0 0 var(--gold)}
+.efilt{display:flex;gap:6px;margin-bottom:8px}.efilt .mini2.on{background:var(--gold);color:#0a1033}
+.etime{list-style:none;margin:0;padding:0;max-height:calc(100vh - 340px);overflow:auto}
+.etime li{display:grid;grid-template-columns:56px 150px minmax(0,1fr);gap:8px;padding:7px 6px;border-bottom:1px solid rgba(212,175,55,.14);font-size:13.5px;cursor:pointer}
+.etime li:hover{background:rgba(255,255,255,.04)}.etime .ed{color:#8d93b5}.etime .ek{color:var(--gold2)}.etime li.in .ek{color:#9fe0b2}.etime b{font-weight:500;color:var(--ivory)}
+.etime li p{grid-column:3;margin:2px 0 0;color:var(--soft);font-size:13px}
+.email{background:#f6f3ea;color:#1b2240;border-radius:8px;overflow:auto;max-height:calc(100vh - 262px);box-shadow:0 0 0 1px rgba(212,175,55,.5)}
+.emeta{display:flex;flex-direction:column;gap:1px;padding:8px 14px;background:#e9e4d4;font-size:12.5px;color:#555}.emeta b{color:#1b2240;font-weight:600}
+.ebody{padding:12px 22px 14px;font-size:14px;line-height:1.5}.ebody p{margin:0 0 9px}
+.ehead{background:#0b1440;margin:-12px -22px 12px;padding:10px 22px;border-bottom:3px solid #d4af37}.ehead img{height:30px;display:block}
+.ebody mark{background:rgba(212,175,55,.35);color:#1b2240;padding:0 2px;border-radius:2px}
+.ebtn{display:inline-block;background:#d4af37;color:#0b1440;font-weight:700;padding:7px 16px;border-radius:5px}
+.efoot{font-size:11.5px;color:#777;border-top:1px solid #ddd;padding-top:8px}
+.cside nav{margin-top:22px!important;gap:0!important}.cside nav a{padding-top:7px!important;padding-bottom:7px!important}
+.cmain .bsec .bcard.bbig .ln+.ln{display:none}
+.cmain .bhead b{font-size:16px}
