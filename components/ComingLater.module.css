@@ -1,6 +1,0 @@
-/* Shared "Coming later" look (William 12-13): future features shown greyed so he knows not to work on them yet. */
-.box{position:relative;border:1.5px dashed rgba(170,180,215,.45);border-radius:8px;padding:10px 14px 12px;background:rgba(120,130,170,.06);opacity:.6;filter:grayscale(1);cursor:default;user-select:none}
-.box h4{font:600 13px var(--mf),serif;letter-spacing:.05em;color:#c8cde0;margin:2px 0 6px;padding-right:96px}
-.box p{margin:0;font-size:13px;line-height:1.4;color:#b9bfd6}
-.tag{position:absolute;top:9px;right:10px;font:700 10px system-ui,sans-serif;letter-spacing:.12em;color:#0a1033;background:#b9bfd6;border-radius:3px;padding:3px 6px}
-@media print{.box{border-color:#999;opacity:1;background:#fff}.box h4,.box p{color:#666!important}.tag{background:#ddd;color:#333}}

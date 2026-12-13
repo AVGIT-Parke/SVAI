@@ -31,7 +31,7 @@ export default function PrincipalDashboard() {
       <DashTitle />
       <p className="welcome">Delhi Public School, Bengaluru East &middot; 37 days to your first test day. Here is how far your school has come.</p>
       <div className="box steps">
-        <h4>How to set up your school</h4>
+        <h4>How to set up your school <span className="later" aria-disabled="true"><b className="latertag">Coming later</b> <span><b>School progress over the year:</b> teacher quizzes and phone practice show how your students improve.</span></span></h4>
         <ol>
           <li><b>Test dates.</b> Students per class, computers per lab, sessions and marks.</li>
           <li><b>Students.</b> Type or paste your list; choose each session.</li>

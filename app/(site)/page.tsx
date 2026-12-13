@@ -15,6 +15,8 @@ export default function Home() {
           <p className="lead">Silicon Valley AI tests students on the CBSE AI syllabus, on your school&rsquo;s own laptops, with a teacher in the room. Students who pass receive a certificate from California that anyone can check.</p>
           <Link className="btn gold" href="/how-it-works">See how it works <Arrow /></Link>
           <p className="season"><i />First testing season: <b>10 January to 10 February 2027</b></p>
+          {/* COMING LATER marker (William 12-13): future feature, not for this season */}
+          <p className="later"><span className="latertag">Coming later</span>Testing today. Practice and progress tracking all year, coming soon.</p>
         </div>
         <SampleCertificate />
       </Panel>
