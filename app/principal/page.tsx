@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Panel from '@/components/Panel';
 import Arrow from '@/components/Arrow';
+import DashTitle from '@/components/DashTitle';
 
 /* PRIN-20 School Dashboard v11 (12-11, 7C T32): shortened text to fit 1366x650. v9 (12-11, 7C T14): centred notes, green buttons when done; PRIN-21 = numbers+dates, PRIN-22 = students; v8 (T13) six-step flow; was v7 (T9), v6 (T7):
    cards 1-3 = the setup steps the principal MUST finish (students, teachers, test dates);
@@ -27,7 +28,7 @@ const EVENTS = [
 export default function PrincipalDashboard() {
   return (
     <Panel id="prin-20" inner="area">
-      <h2>School <em>dashboard</em></h2>
+      <DashTitle />
       <p className="welcome">Delhi Public School, Bengaluru East &middot; 37 days to your first test day. Here is how far your school has come.</p>
       <div className="box steps">
         <h4>How to set up your school</h4>
