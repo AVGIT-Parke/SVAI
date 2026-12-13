@@ -9,7 +9,7 @@ export const SECTIONS: BSection[] = [
     { href: '/svai-c/action/registration', label: 'Registration', code: 'SVAI-11b', stage: 'Stage 2', blurb: 'Check new schools, approve, welcome email' },
     { href: '/svai-c/action/progress', label: 'Progress monitoring', code: 'SVAI-11c', stage: 'Stage 3', blurb: 'Six boxes per school; open its principal view' },
     { href: '/svai-c/action/invoicing', label: 'Invoicing', code: 'SVAI-11d', stage: 'Stage 4', blurb: 'Set price, send invoice, mark paid' },
-    { href: '/svai-c/action/thank-you', label: 'Thank you', code: 'SVAI-11e', stage: 'Stage 5', blurb: 'Thank each school after its tests' },
+    { href: '/svai-c/action/thank-you', label: 'Thank you', code: 'SVAI-11e', stage: 'Stage 5', blurb: 'Thank each school for getting ready' },
     { href: '/svai-c/action/responding', label: 'Responding', code: 'SVAI-11f', stage: 'Misc', blurb: 'Contact form and Message SVAI inbox' },
     { href: '/svai-c/action/email-history', label: 'Email history', code: 'SVAI-11g', stage: 'Misc', blurb: 'Every email sent and every reply, per school' },
   ] },
@@ -19,6 +19,7 @@ export const SECTIONS: BSection[] = [
     { href: '/svai-c/completion/scores-sent', label: 'Scores sent', code: 'SVAI-12c', blurb: 'Results emailed to each principal' },
     { href: '/svai-c/completion/certificates-sent', label: 'Certificates sent', code: 'SVAI-12d', blurb: 'Certificates made and sent' },
     { href: '/svai-c/completion/retests', label: 'Retests', code: 'SVAI-12e', blurb: 'Absent or not passed: offer a retest' },
+    { href: '/svai-c/completion/season-thank-you', label: 'Season thank you', code: 'SVAI-12f', blurb: 'We are with you all year' },
   ] },
   { key: 'maintenance', href: '/svai-c/maintenance', label: 'Maintenance dashboard', code: 'SVAI-13', items: [
     { href: '/svai-c/maintenance/load-tests', label: 'Load tests', code: 'SVAI-13a', blurb: 'Upload the five versions of each test' },
@@ -26,10 +27,12 @@ export const SECTIONS: BSection[] = [
     { href: '/svai-c/maintenance/who-got-test', label: 'Who got test', code: 'SVAI-13c', blurb: 'Which version each student got' },
     { href: '/svai-c/maintenance/question-scores', label: 'Question scores', code: 'SVAI-13d', blurb: 'How each question did: too hard, too easy' },
     { href: '/svai-c/maintenance/live-monitor', label: 'Live monitor', code: 'SVAI-13e', blurb: 'Rooms testing now, dropped students' },
-    { href: '/svai-c/maintenance/settings', label: 'Settings', code: 'SVAI-13f', blurb: 'Season rules, staff, change log' },
-    { href: '/svai-c/maintenance/test-lab', label: 'Test lab', code: 'SVAI-13g', blurb: 'Be a mock principal, teacher, student' },
-    { href: '/svai-c/maintenance/principal-view', label: 'Principal view', code: 'SVAI-13h', blurb: 'Every principal screen for any one school' },
-    { href: '/svai-c/maintenance/email-templates', label: 'Email templates', code: 'SVAI-13i', blurb: 'See each email the site sends' },
+    { href: '/svai-c/maintenance/principal-view', label: 'Principal view', code: 'SVAI-13f', blurb: 'Every principal screen for any one school' },
+  ] },
+  { key: 'settings', href: '/svai-c/settings', label: 'Settings dashboard', code: 'SVAI-14', items: [
+    { href: '/svai-c/settings/season', label: 'Season settings', code: 'SVAI-14a', blurb: 'Season rules, staff, change log' },
+    { href: '/svai-c/settings/test-lab', label: 'Test lab', code: 'SVAI-14b', blurb: 'Be a mock principal, teacher, student' },
+    { href: '/svai-c/settings/email-templates', label: 'Email templates', code: 'SVAI-14c', blurb: 'See each email the site sends' },
   ] },
 ];
 export function whereC(path: string) {
