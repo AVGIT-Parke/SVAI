@@ -912,3 +912,8 @@ body.splashing .crumbs{display:none}
 /* Draft-only page-number tag (William 12-12), beside the "Draft for review" note; remove for the real site */
 .pgtag{position:fixed;top:17px;left:calc(50% + 100px);z-index:30;font-size:11px;letter-spacing:.06em;color:#f3d77a;background:rgba(0,0,0,.55);border:1px solid rgba(201,166,74,.45);border-radius:3px;padding:3px 7px}
 @media print{.pgtag{display:none}}
+/* COMING LATER markers (William 12-13): future features, shared look: grey dashed border, faded, small tag */
+.later{display:inline-flex;align-items:center;gap:10px;margin:14px 0 0;padding:7px 12px;border:1px dashed rgba(185,189,211,.55);border-radius:6px;color:var(--soft);font-size:14px;opacity:.7}
+.latertag{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#cfd2e4;background:rgba(185,189,211,.18);padding:2px 7px;border-radius:3px;white-space:nowrap}
+@media print{.later{color:#666!important;border-color:#999!important}.latertag{color:#444!important}}
+@media (max-height:720px){#home h1{font-size:54px}#home .later{margin-top:10px;padding:5px 10px}}
