@@ -207,3 +207,7 @@ body:has(section[id^="svai-b"]) .anote,body:has(#svai-10 .brows) .anote{right:37
 .later .ltag{position:absolute;right:8px;top:6px;font:700 9.5px system-ui,sans-serif;letter-spacing:.1em;color:#0a1033;background:#9aa0c3;border-radius:3px;padding:1px 5px;text-transform:uppercase}
 .bhead.lhead{background:none;box-shadow:none;border:1.5px dashed rgba(170,176,205,.45);opacity:.6}.bhead.lhead b{color:#c3c7dd}
 .bsec .later{min-height:120px}
+.ehead{display:flex;align-items:center;gap:10px}.ehead .ebadge{height:42px;width:42px;border-radius:50%}
+.emode{float:right;font:700 9.5px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;font-style:normal;color:#0a1033;background:var(--gold2);border-radius:3px;padding:1px 5px;margin-top:2px}.emode.auto{background:#8d93b5}
+.emode-line{padding:6px 14px;background:#0b1440;color:#f3d77a;font-size:12.5px}
+body:has(.cmain) .anote{right:392px!important}
