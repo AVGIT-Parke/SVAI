@@ -30,7 +30,7 @@ const NAMES: Record<string, string> = {
   '/register-your-school': 'Register your school', '/about': 'About', '/contact': 'Contact', '/privacy': 'Privacy and Terms',
   '/student-vision-2027': 'Student Vision 2027',
 };
-const PEOPLE: Record<string, string> = { 'prajjwal-mazumder': 'Prajjwal Mazumder', 'parke-cole': 'W. Parke Cole', 'peter-stockman': 'Peter Stockman' };
+const PEOPLE: Record<string, string> = { 'prajjwal-mazumder': 'Prajjwal Mazumder', 'parke-cole': 'W. Parke Cole', 'peter-stockman': 'Peter Stockman', company: 'Company registration' };
 const VISION: Record<string, string> = { vision: 'A Vision', students: 'For Students', teachers: 'For Teachers', schools: 'For Schools' };
 
 const REG = ['Step One: Your PIN', 'Step Two: Email and phone check', 'Step Three: Your log in', 'Registered'];

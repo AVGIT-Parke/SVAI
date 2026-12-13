@@ -6,6 +6,7 @@
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import Arrow from './Arrow';
+import { useRole, ADMIN } from '@/lib/useRole';
 
 type Teacher = { name: string; email: string; phone: string; course: string; status: 'Signed up' | 'Code sent' };
 type Sess = { day: string; time: string; lab: string; cls: string; who: number };
@@ -30,6 +31,13 @@ export default function TeacherSetup() {
   const [ss, setSs] = useState<Sess[]>(S0);
   const [f, setF] = useState({ name: '', email: '', phone: '', course: COURSES[0] });
   const [msg, setMsg] = useState('');
+  const [role] = useRole();
+  const [adm, setAdm] = useState<{ name: string; email: string; status: string } | null>({ ...ADMIN, status: 'Signed up' });
+  const [af, setAf] = useState({ name: '', email: '' });
+  const invite = () => {
+    if (!af.name.trim() || !/^\S+@\S+\.\S+$/.test(af.email)) return setMsg('Please type the administrator’s name and a working email.');
+    setAdm({ name: af.name.trim(), email: af.email, status: 'Code sent' }); setAf({ name: '', email: '' }); setMsg('Sign-up code sent to ' + af.email + '. It works for 7 days.');
+  };
 
   const busy = useMemo(() => { const k: Record<string, number> = {}; ss.forEach(s => { if (s.who >= 0) { const key = s.day + s.time + s.who; k[key] = (k[key] || 0) + 1; } }); return k; }, [ss]);
   const rowBad = (s: Sess) => s.who < 0 || busy[s.day + s.time + s.who] > 1 || !fits(ts[s.who], s.cls);
@@ -73,6 +81,17 @@ export default function TeacherSetup() {
                 <td className="x"><button title="Remove this teacher" onClick={() => remove(i)}>×</button></td>
               </tr>))}
           </tbody></table>
+          <h4 className="admh">Your administrator</h4>
+          {adm ? <table className="tst"><tbody><tr>
+              <td><b>{adm.name}</b><small>{adm.email}</small></td>
+              <td><span className={'st ' + (adm.status === 'Signed up' ? 'ok' : 'wait')}>{adm.status}</span></td>
+              <td className="x">{role === 'principal' && <button title="Remove the administrator" onClick={() => { setAdm(null); setMsg('Administrator removed. Their log in no longer works.'); }}>×</button>}</td>
+            </tr></tbody></table>
+            : role === 'principal' ? <div className="tsform adm">
+              <input placeholder="Administrator's name" value={af.name} onChange={e => setAf({ ...af, name: e.target.value })} aria-label="Administrator name" />
+              <input placeholder="Email" value={af.email} onChange={e => setAf({ ...af, email: e.target.value })} aria-label="Administrator email" />
+              <button className="btn line mini" onClick={invite}>Send invite</button></div>
+            : <p className="tshint">No administrator yet. Only the principal can add one.</p>}
         </div>
 
         <div className="box tpsess">
