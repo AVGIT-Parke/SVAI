@@ -211,3 +211,9 @@ body:has(section[id^="svai-b"]) .anote,body:has(#svai-10 .brows) .anote{right:37
 .emode{float:right;font:700 9.5px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;font-style:normal;color:#0a1033;background:var(--gold2);border-radius:3px;padding:1px 5px;margin-top:2px}.emode.auto{background:#8d93b5}
 .emode-line{padding:6px 14px;background:#0b1440;color:#f3d77a;font-size:12.5px}
 body:has(.cmain) .anote{right:392px!important}
+/* Version C top bar (12-13): other dashboards on a darker gold, current one light gold, Master a hair bigger */
+.ctop a:not(.on){background:#8a6d1f;color:#fff8e0;box-shadow:inset 0 0 0 1px rgba(255,220,130,.35)}
+.ctop a:not(.on):hover{background:#a3822a;color:#fff}
+.ctop a.on{background:#f0d77a;color:#0a1033}
+.ctop a.mdb{font-size:15px;padding:6px 17px;font-weight:700}
+.ctop a{line-height:1.15}.ctop a.mdb{padding:4px 17px;line-height:1.15}.ctop{margin-bottom:6px}
