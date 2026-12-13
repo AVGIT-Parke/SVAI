@@ -1,0 +1,76 @@
+/* Version B dashboards (sample data): Master = three rows of blocks (Action, Completion, Maintenance);
+   each section dashboard = its blocks bigger, plus that section's own to-do list. */
+import Link from 'next/link';
+import { SECTIONS, BSection } from '@/lib/adminNavB';
+type S = { big: string; small: string; line: string; warn?: boolean };
+const STAT: Record<string, S> = {
+  'SVAI-11a': { big: '6', small: 'invites sent', line: '1 opened, not registered · 1 expired', warn: true },
+  'SVAI-11b': { big: '2', small: 'waiting for you', line: 'Bishop Cotton, DAV Chennai' , warn: true },
+  'SVAI-11c': { big: '1 of 5', small: 'schools ready to test', line: 'Sri Chaitanya stuck 6 days', warn: true },
+  'SVAI-11d': { big: '1 of 4', small: 'invoices paid', line: 'Army Public School overdue', warn: true },
+  'SVAI-11e': { big: '1', small: 'thank-you to send', line: 'Army Public School tested 11 Jan' },
+  'SVAI-11f': { big: '3', small: 'messages to answer', line: '2 principals, 1 contact form', warn: true },
+  'SVAI-12a': { big: '4', small: 'sessions held', line: '2 can be released now' , warn: true },
+  'SVAI-12b': { big: '294', small: 'of 695 students tested', line: '21 absent so far' },
+  'SVAI-12c': { big: '1 of 3', small: 'schools sent scores', line: 'Kendriya Vidyalaya next' },
+  'SVAI-12d': { big: '144', small: 'certificates sent', line: 'Army Public School, 13 Jan' },
+  'SVAI-12e': { big: '64', small: 'students for retest', line: 'Dates not offered yet' },
+  'SVAI-13a': { big: '6 of 10', small: 'test versions loaded', line: 'CBSE 843: 4 to go', warn: true },
+  'SVAI-13b': { big: '612', small: 'of 1,200 questions approved', line: '9 flagged for a second look' , warn: true },
+  'SVAI-13c': { big: '5', small: 'versions spread evenly', line: 'Look up any badge' },
+  'SVAI-13d': { big: '7', small: 'questions look wrong', line: 'Under 15% or over 95% right' },
+  'SVAI-13e': { big: '5', small: 'rooms testing now', line: '1 monitor off' , warn: true },
+  'SVAI-13f': { big: '10 Jan', small: 'season opens', line: 'Last change: 12 Dec, William' },
+  'SVAI-13g': { big: '3', small: 'mock users ready', line: 'System check 9 Dec, all green' },
+};
+const TODO: Record<string, [string, string][]> = {
+  action: [['/svai-b/action/registration', 'Check 2 new school registrations'], ['/svai-b/action/responding', 'Answer 3 messages'], ['/svai-b/action/invoicing', 'Set Sri Chaitanya’s price, send its invoice'], ['/svai-b/action/progress', 'Phone Sri Chaitanya: no students for 6 days'], ['/svai-b/action/thank-you', 'Thank Army Public School']],
+  completion: [['/svai-b/completion/by-school', 'Release Army Public School sessions (held 24 h)'], ['/svai-b/completion/scores-sent', 'Email Kendriya Vidyalaya its scores'], ['/svai-b/completion/retests', 'Offer retest dates to 3 schools']],
+  maintenance: [['/svai-b/maintenance/load-tests', 'Load 4 more CBSE 843 versions'], ['/svai-b/maintenance/question-review', 'Look at 9 flagged questions'], ['/svai-b/maintenance/live-monitor', 'Delhi Public Lab 2: monitor off']],
+};
+const SUB: Record<string, string> = {
+  action: 'Things you do by hand, in order: from invitation to thank you.',
+  completion: 'After the tests: review results, send scores and certificates.',
+  maintenance: 'Tests, questions, monitoring and settings.',
+};
+function Block({ i, k, big }: { i: BSection['items'][number]; k: number; big?: boolean }) {
+  const s = STAT[i.code];
+  return (
+    <Link href={i.href} className={'acard bcard' + (s.warn ? ' warn' : '') + (big ? ' bbig' : '')}>
+      <span className="n">{i.stage || i.code.slice(-1).toUpperCase()}{big ? ' · ' + i.code : ''}</span>
+      <h3>{i.label}</h3>
+      <p className="big"><b>{s.big}</b> {s.small}</p>
+      {big ? <p className="ln">{i.blurb}</p> : null}
+      {big && <p className="ln">{s.line}</p>}
+      {k >= 0 && null}
+    </Link>
+  );
+}
+export function MasterDash() {
+  return (
+    <>
+      <h2>Master <em>dashboard</em></h2>
+      <p className="welcome">Three rows: what you do by hand, what happens after the tests, and keeping the system running.</p>
+      <div className="brows">
+        {SECTIONS.map(sec => (
+          <div key={sec.key} className={'brow b-' + sec.key}>
+            <Link href={sec.href} className="bhead"><b>{sec.label.replace(' dashboard', '')}</b><span>{sec.code}</span><small>{SUB[sec.key]}</small><i>Open &rsaquo;</i></Link>
+            <div className="bblocks" style={{ gridTemplateColumns: `repeat(${sec.items.length},minmax(0,1fr))` }}>{sec.items.map((i, k) => <Block key={i.href} i={i} k={k} />)}</div>
+          </div>))}
+      </div>
+    </>
+  );
+}
+export function SectionDash({ k }: { k: string }) {
+  const sec = SECTIONS.find(s => s.key === k)!;
+  return (
+    <>
+      <h2>{sec.label.replace(' dashboard', '')} <em>dashboard</em></h2>
+      <p className="welcome">{SUB[k]}</p>
+      <div className="ahome">
+        <div className={'bsec' + (k === 'action' ? ' bpipe' : '')} style={{ gridTemplateColumns: `repeat(${sec.items.length > 6 ? 4 : 3},minmax(0,1fr))` }}>{sec.items.map((i, n) => <Block key={i.href} i={i} k={n} big />)}</div>
+        <div className="box todo2"><h4>To do in {sec.label.replace(' dashboard', '').toLowerCase()}</h4><ol>{TODO[k].map(([h, t]) => <li key={t}><Link href={h}>{t}</Link></li>)}</ol></div>
+      </div>
+    </>
+  );
+}

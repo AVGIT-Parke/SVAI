@@ -2,6 +2,7 @@
 /* SVAI-12a School progress: each school's place in the principal's six steps (PRIN-21 to PRIN-26). Sample data. */
 import Link from 'next/link';
 import { useState } from 'react';
+import { usePathname } from 'next/navigation';
 import SidePanel from '@/components/admin/SidePanel';
 import { SCHOOLS } from '@/lib/adminSample';
 const STEPS = ['School numbers and test dates', 'Students', 'Teachers', 'Review and submit', 'SVAI payment', 'Computers checked in'];
@@ -16,6 +17,7 @@ const P: Record<string, { s: St[]; last: string; note: string[]; stuck?: string 
 };
 export default function Progress() {
   const [open, setOpen] = useState<string | null>(null);
+  const B = (usePathname() || '').startsWith('/svai-b'); /* Version B links stay in Version B */
   const s = SCHOOLS.find(x => x.id === open), p = open ? P[open] : null;
   const full = SCHOOLS.filter(x => P[x.id].s.every(v => v === 'ok')).length;
   return (
@@ -43,8 +45,8 @@ export default function Progress() {
           <p>{s.principal} &middot; {s.phone}</p>
           <ol className="steplist">{STEPS.map((t, i) => <li key={t} className={'k-' + p.s[i]}><b>{t}</b><span>{p.note[i]}</span></li>)}</ol>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
-            <Link className="btn gold mini" href={'/svai/principal-view?school=' + s.id}>Open principal view</Link>
-            <Link className="btn line mini" href="/svai/schools/messages">Message principal</Link>
+            <Link className="btn gold mini" href={(B ? '/svai-b/action/progress/principal-view' : '/svai/principal-view') + '?school=' + s.id}>Open principal view</Link>
+            <Link className="btn line mini" href={B ? '/svai-b/action/responding' : '/svai/schools/messages'}>Message principal</Link>
           </div>
         </>}
       </SidePanel>

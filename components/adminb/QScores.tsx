@@ -1,0 +1,28 @@
+/* SVAI-13d (Version B) Question scores: how each question did across all students so far. Very low or very high % right = check the question. Sample data. */
+const Q = [
+  { v: '417 V2', n: 37, t: 'Which sensor would a self-driving car use to measure distance?', right: 9, seen: 58, flag: 'too hard?' },
+  { v: '417 V4', n: 102, t: 'An example of a classification problem is:', right: 12, seen: 61, flag: 'too hard?' },
+  { v: '843 V1', n: 14, t: 'Bias in training data can cause:', right: 98, seen: 47, flag: 'too easy?' },
+  { v: '417 V1', n: 3, t: 'A chatbot gives a confident but false answer. This is called:', right: 96, seen: 60, flag: 'too easy?' },
+  { v: '417 V3', n: 66, t: 'Which of these is NOT a step of data cleaning?', right: 14, seen: 59, flag: 'check answer key' },
+  { v: '417 V5', n: 81, t: 'Precision is the share of predicted positives that are:', right: 41, seen: 57, flag: '' },
+  { v: '843 V2', n: 20, t: 'In a neural network, a weight is:', right: 63, seen: 45, flag: '' },
+];
+export default function QScores() {
+  return (
+    <>
+      <h2>Question <em>scores</em><span className="dayflag">Sample day: 14 Jan</span></h2>
+      <p className="welcome">How every question is doing so far. Under 15% right may be wrong or too hard; over 95% may be too easy. Click one to open it in Test Q review.</p>
+      <div className="listbox" style={{ height: 'auto' }}>
+        <table className="tbl sm">
+          <thead><tr><th>Version</th><th>#</th><th>Question</th><th>Students</th><th>% right</th><th>Check</th></tr></thead>
+          <tbody>{Q.map(q => (
+            <tr key={q.v + q.n}><td>{q.v}</td><td>{q.n}</td><td>{q.t}</td><td>{q.seen}</td>
+              <td><span className="qbar"><i style={{ width: q.right + '%', background: q.flag ? '#e6a23a' : '#4caf6a' }} /></span> {q.right}%</td>
+              <td style={{ color: q.flag ? '#ffb98a' : 'var(--soft)' }}>{q.flag || 'fine'}</td></tr>))}</tbody>
+        </table>
+      </div>
+      <p className="amsg">Showing the 7 most unusual of 1,200 questions. 294 students tested so far.</p>
+    </>
+  );
+}
