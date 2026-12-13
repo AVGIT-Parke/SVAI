@@ -917,3 +917,11 @@ body.splashing .crumbs{display:none}
 .latertag{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#cfd2e4;background:rgba(185,189,211,.18);padding:2px 7px;border-radius:3px;white-space:nowrap}
 @media print{.later{color:#666!important;border-color:#999!important}.latertag{color:#444!important}}
 @media (max-height:720px){#home h1{font-size:54px}#home .later{margin-top:10px;padding:5px 10px}}
+/* "Coming later" boxes (William 12-13): future features, greyed, dashed, not clickable; same look in every area */
+.later{border:1px dashed rgba(185,189,211,.4);border-radius:6px;padding:6px 12px;opacity:.6;pointer-events:none;user-select:none;font-size:12.5px;color:var(--soft);display:flex;gap:10px;align-items:center}
+.later b{color:#cfd3ea;font-weight:600}
+.later .latertag{flex:none;font-size:10px;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(185,189,211,.5);border-radius:3px;padding:2px 6px;color:#cfd3ea}
+#prin-20 .later{margin-top:8px}
+@media print{.later{opacity:1;color:#555!important;border-color:#999}.later b{color:#333!important}}
+#prin-20 .later{margin:0 0 0 auto;display:inline-flex;font-family:Inter,system-ui,sans-serif;text-transform:none;letter-spacing:0;font-size:11.5px;padding:3px 10px}
+#prin-20 .box.steps h4{display:flex;align-items:center;gap:12px}
