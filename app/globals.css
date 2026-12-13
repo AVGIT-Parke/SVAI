@@ -912,3 +912,7 @@ body.splashing .crumbs{display:none}
 /* Draft-only page-number tag (William 12-12), beside the "Draft for review" note; remove for the real site */
 .pgtag{position:fixed;top:17px;left:calc(50% + 100px);z-index:30;font-size:11px;letter-spacing:.06em;color:#f3d77a;background:rgba(0,0,0,.55);border:1px solid rgba(201,166,74,.45);border-radius:3px;padding:3px 7px}
 @media print{.pgtag{display:none}}
+/* TEACH-40 (12-13, 7D): other sessions + two Coming later boxes in one row */
+.t40row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:stretch;margin-bottom:6px}
+.t40row .tbl td{white-space:nowrap}
+.t40spark{display:block;width:100%;height:34px;color:#b9bfd6;margin:0 0 4px}
