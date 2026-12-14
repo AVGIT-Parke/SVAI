@@ -230,3 +230,6 @@ th b.stn{color:var(--gold2)}
 .ctop a.mdb{border-radius:4px 0 0 4px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);padding:4px 32px 4px 12px;justify-content:flex-start;margin-right:6px;font-size:16.5px}
 body:has(.cmain) .anote{right:404px!important}
 .cmain #svai-11a .invlist{height:calc(100vh - 402px)!important}.cmain #svai-11a:has(.pinshow) .invlist{height:calc(100vh - 456px)!important}
+/* 12-13: longer Action names fit the sidebar and the Master cards */
+.cside nav a{letter-spacing:.02em!important;font-size:13.5px!important;white-space:nowrap}
+.cmain .brow .bcard h3{padding-right:12px}

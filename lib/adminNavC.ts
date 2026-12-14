@@ -5,13 +5,13 @@ export type BSection = { key: string; href: string; label: string; code: string;
 export const MASTER = { href: '/svai-c', label: 'Master dashboard', code: 'SVAI-10' };
 export const SECTIONS: BSection[] = [
   { key: 'action', href: '/svai-c/action', label: 'Action dashboard', code: 'SVAI-11', items: [
-    { href: '/svai-c/action/invitation', label: 'Invitation', code: 'SVAI-11a', stage: 'Stage 1', blurb: 'Send each principal the registration link and PIN' },
-    { href: '/svai-c/action/registration', label: 'Registration', code: 'SVAI-11b', stage: 'Stage 2', blurb: 'Check new schools, approve, welcome email' },
-    { href: '/svai-c/action/progress', label: 'Progress monitoring', code: 'SVAI-11c', stage: 'Stage 3', blurb: 'Six boxes per school; open its principal view' },
-    { href: '/svai-c/action/invoicing', label: 'Invoicing', code: 'SVAI-11d', stage: 'Stage 4', blurb: 'Set price, send invoice, mark paid' },
-    { href: '/svai-c/action/thank-you', label: 'Thank you', code: 'SVAI-11e', stage: 'Stage 5', blurb: 'Thank each school for getting ready' },
-    { href: '/svai-c/action/responding', label: 'Responding', code: 'SVAI-11f', stage: 'Misc', blurb: 'Contact form and Message SVAI inbox' },
-    { href: '/svai-c/action/email-history', label: 'Email history', code: 'SVAI-11g', stage: 'Misc', blurb: 'Every email sent and every reply, per school' },
+    { href: '/svai-c/action/invitation', label: 'School Invitation', code: 'SVAI-11a', stage: 'Stage 1', blurb: 'Send each principal the registration link and PIN' },
+    { href: '/svai-c/action/registration', label: 'School Registration', code: 'SVAI-11b', stage: 'Stage 2', blurb: 'Check new schools, approve, welcome email' },
+    { href: '/svai-c/action/progress', label: 'School Progress', code: 'SVAI-11c', stage: 'Stage 3', blurb: 'Six boxes per school; open its principal view' },
+    { href: '/svai-c/action/invoicing', label: 'School Invoicing', code: 'SVAI-11d', stage: 'Stage 4', blurb: 'Set price, send invoice, mark paid' },
+    { href: '/svai-c/action/thank-you', label: 'School Congratulations', code: 'SVAI-11e', stage: 'Stage 5', blurb: 'Thank each school for getting ready' },
+    { href: '/svai-c/action/responding', label: 'School Messages', code: 'SVAI-11f', stage: 'Misc', blurb: 'Contact form and Message SVAI inbox' },
+    { href: '/svai-c/action/email-history', label: 'Email History', code: 'SVAI-11g', stage: 'Misc', blurb: 'Every email sent and every reply, per school' },
   ] },
   { key: 'completion', href: '/svai-c/completion', label: 'Completion dashboard', code: 'SVAI-12', items: [
     { href: '/svai-c/completion/by-school', label: 'Review by school', code: 'SVAI-12a', blurb: 'Check each session, release results' },
