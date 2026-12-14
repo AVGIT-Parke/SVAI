@@ -57,9 +57,11 @@ const LATER = [
   { t: 'Programs', l: 'Test season: live now. Teacher quizzes and the student practice app (phone): coming later.' },
   { t: 'Growth reports', l: 'Each school and class over the whole year, not just one test.' },
   { t: 'Question bank', l: 'Every question by subject and chapter, reused for quizzes and practice.' },
+  { t: 'Data and backups', l: 'When the last backup ran. Export everything, or one school\u2019s data, as files.' },
+  { t: 'Archive and retention', l: 'Close out a season, archive students who have left, and set how long personal data is kept (privacy page: 10 years).' },
 ];
-export function Later({ only }: { only?: string }) {
-  return <>{LATER.filter(x => !only || x.t === only).map(x => <div key={x.t} className="later" aria-disabled="true"><span className="ltag">Coming later</span><h3>{x.t}</h3><p>{x.l}</p></div>)}</>;
+export function Later({ only }: { only?: string[] }) {
+  return <>{LATER.filter(x => !only || only.includes(x.t)).map(x => <div key={x.t} className="later" aria-disabled="true"><span className="ltag">Coming later</span><h3>{x.t}</h3><p>{x.l}</p></div>)}</>;
 }
 export function MasterDash() {
   return (
@@ -72,7 +74,7 @@ export function MasterDash() {
             <Link href={sec.href} className="bhead"><b>{sec.label.replace(' dashboard', '')}</b><span>{sec.code}</span><small>{SUB[sec.key]}</small><i>Open &rsaquo;</i></Link>
             <div className="bblocks" style={{ gridTemplateColumns: `repeat(${sec.items.length},minmax(0,1fr))` }}>{sec.items.map((i, k) => <Block key={i.href} i={i} k={k} />)}</div>
           </div>))}
-        <div className="brow b-later"><div className="bhead lhead"><b>Later</b><small>Not this season</small></div><div className="bblocks" style={{ gridTemplateColumns: 'repeat(3,minmax(0,1fr))' }}><Later /></div></div>
+        <div className="brow b-later"><div className="bhead lhead"><b>Later</b><small>Not this season</small></div><div className="bblocks" style={{ gridTemplateColumns: 'repeat(3,minmax(0,1fr))' }}><Later only={['Programs', 'Growth reports', 'Question bank']} /></div></div>
       </div>
     </>
   );
@@ -84,7 +86,7 @@ export function SectionDash({ k }: { k: string }) {
       <h2>{sec.label.replace(' dashboard', '')} <em>dashboard</em></h2>
       <p className="welcome">{SUB[k]}</p>
       <div className="ahome">
-        <div className={'bsec' + (k === 'action' ? ' bpipe' : '')} style={{ gridTemplateColumns: `repeat(${sec.items.length > 8 ? 5 : sec.items.length > 6 ? 4 : 3},minmax(0,1fr))` }}>{sec.items.map((i, n) => <Block key={i.href} i={i} k={n} big />)}{k === 'settings' && <Later only="Question bank" />}</div>
+        <div className={'bsec' + (k === 'action' ? ' bpipe' : '')} style={{ gridTemplateColumns: `repeat(${sec.items.length > 8 ? 5 : sec.items.length > 6 ? 4 : 3},minmax(0,1fr))` }}>{sec.items.map((i, n) => <Block key={i.href} i={i} k={n} big />)}{k === 'settings' && <Later only={['Question bank', 'Data and backups', 'Archive and retention']} />}</div>
         <div className="box todo2"><h4>To do in {sec.label.replace(' dashboard', '').toLowerCase()}</h4><ol>{TODO[k].map(([h, t]) => <li key={t}><Link href={h}>{t}</Link></li>)}</ol></div>
       </div>
     </>

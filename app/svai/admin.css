@@ -249,3 +249,4 @@ body:has(.cmain) .anote{right:404px!important}
 .ahome .invbar{flex-wrap:wrap}.ahome .invchips{margin-left:0}.ahome .invfind{width:180px}
 .welcome a{color:var(--gold2)}
 .cmain #svai-b11e .ahome{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important;align-items:start}.cmain #svai-b11e .tybody{font-size:13px;line-height:1.45;margin:6px 0 8px}.cmain #svai-b11e .tymail h4{font-size:13px}
+.later h3{padding-right:96px}
