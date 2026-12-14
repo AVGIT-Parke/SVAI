@@ -4,6 +4,7 @@
 import SidePanel from '@/components/admin/SidePanel';
 import { useMemo, useState } from 'react';
 import { sampleKids, schoolName } from '@/lib/adminSample';
+import type { HeadProps } from '@/components/adminc/CHead';
 
 const NOW = new Date('2027-01-14T15:00:00+05:30').getTime();
 const T: Record<string, string> = { '9:30': '09:30', '11:00': '11:00', '1:00': '13:00', '2:00': '14:00', '2:30': '14:30' };
@@ -35,7 +36,7 @@ function build(): Sess[] {
 const BINS = ['0–39', '40–49', '50–59', '60–69', '70–79', '80–89', '90–100'];
 const bin = (x: number) => x < 40 ? 0 : x >= 90 ? 6 : Math.floor(x / 10) - 3;
 
-export default function Results() {
+export default function Results({ head, lead, noCerts }: HeadProps & { noCerts?: boolean } = {}) {
   const [rows, setRows] = useState(build);
   const [open, setOpen] = useState<string | null>(null), [ask, setAsk] = useState(false), [msg, setMsg] = useState('');
   const s = rows.find(r => r.key === open) || null;
@@ -52,8 +53,8 @@ export default function Results() {
   return (
     <>
       <div className="ahead">
-        <div><h2>Results and <em>certificates</em><span className="dayflag">Sample day: 14 Jan, 3 PM</span></h2><p className="welcome">Every finished session starts HELD. Check it, then release it to the principal, no sooner than 24 hours after the test.</p></div>
-        <div className="sgcount"><b>{made} of {total}</b><span>certificates made</span></div>
+        <div>{head || <h2>Results and <em>certificates</em><span className="dayflag">Sample day: 14 Jan, 3 PM</span></h2>}{lead ? <p className="welcome">{lead}</p> : <p className="welcome">Every finished session starts HELD. Check it, then release it to the principal, no sooner than 24 hours after the test.</p>}</div>
+        {noCerts ? <div className="sgcount"><b>{rows.filter(r => r.status === 'RELEASED').length} of {rows.length}</b><span>sessions released</span></div> : <div className="sgcount"><b>{made} of {total}</b><span>certificates made</span></div>}
       </div>
       <div className="listbox" style={{ height: 'calc(100vh - 250px)' }}>
         <table className="tbl sm rel">
@@ -85,14 +86,14 @@ export default function Results() {
           <div className="acts">
             <button className="btn line mini" disabled={s.status !== 'HELD'} style={s.status !== 'HELD' ? { opacity: .45 } : undefined} onClick={() => upd(s.key, { status: 'CHECKED' })}>Check OK</button>
             <button className={'btn mini ' + (s.status === 'CHECKED' && !left(s.readyAt) ? 'gold' : 'grey')} disabled={s.status !== 'CHECKED' || !!left(s.readyAt)} onClick={() => release()}>Release</button>
-            <button className={'btn mini ' + (s.status === 'RELEASED' && s.certs < s.scores.length ? 'gold' : 'grey')} disabled={s.status !== 'RELEASED' || s.certs >= s.scores.length} onClick={makeCerts}>Make certificates</button>
+            {!noCerts && <button className={'btn mini ' + (s.status === 'RELEASED' && s.certs < s.scores.length ? 'gold' : 'grey')} disabled={s.status !== 'RELEASED' || s.certs >= s.scores.length} onClick={makeCerts}>Make certificates</button>}
           </div>
           {ask && <div className="pinshow" style={{ background: 'rgba(242,162,60,.12)', boxShadow: 'inset 0 0 0 1px rgba(242,162,60,.6)', fontSize: 14 }}>{s.waiting} students&rsquo; answers have not arrived. Release anyway?
             <div className="acts" style={{ margin: '8px 0 0' }}><button className="btn gold mini" onClick={() => release(true)}>Release anyway</button><button className="btn line mini" onClick={() => setAsk(false)}>Wait</button></div></div>}
-          <p>Certificates made: <b style={{ color: 'var(--ivory)' }}>{s.certs} of {s.scores.length}</b> (one PDF per tested student, with QR code)</p>
+          {!noCerts && <p>Certificates made: <b style={{ color: 'var(--ivory)' }}>{s.certs} of {s.scores.length}</b> (one PDF per tested student, with QR code)</p>}
           <h4 style={{ font: '600 13px var(--mf),serif', color: 'var(--gold2)', margin: '12px 0 4px' }}>Hold note</h4>
           <textarea value={s.note} onChange={e => upd(s.key, { note: e.target.value })} placeholder="Why is this session still held? (optional)" />
-          <p style={{ fontSize: 12.5 }}>The principal decides which students receive a certificate.</p>
+          {!noCerts && <p style={{ fontSize: 12.5 }}>The principal decides which students receive a certificate.</p>}
         </>}
       </SidePanel>
     </>

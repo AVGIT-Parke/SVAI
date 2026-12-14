@@ -10,11 +10,11 @@ const STAT: Record<string, S> = {
   'SVAI-11d': { big: '1 of 4', small: 'invoices paid', line: 'Army Public School overdue', warn: true },
   'SVAI-11e': { big: '1', small: 'thank-you to send', line: 'Delhi Public School finished onboarding' },
   'SVAI-11f': { big: '3', small: 'messages to answer', line: '2 principals, 1 contact form', warn: true },
-  'SVAI-12a': { big: '4', small: 'sessions held', line: '2 can be released now' , warn: true },
-  'SVAI-12b': { big: '294', small: 'of 695 students tested', line: '21 absent so far' },
-  'SVAI-12c': { big: '1 of 3', small: 'schools sent scores', line: 'Kendriya Vidyalaya next' },
-  'SVAI-12d': { big: '144', small: 'certificates sent', line: 'Army Public School, 13 Jan' },
-  'SVAI-12e': { big: '64', small: 'students for retest', line: 'Dates not offered yet' },
+  'SVAI-12b': { big: '4', small: 'sessions held', line: '2 can be released now' , warn: true },
+  'SVAI-12a': { big: '294', small: 'of 695 students tested', line: '21 absent so far' },
+  'SVAI-12c': { big: '6 of 16', small: 'grades released', line: 'Kendriya Vidyalaya 11-12 today', warn: true },
+  'SVAI-12d': { big: '154', small: 'certificates made', line: 'Kendriya Vidyalaya to release', warn: true },
+  'SVAI-12e': { big: '1', small: 'offer due now', line: 'Kendriya Vidyalaya', warn: true },
   'SVAI-13a': { big: '6 of 10', small: 'test versions loaded', line: 'CBSE 843: 4 to go', warn: true },
   'SVAI-13b': { big: '612', small: 'of 1,200 questions approved', line: '9 flagged for a second look' , warn: true },
   'SVAI-13c': { big: '5', small: 'versions spread evenly', line: 'Look up any badge' },
@@ -29,7 +29,7 @@ const STAT: Record<string, S> = {
 };
 const TODO: Record<string, [string, string][]> = {
   action: [['/svai-c/action/registration', 'Check 2 new school registrations'], ['/svai-c/action/responding', 'Answer 3 messages'], ['/svai-c/action/invoicing', 'Set Sri Chaitanya’s price, send its invoice'], ['/svai-c/action/progress', 'Phone Sri Chaitanya: no students for 6 days'], ['/svai-c/action/thank-you', 'Thank Army Public School']],
-  completion: [['/svai-c/completion/by-school', 'Release Army Public School sessions (held 24 h)'], ['/svai-c/completion/scores-sent', 'Email Kendriya Vidyalaya its scores'], ['/svai-c/completion/retests', 'Offer retest dates to 3 schools']],
+  completion: [['/svai-c/completion/by-school', 'Release Army Public School sessions (held 24 h)'], ['/svai-c/completion/scores-sent', 'Kendriya Vidyalaya grades 11-12 release at 4 PM'], ['/svai-c/completion/certificates-sent', 'Release Kendriya Vidyalaya certificates'], ['/svai-c/completion/retests', 'Email Kendriya Vidyalaya its retest offer'], ['/svai-c/completion/season-thank-you', 'Send Army Public School its season kudos']],
   settings: [['/svai-c/settings/season', 'Check the season dates before 10 Jan'], ['/svai-c/settings/email-templates', 'Read and edit the 13 email templates'], ['/svai-c/settings/test-lab', 'Run a full rehearsal before 2 Jan']],
   maintenance: [['/svai-c/maintenance/load-tests', 'Load 4 more CBSE 843 versions'], ['/svai-c/maintenance/question-review', 'Look at 9 flagged questions'], ['/svai-c/maintenance/live-monitor', 'Delhi Public Lab 2: monitor off']],
 };

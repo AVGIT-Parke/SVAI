@@ -14,12 +14,12 @@ export const SECTIONS: BSection[] = [
     { href: '/svai-c/action/email-history', label: 'Email History', code: 'SVAI-11g', stage: 'Misc', blurb: 'Every email sent and every reply, per school' },
   ] },
   { key: 'completion', href: '/svai-c/completion', label: 'Completion dashboard', code: 'SVAI-12', items: [
-    { href: '/svai-c/completion/by-school', label: 'Review by school', code: 'SVAI-12a', blurb: 'Check each session, release results' },
-    { href: '/svai-c/completion/by-student', label: 'Review by student', code: 'SVAI-12b', blurb: 'Every student: tested, score, certificate' },
-    { href: '/svai-c/completion/scores-sent', label: 'Scores sent', code: 'SVAI-12c', blurb: 'Results emailed to each principal' },
-    { href: '/svai-c/completion/certificates-sent', label: 'Certificates sent', code: 'SVAI-12d', blurb: 'Certificates made and sent' },
-    { href: '/svai-c/completion/retests', label: 'Retests', code: 'SVAI-12e', blurb: 'Absent or not passed: offer a retest' },
-    { href: '/svai-c/completion/season-thank-you', label: 'Season thank you', code: 'SVAI-12f', blurb: 'We are with you all year' },
+    { href: '/svai-c/completion/by-student', label: 'Student Results', code: 'SVAI-12a', blurb: 'Every student: tested, score, certificate' },
+    { href: '/svai-c/completion/by-school', label: 'School Results', code: 'SVAI-12b', blurb: 'Check each session, release or hold' },
+    { href: '/svai-c/completion/scores-sent', label: 'Scores Released', code: 'SVAI-12c', blurb: 'By school, test date and grade' },
+    { href: '/svai-c/completion/certificates-sent', label: 'Certificates Released', code: 'SVAI-12d', blurb: 'By school and grade' },
+    { href: '/svai-c/completion/retests', label: 'School Retest Offer', code: 'SVAI-12e', blurb: 'Offer emailed, date confirmed' },
+    { href: '/svai-c/completion/season-thank-you', label: 'School Kudos', code: 'SVAI-12f', blurb: 'End of season: with you all year' },
   ] },
   { key: 'maintenance', href: '/svai-c/maintenance', label: 'Maintenance dashboard', code: 'SVAI-13', items: [
     { href: '/svai-c/maintenance/load-tests', label: 'Load tests', code: 'SVAI-13a', blurb: 'Upload the five versions of each test' },

@@ -250,3 +250,18 @@ body:has(.cmain) .anote{right:404px!important}
 .welcome a{color:var(--gold2)}
 .cmain #svai-b11e .ahome{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important;align-items:start}.cmain #svai-b11e .tybody{font-size:13px;line-height:1.45;margin:6px 0 8px}.cmain #svai-b11e .tymail h4{font-size:13px}
 .later h3{padding-right:96px}
+/* Completion (C, 12-14): quick list on top, chosen school below */
+.cmain .ovbox,.cmain .detbox{padding:8px 12px 10px}.cmain .ovbox h4,.cmain .detbox h4{margin:0 0 4px}
+.cmain .ovlist{max-height:calc((100vh - 330px) * .5);height:auto!important;box-shadow:none;background:none}
+.cmain .detbox{margin-top:10px}.cmain .detbox .listbox{max-height:calc((100vh - 330px) * .5);height:auto!important;box-shadow:none;background:none}
+.okd{color:#9fe0b2}.warnd{color:#ffb98a}.nil{color:#7d82a8}
+.cmain .rtlist{height:calc(100vh - 290px)}.tbl.rt tbody{border-top:1px solid rgba(212,175,55,.3)}.tbl.rt tbody.due{background:rgba(212,175,55,.06)}
+.tbl.rt td small{display:block;color:#8d93b5;font-size:11.5px}.rtpick{display:inline-flex;gap:6px;align-items:center}.rtpick .pvsel{height:26px;font-size:12.5px;padding:0 6px}
+.cmain .ovlist,.cmain .detbox .listbox{max-height:none;height:auto!important;overflow:auto}
+.cmain #svai-c12c .ovlist,.cmain #svai-c12d .ovlist{max-height:calc(100vh - 470px)!important;min-height:150px}
+.cmain #svai-c12c .detbox .listbox,.cmain #svai-c12d .detbox .listbox{max-height:calc(100vh - 470px)!important;min-height:150px}
+.cmain #svai-c12c .ovbox,.cmain #svai-c12d .ovbox,.cmain #svai-c12c .detbox,.cmain #svai-c12d .detbox{height:auto;min-height:0}
+.cmain #svai-c12f .ahome{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important;align-items:start}.cmain #svai-c12f .tybody{font-size:13px;line-height:1.45;margin:6px 0 8px}.cmain #svai-c12f .tymail h4{font-size:13px}
+body:has(.cmain) .anote{right:432px!important}
+body:has(.cmain) .note.anote.anote{right:446px!important}
+.cmain #svai-c12c .ovlist,.cmain #svai-c12c .detbox .listbox{max-height:calc(100vh - 476px)!important;min-height:146px}
