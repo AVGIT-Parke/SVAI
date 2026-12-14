@@ -2,6 +2,7 @@
 /* SVAI-11e (Version C) Stage 5 Thank you (William 12-13): when a school finishes onboarding (all six steps green),
    thank the principal for getting ready and trusting SVAI with the work. Not critical to the flow; politeness is worth it. Sample data. */
 import { useState } from 'react';
+import type { HeadProps } from '@/components/adminc/CHead';
 const START = [
   { school: 'Kendriya Vidyalaya, Hebbal', who: 'Mr. S. Iyer', ready: '10 Dec', sent: '10 Dec' },
   { school: 'Delhi Public School, Bengaluru East', who: 'Dr. Anita Rao', ready: '', sent: '', step: 'Step 5 of 6' },
@@ -9,13 +10,13 @@ const START = [
   { school: 'National Public School, Indiranagar', who: 'Ms. R. Menon', ready: '', sent: '', step: 'Step 3 of 6' },
   { school: 'Sri Chaitanya School, Mysuru', who: 'Mr. K. Reddy', ready: '', sent: '', step: 'Step 2 of 6' },
 ];
-export default function ThankYouC() {
+export default function ThankYouC({ head, lead }: HeadProps = {}) {
   const [rows, setRows] = useState(START.map((r, i) => i === 1 ? { ...r, ready: '13 Dec', step: '' } : r)), [pick, setPick] = useState(1);
   const r = rows[pick];
   return (
     <>
-      <h2>Thank <em>you</em></h2>
-      <p className="welcome">When a school finishes all six steps, thank the principal for getting ready and trusting us with the work. One click sends the email below.</p>
+      {head || <h2>Thank <em>you</em></h2>}
+      {lead ? <p className="welcome">{lead}</p> : <p className="welcome">When a school finishes all six steps, thank the principal for getting ready and trusting us with the work. One click sends the email below.</p>}
       <div className="ahome">
         <div className="listbox" style={{ height: 'auto' }}>
           <table className="tbl sm">

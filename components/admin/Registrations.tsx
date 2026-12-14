@@ -1,6 +1,7 @@
 'use client';
 /* SVAI-11b Registrations: schools that finished SV-01 wait here until SVAI checks them and approves. Approve sends the welcome email. */
 import { useState } from 'react';
+import type { HeadProps } from '@/components/adminc/CHead';
 type Reg = { school: string; city: string; who: string; cbse: string; cbseOk: boolean | null; email: boolean; phone: boolean; pin: boolean; when: string };
 const START: Reg[] = [
   { school: 'Bishop Cotton Girls School', city: 'Bengaluru', who: 'Mrs. L. D’Souza', cbse: '830123', cbseOk: true, email: true, phone: true, pin: true, when: '10 Dec, 4:12 PM' },
@@ -8,7 +9,7 @@ const START: Reg[] = [
 ];
 const DONE = [['Delhi Public School, Bengaluru East', 'Approved 2 Dec'], ['National Public School, Indiranagar', 'Approved 3 Dec'], ['Kendriya Vidyalaya, Hebbal', 'Approved 29 Nov'], ['Army Public School, Pune', 'Approved 27 Nov'], ['Sri Chaitanya School, Mysuru', 'Approved 4 Dec']];
 const tick = (v: boolean | null) => v === null ? <span className="q">not checked</span> : v ? <span className="y">✓</span> : <span className="x">✗</span>;
-export default function Registrations() {
+export default function Registrations({ head, lead }: HeadProps = {}) {
   const [list, setList] = useState(START), [open, setOpen] = useState(0), [msg, setMsg] = useState('');
   const r = list[open];
   const act = (what: 'ok' | 'ask' | 'no') => {
@@ -17,8 +18,8 @@ export default function Registrations() {
   };
   return (
     <>
-      <h2>Check new <em>registrations</em></h2>
-      <p className="welcome">A school that finishes Register your school waits here. Check its CBSE number and codes, then approve it. Only approved schools can start the six steps.</p>
+      {head || <h2>Check new <em>registrations</em></h2>}
+      {lead ? <p className="welcome">{lead}</p> : <p className="welcome">A school that finishes Register your school waits here. Check its CBSE number and codes, then approve it. Only approved schools can start the six steps.</p>}
       <div className="cols2" style={{ gridTemplateColumns: 'minmax(0,1fr) minmax(0,1.3fr)' }}>
         <div className="box">
           <h4>Waiting for you ({list.length})</h4>

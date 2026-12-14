@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { usePathname } from 'next/navigation';
 import SidePanel from '@/components/admin/SidePanel';
 import { SCHOOLS } from '@/lib/adminSample';
+import type { HeadProps } from '@/components/adminc/CHead';
 const STEPS = ['School numbers and test dates', 'Students', 'Teachers', 'Review and submit', 'SVAI payment', 'Computers checked in'];
 const SHORT = ['1 Dates', '2 Students', '3 Teachers', '4 Submit', '5 Paid', '6 Computers'];
 type St = 'ok' | 'now' | 'wait';
@@ -15,7 +16,7 @@ const P: Record<string, { s: St[]; last: string; note: string[]; stuck?: string 
   aps: { s: ['ok', 'ok', 'ok', 'ok', 'now', 'now'], last: '3 days ago', note: ['4 sessions, 11 Jan', '150 students', '2 teachers registered', 'Submitted 28 Nov', 'Invoice sent 28 Nov, NOT paid', '22 of 40 computers checked in'], stuck: 'Payment overdue, test in 30 days' },
   scm: { s: ['ok', 'now', 'wait', 'wait', 'wait', 'wait'], last: '6 days ago', note: ['2 sessions, dates not set', '0 of 64 students entered', '—', '—', '—', '—'], stuck: 'No activity for 6 days' },
 };
-export default function Progress() {
+export default function Progress({ head, lead }: HeadProps = {}) {
   const [open, setOpen] = useState<string | null>(null);
   const PP = usePathname() || '', B = PP.startsWith('/svai-b'), C = PP.startsWith('/svai-c'); /* links stay inside their own version */
   const s = SCHOOLS.find(x => x.id === open), p = open ? P[open] : null;
@@ -23,7 +24,7 @@ export default function Progress() {
   return (
     <>
       <div className="ahead">
-        <div><h2>School <em>progress</em></h2><p className="welcome">Where each school is in the principal&rsquo;s six steps. Click a school to see the detail, open its principal view or send a message.</p></div>
+        <div>{head || <h2>School <em>progress</em></h2>}{lead ? <p className="welcome">{lead}</p> : <p className="welcome">Where each school is in the principal&rsquo;s six steps. Click a school to see the detail, open its principal view or send a message.</p>}</div>
         <div className="sgcount"><b>{full} of {SCHOOLS.length}</b><span>schools ready to test</span></div>
       </div>
       <div className="listbox" style={{ height: 'auto', maxHeight: 'calc(100vh - 300px)' }}>

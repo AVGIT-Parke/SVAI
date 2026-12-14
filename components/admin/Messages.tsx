@@ -1,6 +1,7 @@
 'use client';
 /* SVAI-11d Messages: one inbox for the Contact form (SV-02), Message SVAI from principals (PRIN-28) and teachers (TEACH-43). */
 import { useState } from 'react';
+import type { HeadProps } from '@/components/adminc/CHead';
 type M = { from: string; kind: 'Contact form' | 'Principal' | 'Teacher'; subject: string; when: string; text: string; done: boolean };
 const START: M[] = [
   { from: 'Mr. K. Reddy, Sri Chaitanya School', kind: 'Principal', subject: 'Students list: upload problem', when: '11 Dec, 6:20 PM', text: 'Our class 11 list will not upload. It says row 3 has no badge number, but it does. Can you look?', done: false },
@@ -8,13 +9,13 @@ const START: M[] = [
   { from: 'Anand Kulkarni (parent)', kind: 'Contact form', subject: 'Is my son’s school taking part?', when: '10 Dec, 8:44 PM', text: 'My son studies at Ryan International, Whitefield. Is his school part of the AI certificate this year?', done: false },
   { from: 'Mr. Ravi Kumar, Delhi Public School', kind: 'Teacher', subject: 'Sign-up code expired', when: '9 Dec, 10:12 AM', text: 'My sign-up code says expired. The principal sent it last week.', done: true },
 ];
-export default function Messages() {
+export default function Messages({ head, lead }: HeadProps = {}) {
   const [list, setList] = useState(START), [open, setOpen] = useState(0), [reply, setReply] = useState(''), [msg, setMsg] = useState('');
   const m = list[open];
   return (
     <>
-      <h2>Messages</h2>
-      <p className="welcome">One inbox: the public Contact form, and Message SVAI from principals and teachers. Each sender is stamped automatically.</p>
+      {head || <h2>Messages</h2>}
+      {lead ? <p className="welcome">{lead}</p> : <p className="welcome">One inbox: the public Contact form, and Message SVAI from principals and teachers. Each sender is stamped automatically.</p>}
       <div className="cols2" style={{ gridTemplateColumns: 'minmax(0,1fr) minmax(0,1.4fr)' }}>
         <div className="box inbox">
           {list.map((x, i) => <button key={x.subject} className={'regrow' + (i === open ? ' on' : '') + (x.done ? ' done2' : '')} onClick={() => { setOpen(i); setReply(''); setMsg(''); }}>

@@ -3,6 +3,7 @@
    in date order. This is the main record; a copy of each reply can also go to William's Gmail. Sample data. */
 import { useState } from 'react';
 import { SCHOOLS } from '@/lib/adminSample';
+import type { HeadProps } from '@/components/adminc/CHead';
 type M = { d: string; dir: 'out' | 'in'; kind: string; subj: string; body: string };
 const H: Record<string, M[]> = {
   aps: [
@@ -31,13 +32,13 @@ const H: Record<string, M[]> = {
     { d: '7 Dec', dir: 'in', kind: 'Contact form', subj: 'Can we add a fifth session?', body: 'Mr. Reddy asked through the Contact page.' },
   ],
 };
-export default function EmailHistory() {
+export default function EmailHistory({ head, lead }: HeadProps = {}) {
   const [sid, setSid] = useState('aps'), [f, setF] = useState<'all' | 'out' | 'in'>('all'), [open, setOpen] = useState(4);
   const list = (H[sid] || []).filter(m => f === 'all' || m.dir === f);
   return (
     <>
-      <h2>Email <em>history</em></h2>
-      <p className="welcome">Every email the site sent to a school, and every reply or message back, in date order. Your record, so nothing gets lost in Gmail.</p>
+      {head || <h2>Email <em>history</em></h2>}
+      {lead ? <p className="welcome">{lead}</p> : <p className="welcome">Every email the site sent to a school, and every reply or message back, in date order. Your record, so nothing gets lost in Gmail.</p>}
       <div className="ehist">
         <div className="box elist">
           <h4>Schools</h4>

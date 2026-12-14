@@ -217,3 +217,16 @@ body:has(.cmain) .anote{right:392px!important}
 .ctop a.on{background:#f0d77a;color:#0a1033}
 .ctop a.mdb{font-size:15px;padding:6px 17px;font-weight:700}
 .ctop a{line-height:1.15}.ctop a.mdb{padding:4px 17px;line-height:1.15}.ctop{margin-bottom:6px}
+/* Version C titles (12-13): title then a smaller line after it */
+.cmain h2.chead small{font:400 17px system-ui,sans-serif;color:var(--soft);margin-left:14px;letter-spacing:0}
+/* SVAI-11a find + status filter with counts */
+.invbar{display:flex;align-items:center;gap:12px;margin-bottom:6px}.invbar h4{margin:0}
+.invfind{width:230px;padding:4px 9px!important;font-size:13px!important}
+.invchips{display:flex;gap:5px;margin-left:auto}
+.invchip{font:600 12.5px system-ui,sans-serif;color:var(--soft);background:rgba(255,255,255,.05);border:1px solid rgba(212,175,55,.25);border-radius:12px;padding:3px 10px;cursor:pointer}
+.invchip b{color:var(--gold2);margin-left:3px}.invchip.on{background:var(--gold);color:#0a1033}.invchip.on b{color:#0a1033}
+th b.stn{color:var(--gold2)}
+/* Master dashboard button: words to the left, arrow point toward the other dashboards */
+.ctop a.mdb{border-radius:4px 0 0 4px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);padding:4px 32px 4px 12px;justify-content:flex-start;margin-right:6px;font-size:16.5px}
+body:has(.cmain) .anote{right:404px!important}
+.cmain #svai-11a .invlist{height:calc(100vh - 402px)!important}.cmain #svai-11a:has(.pinshow) .invlist{height:calc(100vh - 456px)!important}

@@ -3,18 +3,19 @@
    sends the invoice with a payment link, and logs the money when it arrives. On screen only. */
 import { useState } from 'react';
 import { SCHOOLS } from '@/lib/adminSample';
+import type { HeadProps } from '@/components/adminc/CHead';
 type Row = { id: string; name: string; students: number; price: number | ''; sent: string; link: string; paid: string; late?: boolean };
 const START: Row[] = SCHOOLS.map(s => ({ id: s.id, name: s.name.split(',')[0], students: s.students, price: s.id === 'scm' ? '' : s.id === 'kvh' ? 4000 : 4250, sent: s.sent, link: s.sent ? 'eximpe.link/' + s.id : '', paid: s.paid, late: s.late }));
 const rs = (n: number) => '₹' + n.toLocaleString('en-IN');
 const dot = (r: Row) => r.paid ? 'green' : !r.sent ? 'grey' : r.late ? 'red' : 'yellow';
-export default function Payments() {
+export default function Payments({ head, lead }: HeadProps = {}) {
   const [rows, setRows] = useState(START), [ask, setAsk] = useState<number | null>(null), [msg, setMsg] = useState('');
   const up = (i: number, p: Partial<Row>) => setRows(rows.map((r, k) => k === i ? { ...r, ...p } : r));
   const total = rows.reduce((a, r) => a + (r.price ? r.price * r.students : 0), 0), got = rows.reduce((a, r) => a + (r.paid && r.price ? r.price * r.students : 0), 0);
   return (
     <>
       <div className="ahead">
-        <div><h2>Invoices and <em>payments</em></h2><p className="welcome">Set each school&rsquo;s price per student. It shows on that principal&rsquo;s SVAI Payment page. Send the invoice, then log the money when it arrives.</p></div>
+        <div>{head || <h2>Invoices and <em>payments</em></h2>}{lead ? <p className="welcome">{lead}</p> : <p className="welcome">Set each school&rsquo;s price per student. It shows on that principal&rsquo;s SVAI Payment page. Send the invoice, then log the money when it arrives.</p>}</div>
         <div className="sgcount"><b>{rs(got)}</b><span>paid of {rs(total)}</span></div>
       </div>
       <div className="listbox" style={{ height: 'auto', maxHeight: 'calc(100vh - 300px)' }}>
