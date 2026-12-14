@@ -233,3 +233,13 @@ body:has(.cmain) .anote{right:404px!important}
 /* 12-13: longer Action names fit the sidebar and the Master cards */
 .cside nav a{letter-spacing:.02em!important;font-size:13.5px!important;white-space:nowrap}
 .cmain .brow .bcard h3{padding-right:12px}
+.pvback{margin-left:auto;margin-right:10px;align-self:center}
+.pvback{white-space:nowrap;align-self:flex-end;margin-bottom:2px}
+.pvbar .pvback{margin:0 14px 0 0!important;align-self:center;white-space:nowrap;font:600 12.5px system-ui,sans-serif;color:#0a1033;background:var(--gold);padding:2px 10px;border-radius:3px;text-decoration:none}
+.pvbar .pvback+span{margin-right:auto}
+/* SVAI-11d (C): find box, reminder date, reminder button */
+.ahead .payfind{align-self:flex-end;margin-bottom:4px}
+.tbl input.duedate{background:rgba(4,9,32,.7);color:var(--ivory);border:1px solid rgba(212,175,55,.35);border-radius:3px;padding:1px 4px;font:12.5px system-ui,sans-serif;color-scheme:dark;width:118px}
+.cmain table.pay td,.cmain table.pay th{white-space:nowrap;padding-left:7px;padding-right:7px}.cmain table.pay .mini2{white-space:nowrap}
+.cmain table.pay .rupee input{width:58px}
+.cmain table.pay .rupee input{width:68px}body:has(.cmain) .anote{right:414px!important}

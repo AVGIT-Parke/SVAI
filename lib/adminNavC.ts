@@ -9,7 +9,7 @@ export const SECTIONS: BSection[] = [
     { href: '/svai-c/action/registration', label: 'School Registration', code: 'SVAI-11b', stage: 'Stage 2', blurb: 'Check new schools, approve, welcome email' },
     { href: '/svai-c/action/progress', label: 'School Progress', code: 'SVAI-11c', stage: 'Stage 3', blurb: 'Six boxes per school; open its principal view' },
     { href: '/svai-c/action/invoicing', label: 'School Invoicing', code: 'SVAI-11d', stage: 'Stage 4', blurb: 'Set price, send invoice, mark paid' },
-    { href: '/svai-c/action/thank-you', label: 'School Congratulations', code: 'SVAI-11e', stage: 'Stage 5', blurb: 'Thank each school for getting ready' },
+    { href: '/svai-c/action/thank-you', label: 'School Kudos', code: 'SVAI-11e', stage: 'Stage 5', blurb: 'Thank each school for getting ready' },
     { href: '/svai-c/action/responding', label: 'School Messages', code: 'SVAI-11f', stage: 'Misc', blurb: 'Contact form and Message SVAI inbox' },
     { href: '/svai-c/action/email-history', label: 'Email History', code: 'SVAI-11g', stage: 'Misc', blurb: 'Every email sent and every reply, per school' },
   ] },
