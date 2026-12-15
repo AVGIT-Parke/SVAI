@@ -3,11 +3,10 @@
 import SidePanel from '@/components/admin/SidePanel';
 import { useMemo, useState } from 'react';
 import { SCHOOLS, sampleKids, schoolName, Kid } from '@/lib/adminSample';
-import type { HeadProps } from '@/components/adminc/CHead';
 
 const pillOf = (t: Kid['taken']) => t === 'Yes' ? 'yes' : t === 'Absent' ? 'abs' : t === 'Booked' ? 'book' : '';
 
-export default function StudentList({ head, lead, noCerts }: HeadProps & { noCerts?: boolean } = {}) {
+export default function StudentList() {
   const all = useMemo(sampleKids, []);
   const [sc, setSc] = useState('all'), [gr, setGr] = useState('all'), [dt, setDt] = useState('all'), [st, setSt] = useState('all'), [q, setQ] = useState('');
   const [open, setOpen] = useState<Kid | null>(null), [dl, setDl] = useState('');
@@ -24,7 +23,7 @@ export default function StudentList({ head, lead, noCerts }: HeadProps & { noCer
   return (
     <>
       <div className="ahead">
-        <div>{head || <h2>All <em>students</em><span className="dayflag">Sample day: 14 Jan</span></h2>}{lead ? <p className="welcome">{lead}</p> : <p className="welcome">Every student in every school: who is booked, who has tested, scores and certificates.</p>}</div>
+        <div><h2>All <em>students</em><span className="dayflag">Sample day: 14 Jan</span></h2><p className="welcome">Every student in every school: who is booked, who has tested, scores and certificates.</p></div>
         <button className="btn line mini" onClick={download}>Download list</button>
       </div>
       <div className="filt">
