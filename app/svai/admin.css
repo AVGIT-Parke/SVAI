@@ -269,3 +269,7 @@ body:has(.cmain) .note.anote.anote{right:446px!important}
 .stbtn{background:rgba(255,255,255,.04);border:1px solid rgba(201,165,58,.45);border-radius:5px;padding:2px 8px;cursor:pointer;white-space:nowrap;font-family:inherit}
 .stbtn:hover{border-color:var(--gold2);background:rgba(201,165,58,.12)}
 .st.hold{color:#f28b8b}
+/* 12-14 SVAI-12b (C) Completed Student Tests: five filters; list box sized to fit 1366 x 650 (1280: filters wrap) */
+.cmain #svai-12b .listbox{height:calc(100vh - 318px)!important;min-height:120px}
+.cmain #svai-12b .filt select{max-width:190px}
+@media (max-width:1330px){.cmain #svai-12b .listbox{height:calc(100vh - 356px)!important}}
