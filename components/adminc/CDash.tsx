@@ -18,10 +18,10 @@ const STAT: Record<string, S> = {
   'SVAI-11g': { big: '41', small: 'emails this season', line: '3 replies to read' },
   'SVAI-14c': { big: '13', small: 'email templates', line: 'Invitation to season thank you' },
   'SVAI-12e': { big: '1', small: 'season thank-you to send', line: 'Army Public School' },
-  'SVAI-13a': { big: '0 of 20', small: 'test versions loaded', line: 'Class 9 drafts need review', warn: true },
+  'SVAI-13a': { big: '3 of 20', small: 'test versions loaded', line: 'Class 9: 2 to go', warn: true },
   'SVAI-13b': { big: '5', small: 'versions spread evenly', line: 'Look up any badge' },
-  'SVAI-13c': { big: '7', small: 'questions look wrong', line: 'Under 15% or over 95% right' },
-  'SVAI-13d': { big: '5', small: 'rooms testing now', line: '1 monitor off', warn: true },
+  'SVAI-13c': { big: '80', small: 'questions so far', line: 'You set too hard / too easy' },
+  'SVAI-13d': { big: '2', small: 'sessions need a look', line: '2 testing now', warn: true },
   'SVAI-13e': { big: '5', small: 'schools you can open', line: 'View only' },
   'SVAI-14b': { big: '3', small: 'mock users ready', line: 'System check 9 Dec, all green' },
 };
@@ -29,12 +29,12 @@ const TODO: Record<string, [string, string][]> = {
   action: [['/svai-c/action/registration', 'Check 2 new school registrations'], ['/svai-c/action/responding', 'Answer 3 messages'], ['/svai-c/action/invoicing', 'Set Sri Chaitanya’s price, send its invoice'], ['/svai-c/action/progress', 'Phone Sri Chaitanya: no students for 6 days'], ['/svai-c/action/thank-you', 'Thank Army Public School']],
   completion: [['/svai-c/completion/by-school', 'Review Delhi Public School sessions (2 held)'], ['/svai-c/completion/scores-sent', 'Kendriya Vidyalaya has not opened its results: send a reminder'], ['/svai-c/completion/retests', 'Kendriya Vidyalaya has not answered its retest offer']],
   settings: [['/svai-c/settings/season', 'Check the season dates before 10 Jan'], ['/svai-c/settings/email-templates', 'Read and edit the 13 email templates'], ['/svai-c/settings/test-lab', 'Run a full rehearsal before 2 Jan']],
-  maintenance: [['/svai-c/maintenance/load-tests', 'Class 9 versions: waiting on the workshop review'], ['/svai-c/maintenance/load-tests', 'Load Classes 10, 11 and 12 when ready'], ['/svai-c/maintenance/question-scores', 'Send 7 weak questions to the workshop'], ['/svai-c/maintenance/live-monitor', 'Delhi Public Lab 2: monitor off']],
+  maintenance: [['/svai-c/maintenance/load-tests', 'Load Class 9 Versions 4 and 5'], ['/svai-c/maintenance/load-tests', 'Load Classes 10, 11 and 12 when ready'], ['/svai-c/maintenance/question-scores', 'Send the too hard and too easy questions to the workshop'], ['/svai-c/maintenance/live-monitor', 'Delhi Public Lab 2: Wi-Fi problem, email the school']],
 };
 const SUB: Record<string, string> = {
   action: 'Things you do by hand, in order: from invitation to thank you.',
   completion: 'After the tests: review results, send scores and certificates.',
-  maintenance: 'Test Data: load the finished tests and see how they did. Site Review: test day and each school’s screens.',
+  maintenance: 'Test Data: tests loaded, assigned, and then reviewed. Site Review: test-day reports and each school’s screens.',
   settings: 'Season rules, the test lab, and the emails the site sends.',
 };
 function Block({ i, k, big }: { i: BSection['items'][number]; k: number; big?: boolean }) {

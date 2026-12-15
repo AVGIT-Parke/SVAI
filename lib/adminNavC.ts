@@ -21,11 +21,11 @@ export const SECTIONS: BSection[] = [
     { href: '/svai-c/completion/season-thank-you', label: 'Season thank you', code: 'SVAI-12e', blurb: 'We are with you all year' },
   ] },
   { key: 'maintenance', href: '/svai-c/maintenance', label: 'Testing and Oversight dashboard', code: 'SVAI-13', items: [
-    { href: '/svai-c/maintenance/load-tests', label: 'Load tests', code: 'SVAI-13a', group: 'Test Data', blurb: 'Upload the finished, reviewed test versions' },
-    { href: '/svai-c/maintenance/who-got-test', label: 'Who got which test', code: 'SVAI-13b', group: 'Test Data', blurb: 'Which version each student got' },
-    { href: '/svai-c/maintenance/question-scores', label: 'Question scores', code: 'SVAI-13c', group: 'Test Data', blurb: 'How each question did; send to the workshop' },
-    { href: '/svai-c/maintenance/live-monitor', label: 'Live monitor', code: 'SVAI-13d', group: 'Site Review', blurb: 'Test day at a glance, with alerts' },
-    { href: '/svai-c/maintenance/principal-view', label: 'Principal view', code: 'SVAI-13e', group: 'Site Review', blurb: 'Every principal screen for one school, view only' },
+    { href: '/svai-c/maintenance/load-tests', label: 'Test Loading', code: 'SVAI-13a', group: 'Test Data', blurb: 'Load the 20 finished test versions' },
+    { href: '/svai-c/maintenance/who-got-test', label: 'Test Assignment', code: 'SVAI-13b', group: 'Test Data', blurb: 'Which version each student got' },
+    { href: '/svai-c/maintenance/question-scores', label: 'Test Review', code: 'SVAI-13c', group: 'Test Data', blurb: 'How each question did: too hard, too easy' },
+    { href: '/svai-c/maintenance/live-monitor', label: 'Test Live Monitor', code: 'SVAI-13d', group: 'Site Review', blurb: 'Each session’s end-of-test report' },
+    { href: '/svai-c/maintenance/principal-view', label: 'Principal Screen View', code: 'SVAI-13e', group: 'Site Review', blurb: 'Every principal screen for one school, view only' },
   ] },
   { key: 'settings', href: '/svai-c/settings', label: 'Settings dashboard', code: 'SVAI-14', items: [
     { href: '/svai-c/settings/season', label: 'Season settings', code: 'SVAI-14a', blurb: 'Season rules, staff, change log' },
