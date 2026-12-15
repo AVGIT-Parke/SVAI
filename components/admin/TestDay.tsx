@@ -56,7 +56,7 @@ export default function TestDay() {
   return (
     <>
       <div className="ahead">
-        <div><h2>Live test <em>monitor</em><span className="dayflag">Sample test day</span></h2><p className="welcome">Every open test room, live: is the teacher ready, is the room monitor on, how many students are online, who dropped out. Read only; SVAI phones the school if something goes wrong.</p></div>
+        <div><h2>Live <em>monitor</em><span className="dayflag">Sample test day</span></h2><p className="welcome">Every open test room, live: is the teacher ready, is the room monitor on, how many students are online, who dropped out. Read only; SVAI phones the school if something goes wrong.</p></div>
         <div className="sgcount"><b>{running}</b><span>rooms testing &middot; {time}</span></div>
       </div>
       <div className="cols2" style={{ gridTemplateColumns: 'minmax(0,2.3fr) minmax(0,1fr)' }}>

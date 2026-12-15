@@ -273,3 +273,8 @@ body:has(.cmain) .note.anote.anote{right:446px!important}
 .cmain #svai-12b .listbox{height:calc(100vh - 318px)!important;min-height:120px}
 .cmain #svai-12b .filt select{max-width:190px}
 @media (max-width:1330px){.cmain #svai-12b .listbox{height:calc(100vh - 356px)!important}}
+/* 12-15: Testing and Oversight dashboard in two groups (Test Data, Site Review) */
+.cside nav .cgroup{display:block;padding:10px 22px 2px 34px;font:600 11px var(--mf),serif;letter-spacing:.12em;text-transform:uppercase;color:#8d93b5}
+.bgroups{display:grid;grid-template-columns:3fr 1fr;gap:14px;align-content:start}
+.bglab{margin:0 0 6px;font:600 12px var(--mf),serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}
+@media (max-width:1330px){.ctop a{font-size:12.5px;padding:5px 10px}.ctop a.mdb{font-size:15px}}

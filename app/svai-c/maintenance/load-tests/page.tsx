@@ -1,5 +1,5 @@
 import Panel from '@/components/Panel';
 import CTabs from '@/components/adminc/CTabs';
-import TestingData from '@/components/admin/TestingData';
+import LoadQuestions from '@/components/adminc/LoadQuestions';
 /* Version C: /svai-c/maintenance/load-tests */
-export default function Page() { return (<Panel id="svai-14a" inner="area"><CTabs /><TestingData /></Panel>); }
+export default function Page() { return (<Panel id="svai-c13c" inner="area"><CTabs /><LoadQuestions /></Panel>); }

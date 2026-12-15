@@ -1,6 +1,6 @@
 /* SVAI admin VERSION C (William 12-13): main menu in the top bar, section screens in the sidebar: Master dashboard with three sections - Action, Completion, Maintenance.
    Each section has its own dashboard and lettered screens (tabs). Version A (/svai) is kept unchanged for comparison. */
-export type BItem = { href: string; label: string; code: string; stage?: string; blurb: string };
+export type BItem = { href: string; label: string; code: string; stage?: string; group?: string; blurb: string };
 export type BSection = { key: string; href: string; label: string; code: string; items: BItem[] };
 export const MASTER = { href: '/svai-c', label: 'Master dashboard', code: 'SVAI-10' };
 export const SECTIONS: BSection[] = [
@@ -20,13 +20,15 @@ export const SECTIONS: BSection[] = [
     { href: '/svai-c/completion/retests', label: 'Retests', code: 'SVAI-12d', blurb: 'Absent or not passed: offer a retest' },
     { href: '/svai-c/completion/season-thank-you', label: 'Season thank you', code: 'SVAI-12e', blurb: 'We are with you all year' },
   ] },
-  { key: 'maintenance', href: '/svai-c/maintenance', label: 'Maintenance dashboard', code: 'SVAI-13', items: [
-    { href: '/svai-c/maintenance/load-tests', label: 'Load tests', code: 'SVAI-13a', blurb: 'Upload the five versions of each test' },
-    { href: '/svai-c/maintenance/question-review', label: 'Test Q review', code: 'SVAI-13b', blurb: 'Read and approve every question' },
-    { href: '/svai-c/maintenance/who-got-test', label: 'Who got test', code: 'SVAI-13c', blurb: 'Which version each student got' },
-    { href: '/svai-c/maintenance/question-scores', label: 'Question scores', code: 'SVAI-13d', blurb: 'How each question did: too hard, too easy' },
-    { href: '/svai-c/maintenance/live-monitor', label: 'Live monitor', code: 'SVAI-13e', blurb: 'Rooms testing now, dropped students' },
-    { href: '/svai-c/maintenance/principal-view', label: 'Principal view', code: 'SVAI-13f', blurb: 'Every principal screen for any one school' },
+  { key: 'maintenance', href: '/svai-c/maintenance', label: 'Testing and Oversight dashboard', code: 'SVAI-13', items: [
+    { href: '/svai-c/maintenance/background', label: 'Background material', code: 'SVAI-13a', group: 'Test Data', blurb: 'Books and syllabus maps the questions come from' },
+    { href: '/svai-c/maintenance/question-generation', label: 'Question generation', code: 'SVAI-13b', group: 'Test Data', blurb: 'Batches of questions, marked OK, Fix or Drop' },
+    { href: '/svai-c/maintenance/load-tests', label: 'Load questions', code: 'SVAI-13c', group: 'Test Data', blurb: 'Upload the question bank Excel; the site checks it' },
+    { href: '/svai-c/maintenance/create-tests', label: 'Create tests', code: 'SVAI-13d', group: 'Test Data', blurb: '5 versions per test, spot check, sign off, lock' },
+    { href: '/svai-c/maintenance/who-got-test', label: 'Who got which test', code: 'SVAI-13e', group: 'Test Data', blurb: 'Which version each student got' },
+    { href: '/svai-c/maintenance/question-scores', label: 'Question scores', code: 'SVAI-13f', group: 'Test Data', blurb: 'How each question did: too hard, too easy' },
+    { href: '/svai-c/maintenance/live-monitor', label: 'Live monitor', code: 'SVAI-13g', group: 'Site Review', blurb: 'Test day at a glance, with alerts' },
+    { href: '/svai-c/maintenance/principal-view', label: 'Principal view', code: 'SVAI-13h', group: 'Site Review', blurb: 'Every principal screen for one school, view only' },
   ] },
   { key: 'settings', href: '/svai-c/settings', label: 'Settings dashboard', code: 'SVAI-14', items: [
     { href: '/svai-c/settings/season', label: 'Season settings', code: 'SVAI-14a', blurb: 'Season rules, staff, change log' },
