@@ -18,7 +18,7 @@ const STAT: Record<string, S> = {
   'SVAI-11g': { big: '41', small: 'emails this season', line: '3 replies to read' },
   'SVAI-14c': { big: '13', small: 'email templates', line: 'Invitation to season thank you' },
   'SVAI-12e': { big: '1', small: 'season thank-you to send', line: 'Army Public School' },
-  'SVAI-13a': { big: '4 of 10', small: 'test versions loaded', line: 'CBSE 843 Version 1: 1 row to fix', warn: true },
+  'SVAI-13a': { big: '0 of 20', small: 'test versions loaded', line: 'Class 9 drafts need review', warn: true },
   'SVAI-13b': { big: '5', small: 'versions spread evenly', line: 'Look up any badge' },
   'SVAI-13c': { big: '7', small: 'questions look wrong', line: 'Under 15% or over 95% right' },
   'SVAI-13d': { big: '5', small: 'rooms testing now', line: '1 monitor off', warn: true },
@@ -29,7 +29,7 @@ const TODO: Record<string, [string, string][]> = {
   action: [['/svai-c/action/registration', 'Check 2 new school registrations'], ['/svai-c/action/responding', 'Answer 3 messages'], ['/svai-c/action/invoicing', 'Set Sri Chaitanya’s price, send its invoice'], ['/svai-c/action/progress', 'Phone Sri Chaitanya: no students for 6 days'], ['/svai-c/action/thank-you', 'Thank Army Public School']],
   completion: [['/svai-c/completion/by-school', 'Review Delhi Public School sessions (2 held)'], ['/svai-c/completion/scores-sent', 'Kendriya Vidyalaya has not opened its results: send a reminder'], ['/svai-c/completion/retests', 'Kendriya Vidyalaya has not answered its retest offer']],
   settings: [['/svai-c/settings/season', 'Check the season dates before 10 Jan'], ['/svai-c/settings/email-templates', 'Read and edit the 13 email templates'], ['/svai-c/settings/test-lab', 'Run a full rehearsal before 2 Jan']],
-  maintenance: [['/svai-c/maintenance/load-tests', 'Load 6 more test versions'], ['/svai-c/maintenance/load-tests', 'Fix row 17 in CBSE 843 Version 1 (no correct answer)'], ['/svai-c/maintenance/question-scores', 'Send 7 weak questions to the workshop'], ['/svai-c/maintenance/live-monitor', 'Delhi Public Lab 2: monitor off']],
+  maintenance: [['/svai-c/maintenance/load-tests', 'Class 9 versions: waiting on the workshop review'], ['/svai-c/maintenance/load-tests', 'Load Classes 10, 11 and 12 when ready'], ['/svai-c/maintenance/question-scores', 'Send 7 weak questions to the workshop'], ['/svai-c/maintenance/live-monitor', 'Delhi Public Lab 2: monitor off']],
 };
 const SUB: Record<string, string> = {
   action: 'Things you do by hand, in order: from invitation to thank you.',

@@ -2,13 +2,13 @@
 import { useState } from 'react';
 /* SVAI-13d (Version B) Question scores: how each question did across all students so far. Very low or very high % right = check the question. Sample data. */
 const Q = [
-  { v: '417 V2', n: 37, t: 'Which sensor would a self-driving car use to measure distance?', right: 9, seen: 58, flag: 'too hard?' },
-  { v: '417 V4', n: 102, t: 'An example of a classification problem is:', right: 12, seen: 61, flag: 'too hard?' },
-  { v: '843 V1', n: 14, t: 'Bias in training data can cause:', right: 98, seen: 47, flag: 'too easy?' },
-  { v: '417 V1', n: 3, t: 'A chatbot gives a confident but false answer. This is called:', right: 96, seen: 60, flag: 'too easy?' },
-  { v: '417 V3', n: 66, t: 'Which of these is NOT a step of data cleaning?', right: 14, seen: 59, flag: 'check answer key' },
-  { v: '417 V5', n: 81, t: 'Precision is the share of predicted positives that are:', right: 41, seen: 57, flag: '' },
-  { v: '843 V2', n: 20, t: 'In a neural network, a weight is:', right: 63, seen: 45, flag: '' },
+  { v: 'Class 9 V2', n: 37, t: 'Which sensor would a self-driving car use to measure distance?', right: 9, seen: 58, flag: 'too hard?' },
+  { v: 'Class 10 V4', n: 102, t: 'An example of a classification problem is:', right: 12, seen: 61, flag: 'too hard?' },
+  { v: 'Class 11 V1', n: 14, t: 'Bias in training data can cause:', right: 98, seen: 47, flag: 'too easy?' },
+  { v: 'Class 9 V1', n: 3, t: 'A chatbot gives a confident but false answer. This is called:', right: 96, seen: 60, flag: 'too easy?' },
+  { v: 'Class 10 V3', n: 66, t: 'Which of these is NOT a step of data cleaning?', right: 14, seen: 59, flag: 'check answer key' },
+  { v: 'Class 9 V5', n: 81, t: 'Precision is the share of predicted positives that are:', right: 41, seen: 57, flag: '' },
+  { v: 'Class 12 V2', n: 20, t: 'In a neural network, a weight is:', right: 63, seen: 45, flag: '' },
 ];
 
 export default function QScores({ workshop }: { workshop?: boolean }) {
@@ -29,7 +29,7 @@ export default function QScores({ workshop }: { workshop?: boolean }) {
               <td style={{ color: q.flag ? '#ffb98a' : 'var(--soft)' }}>{q.flag || 'fine'}</td></tr>))}</tbody>
         </table>
       </div>
-      <p className="amsg">{sent || 'Showing the 7 most unusual of 1,200 questions. 294 students tested so far.'}</p>
+      <p className="amsg">{sent || 'Showing the 7 most unusual of 2,400 questions (4 classes x 5 versions x 120). 294 students tested so far.'}</p>
     </>
   );
 }

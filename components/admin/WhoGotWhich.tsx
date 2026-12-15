@@ -5,20 +5,20 @@ import { SCHOOLS, sampleKids } from '@/lib/adminSample';
 export default function WhoGotWhich() {
   const kids = useMemo(sampleKids, []);
   const [q, setQ] = useState('');
-  const course = (g: string) => (g === '9' || g === '10' ? 'CBSE 417' : 'CBSE 843');
+  const course = (g: string) => 'Class ' + g; // 5 versions per class (Parke 12-15)
   const hit = q.trim() ? kids.find(k => k.badge.toLowerCase() === q.trim().toLowerCase()) : null;
   const rows = SCHOOLS.map(s => {
     const mine = kids.filter(k => k.school === s.id && k.date);
-    return { s, c: ['CBSE 417', 'CBSE 843'].map(c => [1, 2, 3, 4, 5].map(v => mine.filter(k => course(k.grade) === c && k.version === v).length)) };
+    return { s, c: ['9', '10', '11', '12'].map(g => [1, 2, 3, 4, 5].map(v => mine.filter(k => k.grade === g && k.version === v).length)) };
   });
   return (
     <>
       <div className="ahead">
-        <div><h2>Who got which <em>test</em><span className="dayflag">Sample day: 14 Jan</span></h2><p className="welcome">Each booked student is given one of the five versions of their course. The site spreads them evenly, so neighbours rarely share a version.</p></div>
+        <div><h2>Who got which <em>test</em><span className="dayflag">Sample day: 14 Jan</span></h2><p className="welcome">Each booked student is given one of the five versions of their class’s test. The site spreads them evenly, so neighbours rarely share a version.</p></div>
       </div>
       <div className="listbox" style={{ height: 'auto', maxHeight: 'calc(100vh - 330px)' }}>
         <table className="tbl sm ctr">
-          <thead><tr><th>School</th>{['417', '843'].map(c => [1, 2, 3, 4, 5].map(v => <th key={c + v}>{c} V{v}</th>))}</tr></thead>
+          <thead><tr><th rowSpan={2}>School</th>{['9', '10', '11', '12'].map(g => <th key={g} colSpan={5}>Class {g}</th>)}</tr><tr>{['9', '10', '11', '12'].map(g => [1, 2, 3, 4, 5].map(v => <th key={g + v} style={{ fontSize: 11 }}>V{v}</th>))}</tr></thead>
           <tbody>{rows.map(r => <tr key={r.s.id}><td>{r.s.name.split(',')[0]}</td>{r.c.flat().map((n, i) => <td key={i} style={{ color: n ? 'var(--ivory)' : '#5d638a' }}>{n || '—'}</td>)}</tr>)}</tbody>
         </table>
       </div>
