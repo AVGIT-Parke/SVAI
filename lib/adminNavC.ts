@@ -14,7 +14,7 @@ export const SECTIONS: BSection[] = [
     { href: '/svai-c/action/email-history', label: 'Email History', code: 'SVAI-11g', stage: 'Misc', blurb: 'Every email sent and every reply, per school' },
   ] },
   { key: 'completion', href: '/svai-c/completion', label: 'Completion dashboard', code: 'SVAI-12', items: [
-    { href: '/svai-c/completion/by-school', label: 'Review by school', code: 'SVAI-12a', blurb: 'Check each session, release results' },
+    { href: '/svai-c/completion/by-school', label: 'Completed School Tests', code: 'SVAI-12a', blurb: 'Review each session, release scores and certificates' },
     { href: '/svai-c/completion/by-student', label: 'Review by student', code: 'SVAI-12b', blurb: 'Every student: tested, score, certificate' },
     { href: '/svai-c/completion/scores-sent', label: 'Scores sent', code: 'SVAI-12c', blurb: 'Results emailed to each principal' },
     { href: '/svai-c/completion/certificates-sent', label: 'Certificates sent', code: 'SVAI-12d', blurb: 'Certificates made and sent' },

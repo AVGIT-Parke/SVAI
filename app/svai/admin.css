@@ -265,3 +265,7 @@ body:has(.cmain) .anote{right:404px!important}
 body:has(.cmain) .anote{right:432px!important}
 body:has(.cmain) .note.anote.anote{right:446px!important}
 .cmain #svai-c12c .ovlist,.cmain #svai-c12c .detbox .listbox{max-height:calc(100vh - 476px)!important;min-height:146px}
+/* 12-14 SVAI-12a Completed School Tests: status is a button that opens the side panel */
+.stbtn{background:rgba(255,255,255,.04);border:1px solid rgba(201,165,58,.45);border-radius:5px;padding:2px 8px;cursor:pointer;white-space:nowrap;font-family:inherit}
+.stbtn:hover{border-color:var(--gold2);background:rgba(201,165,58,.12)}
+.st.hold{color:#f28b8b}
