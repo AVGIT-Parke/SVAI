@@ -11,7 +11,7 @@ export default function CertEmails() {
   const up = (i: number, p: object) => setRows(rows.map((r, k) => k === i ? { ...r, ...p } : r));
   return (
     <>
-      <h2>Certificates and <em>emails</em><span className="dayflag">Sample day: 14 Jan</span></h2>
+      <h2>Certificates <em>sent</em><span className="dayflag">Sample day: 14 Jan</span></h2>
       <p className="welcome">After release: make one certificate (with QR code) for every tested student, email the principal the results, and see whom each principal has picked to receive one.</p>
       <div className="listbox" style={{ height: 'auto' }}>
         <table className="tbl sm">

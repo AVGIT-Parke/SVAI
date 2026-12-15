@@ -23,7 +23,7 @@ export default function StudentList() {
   return (
     <>
       <div className="ahead">
-        <div><h2>All <em>students</em><span className="dayflag">Sample day: 14 Jan</span></h2><p className="welcome">Every student in every school: who is booked, who has tested, scores and certificates.</p></div>
+        <div><h2>Review by <em>student</em><span className="dayflag">Sample day: 14 Jan</span></h2><p className="welcome">Every student in every school: who is booked, who has tested, scores and certificates.</p></div>
         <button className="btn line mini" onClick={download}>Download list</button>
       </div>
       <div className="filt">

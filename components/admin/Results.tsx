@@ -52,7 +52,7 @@ export default function Results() {
   return (
     <>
       <div className="ahead">
-        <div><h2>Results and <em>certificates</em><span className="dayflag">Sample day: 14 Jan, 3 PM</span></h2><p className="welcome">Every finished session starts HELD. Check it, then release it to the principal, no sooner than 24 hours after the test.</p></div>
+        <div><h2>Review by <em>school</em><span className="dayflag">Sample day: 14 Jan, 3 PM</span></h2><p className="welcome">Every finished session starts HELD. Check it, then release it to the principal, no sooner than 24 hours after the test.</p></div>
         <div className="sgcount"><b>{made} of {total}</b><span>certificates made</span></div>
       </div>
       <div className="listbox" style={{ height: 'calc(100vh - 250px)' }}>
