@@ -13,7 +13,7 @@ const STAT: Record<string, S> = {
   'SVAI-12a': { big: '3', small: 'sessions not released', line: '2 held, 1 on hold' , warn: true },
   'SVAI-12b': { big: '294', small: 'of 695 students tested', line: '21 absent so far' },
   'SVAI-12c': { big: '1', small: 'principal has not opened', line: 'Kendriya Vidyalaya: send a reminder' },
-  'SVAI-12d': { big: '64', small: 'students for retest', line: 'Dates not offered yet' },
+  'SVAI-12d': { big: '1', small: 'school has not answered', line: 'Kendriya Vidyalaya: offered 3 Feb' },
   'SVAI-13a': { big: '6 of 10', small: 'test versions loaded', line: 'CBSE 843: 4 to go', warn: true },
   'SVAI-13b': { big: '612', small: 'of 1,200 questions approved', line: '9 flagged for a second look' , warn: true },
   'SVAI-13c': { big: '5', small: 'versions spread evenly', line: 'Look up any badge' },
@@ -28,7 +28,7 @@ const STAT: Record<string, S> = {
 };
 const TODO: Record<string, [string, string][]> = {
   action: [['/svai-c/action/registration', 'Check 2 new school registrations'], ['/svai-c/action/responding', 'Answer 3 messages'], ['/svai-c/action/invoicing', 'Set Sri Chaitanya’s price, send its invoice'], ['/svai-c/action/progress', 'Phone Sri Chaitanya: no students for 6 days'], ['/svai-c/action/thank-you', 'Thank Army Public School']],
-  completion: [['/svai-c/completion/by-school', 'Review Delhi Public School sessions (2 held)'], ['/svai-c/completion/scores-sent', 'Kendriya Vidyalaya has not opened its results: send a reminder'], ['/svai-c/completion/retests', 'Offer retest dates to 3 schools']],
+  completion: [['/svai-c/completion/by-school', 'Review Delhi Public School sessions (2 held)'], ['/svai-c/completion/scores-sent', 'Kendriya Vidyalaya has not opened its results: send a reminder'], ['/svai-c/completion/retests', 'Kendriya Vidyalaya has not answered its retest offer']],
   settings: [['/svai-c/settings/season', 'Check the season dates before 10 Jan'], ['/svai-c/settings/email-templates', 'Read and edit the 13 email templates'], ['/svai-c/settings/test-lab', 'Run a full rehearsal before 2 Jan']],
   maintenance: [['/svai-c/maintenance/load-tests', 'Load 4 more CBSE 843 versions'], ['/svai-c/maintenance/question-review', 'Look at 9 flagged questions'], ['/svai-c/maintenance/live-monitor', 'Delhi Public Lab 2: monitor off']],
 };
