@@ -55,12 +55,12 @@ export default function RetestsC() {
               <td>{short(r.id)}</td>
               <td>{r.kids.length ? <>{r.kids.length} <span style={{ color: 'var(--soft)', fontSize: 12 }}>({r.kids.filter(k => k.why === 'Absent').length} absent)</span></> : '—'}</td>
               <td>{r.st === 'After release' ? <span style={{ color: 'var(--soft)' }}>{r.kids.length ? 'After its results are released' : 'Not tested yet'}</span>
-                : r.st === 'Ready to offer' ? <span style={{ display: 'inline-flex', gap: 4, flexWrap: 'wrap' }}>{DATES.map(d => <button key={d} className={'invchip' + ((pick[r.id] || []).includes(d) ? ' on' : '')} onClick={() => toggleDate(r.id, d)}>{d}</button>)}</span>
+                : r.st === 'Ready to offer' ? <span style={{ display: 'inline-flex', gap: 4, flexWrap: 'wrap', alignItems: 'center' }}><span style={{ color: 'var(--gold2)', fontSize: 12.5 }}>Click 1 or 2 dates:</span>{DATES.map(d => <button key={d} className={'invchip' + ((pick[r.id] || []).includes(d) ? ' on' : '')} onClick={() => toggleDate(r.id, d)}>{d}</button>)}</span>
                 : r.dates.join(' or ')}</td>
               <td>{r.st === 'After release' ? '—' : <span className={'pill ' + stCls[r.st]}>{r.st === 'Offered' ? `Offered ${r.offered}` : r.st}</span>}</td>
               <td>{r.st === 'Answered' ? <span style={{ color: '#9fe0b2' }}>{yes(r)} of {r.kids.length} retesting, {r.date}</span> : r.st === 'Offered' ? <span style={{ color: '#ffb98a' }}>No answer yet{r.reminded ? ` (reminded ${r.reminded})` : ''}</span> : '—'}</td>
               <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
-                {r.st === 'Ready to offer' && <button className="mini2" disabled={!(pick[r.id] || []).length} onClick={() => offer(r)}>Offer to principal</button>}
+                {r.st === 'Ready to offer' && <button className="mini2" disabled={!(pick[r.id] || []).length} title={(pick[r.id] || []).length ? '' : 'Click a date first'} onClick={() => offer(r)}>Offer to principal</button>}
                 {r.st === 'Offered' && <>{!r.reminded && <button className="mini2" onClick={() => { upd(r.id, { reminded: '14 Jan' }); setMsg(`Reminder emailed to the principal of ${short(r.id)}.`); }}>Send reminder</button>} <button className="mini2" onClick={() => openPanel(r)}>Answer for the principal</button></>}
                 {r.st === 'Answered' && <button className="mini2" onClick={() => openPanel(r)}>See answer</button>}
               </td>
