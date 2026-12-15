@@ -16,10 +16,9 @@ export const SECTIONS: BSection[] = [
   { key: 'completion', href: '/svai-c/completion', label: 'Completion dashboard', code: 'SVAI-12', items: [
     { href: '/svai-c/completion/by-school', label: 'Completed School Tests', code: 'SVAI-12a', blurb: 'Review each session, release scores and certificates' },
     { href: '/svai-c/completion/by-student', label: 'Completed Student Tests', code: 'SVAI-12b', blurb: 'Every student who tested: status, score, certificate' },
-    { href: '/svai-c/completion/scores-sent', label: 'Scores sent', code: 'SVAI-12c', blurb: 'Results emailed to each principal' },
-    { href: '/svai-c/completion/certificates-sent', label: 'Certificates sent', code: 'SVAI-12d', blurb: 'Certificates made and sent' },
-    { href: '/svai-c/completion/retests', label: 'Retests', code: 'SVAI-12e', blurb: 'Absent or not passed: offer a retest' },
-    { href: '/svai-c/completion/season-thank-you', label: 'Season thank you', code: 'SVAI-12f', blurb: 'We are with you all year' },
+    { href: '/svai-c/completion/scores-sent', label: 'Results Delivered', code: 'SVAI-12c', blurb: 'What each principal has received and opened' },
+    { href: '/svai-c/completion/retests', label: 'Retests', code: 'SVAI-12d', blurb: 'Absent or not passed: offer a retest' },
+    { href: '/svai-c/completion/season-thank-you', label: 'Season thank you', code: 'SVAI-12e', blurb: 'We are with you all year' },
   ] },
   { key: 'maintenance', href: '/svai-c/maintenance', label: 'Maintenance dashboard', code: 'SVAI-13', items: [
     { href: '/svai-c/maintenance/load-tests', label: 'Load tests', code: 'SVAI-13a', blurb: 'Upload the five versions of each test' },

@@ -1,5 +1,5 @@
 'use client';
-/* SVAI-12f (Version C) Season thank you (William 12-13): at the end of Completion, thank each school and remind them
+/* SVAI-12e (Version C) Season thank you (William 12-13): at the end of Completion, thank each school and remind them
    SVAI is with them all year, to help in any way it can. Sample data. */
 import { useState } from 'react';
 const START = [

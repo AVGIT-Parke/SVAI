@@ -72,7 +72,7 @@ export default function CompletedStudents() {
           <p>Test status: <b style={{ color: 'var(--ivory)' }}>{open.ts}</b>{open.score !== null && <> &middot; Score <b style={{ color: 'var(--ivory)' }}>{open.score}%</b></>}</p>
           {open.arrived && <p>Answers arrived: {open.arrived}</p>}
           {open.why && <p style={{ color: '#ffb98a' }}>{open.why}</p>}
-          {open.ts === 'Absent' && <p>Booked but did not come. Will be offered a retest (SVAI-12e).</p>}
+          {open.ts === 'Absent' && <p>Booked but did not come. Will be offered a retest (SVAI-12d).</p>}
           <p>Needs a look: {open.ts === 'Tested' && open.badge.endsWith('7') ? 'left the test screen once (2 sec), teacher noted it' : 'nothing'}</p>
           <p>Certificate: <b style={{ color: open.cert === 'Released' ? '#9fe0b2' : 'var(--ivory)' }}>{open.cert}</b>{open.cert === 'Not released' && open.ts === 'Tested' ? ' (the session is not released yet: see Completed School Tests)' : ''}</p>
           <h4 style={{ font: '600 13px var(--mf),serif', color: 'var(--gold2)', margin: '14px 0 4px' }}>SVAI note</h4>
