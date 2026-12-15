@@ -278,3 +278,7 @@ body:has(.cmain) .note.anote.anote{right:446px!important}
 .bgroups{display:grid;grid-template-columns:3fr 1fr;gap:14px;align-content:start}
 .bglab{margin:0 0 6px;font:600 12px var(--mf),serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}
 @media (max-width:1330px){.ctop a{font-size:12.5px;padding:5px 10px}.ctop a.mdb{font-size:15px}}
+/* 12-15 v2: group names centred over their boxes; all boxes the same size; white edge under Test Data, gold edge under Site Review */
+.bglab{text-align:center;font-size:14.5px!important;letter-spacing:.14em}
+.bgroup.g0 .bcard{box-shadow:inset 0 -5px 6px -3px rgba(255,255,255,.28)}
+.bgroup.g1 .bcard{box-shadow:inset 0 -5px 6px -3px rgba(240,215,122,.55)}

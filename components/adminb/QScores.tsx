@@ -1,3 +1,5 @@
+'use client';
+import { useState } from 'react';
 /* SVAI-13d (Version B) Question scores: how each question did across all students so far. Very low or very high % right = check the question. Sample data. */
 const Q = [
   { v: '417 V2', n: 37, t: 'Which sensor would a self-driving car use to measure distance?', right: 9, seen: 58, flag: 'too hard?' },
@@ -8,11 +10,16 @@ const Q = [
   { v: '417 V5', n: 81, t: 'Precision is the share of predicted positives that are:', right: 41, seen: 57, flag: '' },
   { v: '843 V2', n: 20, t: 'In a neural network, a weight is:', right: 63, seen: 45, flag: '' },
 ];
-export default function QScores() {
+
+export default function QScores({ workshop }: { workshop?: boolean }) {
+  const [sent, setSent] = useState('');
   return (
     <>
-      <h2>Question <em>scores</em><span className="dayflag">Sample day: 14 Jan</span></h2>
-      <p className="welcome">How every question is doing so far. Under 15% right may be wrong or too hard; over 95% may be too easy. Click one to open it in Test Q review.</p>
+      <div className="ahead">
+        <div><h2>Question <em>scores</em><span className="dayflag">Sample day: 14 Jan</span></h2>
+          <p className="welcome">{workshop ? 'How every question is doing so far. Under 15% right may be wrong or too hard; over 95% may be too easy. Send the list to the Question Workshop to fix them for next season.' : 'How every question is doing so far. Under 15% right may be wrong or too hard; over 95% may be too easy. Click one to open it in Test Q review.'}</p></div>
+        {workshop && <button className="btn line mini" style={{ whiteSpace: 'nowrap', flexShrink: 0, width: 'auto', minWidth: 'max-content' }} onClick={() => setSent('Downloaded as Excel for the Question Workshop: every question with its % right and flag. (Sample: no file in the draft.)')}>Download for the workshop</button>}
+      </div>
       <div className="listbox" style={{ height: 'auto' }}>
         <table className="tbl sm">
           <thead><tr><th>Version</th><th>#</th><th>Question</th><th>Students</th><th>% right</th><th>Check</th></tr></thead>
@@ -22,7 +29,7 @@ export default function QScores() {
               <td style={{ color: q.flag ? '#ffb98a' : 'var(--soft)' }}>{q.flag || 'fine'}</td></tr>))}</tbody>
         </table>
       </div>
-      <p className="amsg">Showing the 7 most unusual of 1,200 questions. 294 students tested so far.</p>
+      <p className="amsg">{sent || 'Showing the 7 most unusual of 1,200 questions. 294 students tested so far.'}</p>
     </>
   );
 }
