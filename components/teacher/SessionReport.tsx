@@ -4,6 +4,8 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import Arrow from '@/components/Arrow';
+import { StepStrip } from './TestSteps';
+import { getStep, setStep } from '@/lib/teachStep';
 
 type Row = { n: string; fin: string; note: string; wait?: boolean };
 const ROWS: Row[] = [
@@ -21,12 +23,14 @@ const ROWS: Row[] = [
 export default function SessionReport() {
   const [waiting, setWaiting] = useState(1), [notes, setNotes] = useState(''), [signed, setSigned] = useState(''), [more, setMore] = useState('');
   useEffect(() => { const t = setTimeout(() => setWaiting(0), 6000); return () => clearTimeout(t); }, []);
+  useEffect(() => { const s = getStep(); if (s >= 4) setSigned('14 Jan, 10:41'); else if (s < 3) setStep(3); }, []);
   const finished = ROWS.filter(r => r.fin).length, absent = ROWS.length - finished;
 
   return (
     <div className="trep">
-      <h2>Session <em>report</em></h2>
+      <h2>Session <em>Report</em></h2>
       <p className="tmeta"><b>Thursday 14 January 2027</b> &middot; 9:30 to 10:30 &middot; Computer Lab 1 &middot; Class 9 &middot; AI, CBSE 417 &middot; Teacher: Mr. Ravi Kumar</p>
+      <StepStrip at={3} compact />
       <div className="tsum">
         <div><b>{finished}</b><small>Finished</small></div>
         <div><b>{absent}</b><small>Absent</small></div>
@@ -52,7 +56,7 @@ export default function SessionReport() {
           {!signed ? (<>
             <textarea value={notes} onChange={e => setNotes(e.target.value)} placeholder="Power cut, noise, a computer that was slow... (optional)" />
             <p className="tnote">Signing off sends this report to your principal and SVAI. After that it can’t be changed; you can only add a dated note.</p>
-            <div className="trow"><button className="btn gold" onClick={() => setSigned('14 Jan, 10:41')}>Sign off <Arrow /></button><button className="btn line mini" onClick={() => print()}>Print</button></div>
+            <div className="trow"><button className="btn gold" onClick={() => { setSigned('14 Jan, 10:41'); setStep(4); }}>Sign off <Arrow /></button><button className="btn line mini" onClick={() => print()}>Print</button></div>
           </>) : (<>
             <p className="tdone2">Report sent. Thank you. <small>Signed off {signed}</small></p>
             {notes && <p className="tnote">Your note: “{notes}”</p>}

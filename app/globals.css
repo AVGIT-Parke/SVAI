@@ -1003,3 +1003,28 @@ body.splashing .crumbs{display:none}
 
 .tlogin .tmade{background:rgba(69,196,102,.15);border:1px solid #45c466;color:#bff0cc;border-radius:6px;padding:8px 12px;font-size:14px;margin:0 0 12px}
 .tlogin .tintro{font-size:14px;color:var(--soft);margin:0 0 12px}
+
+/* ---- Teacher test day in 3 steps (7D, 12-18, William: "they need to know this is a three-step process") ---- */
+.tsteps{text-align:left}
+.tsteps.sidebox{width:calc(100% - 24px);margin:14px 12px 0 12px;padding-top:10px;border-top:1px solid rgba(212,175,55,.35)}
+.tsteps .tshead{font-family:var(--mf),system-ui,sans-serif;font-size:12px;letter-spacing:.06em;color:var(--gold2);margin:0 0 6px 10px;font-weight:700;text-transform:uppercase}
+.tsteps .tshead small{display:block;font:11px system-ui,"Segoe UI",sans-serif;letter-spacing:0;text-transform:none;color:#9aa3c7;font-weight:400;margin-top:2px}
+.tsteps.sidebox .tstep{display:flex;gap:10px;align-items:flex-start;padding:6px 10px;border-radius:6px;text-decoration:none;color:#d9dcec;font-size:13.5px;font-weight:600;line-height:1.25}
+.tsteps.sidebox a.tstep:hover{background:rgba(255,255,255,.05);color:#fff}
+.tsteps .tstep i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;border:1.5px solid var(--gold);color:var(--gold2)}
+.tsteps .tstep small{display:block;font-size:11px;font-weight:400;color:#9aa3c7;margin-top:1px;white-space:normal}
+.tsteps .tstep.t-now{background:#081030;box-shadow:inset 0 0 0 1px rgba(243,215,122,.6);color:var(--gold2)}
+.tsteps .tstep.t-now i{background:var(--gold);color:#0a1033}
+.tsteps .tstep.t-done i{background:var(--grn);border-color:var(--grn);color:#fff}
+.tsteps .tstep.t-locked{opacity:.45}
+.tsteps .tstep.t-locked i{border-color:#6b7397;color:#9aa3c7}
+.tsteps.strip{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.tsteps.strip .tstep{flex:1;display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:6px;background:rgba(8,16,48,.55);box-shadow:inset 0 0 0 1px rgba(212,175,55,.25);font-size:13.5px;font-weight:700;color:#c9cde3;position:relative}
+.tsteps.strip .tstep small{font-size:11.5px}
+.tsteps.strip .arr{position:absolute;left:-9px;top:50%;transform:translateY(-55%);color:var(--gold);font-size:18px}
+.tsteps.strip .tstep:not(.t-now):not(.t-done){opacity:.65}
+.tsteps .tsnote{flex-basis:100%;margin:2px 0 0;font-size:13px;color:var(--gold2)}
+.tdonecard{color:#8fd19e;font-weight:700}.tdonecard a{color:var(--gold2);margin-left:10px;font-weight:600}
+.tlive{color:#8fd19e}
+@media print{.tsteps{display:none}}
+.tsteps.strip.compact .tstep small{display:none}.tsteps.strip.compact .tstep{padding:4px 10px}.tsteps.strip.compact{margin-bottom:8px}

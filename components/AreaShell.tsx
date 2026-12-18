@@ -7,7 +7,7 @@ import { useEffect } from 'react';
 
 export type AreaItem = { href: string; label: string };
 
-export default function AreaShell({ items, who, where, children }: { items: AreaItem[]; who: string; where: string; children: React.ReactNode }) {
+export default function AreaShell({ items, who, where, children, extra }: { items: AreaItem[]; who: string; where: string; children: React.ReactNode; extra?: React.ReactNode }) {
   const path = usePathname();
   const active = items.filter(i => path === i.href || path.startsWith(i.href + '/')).sort((a, b) => b.href.length - a.href.length)[0]?.href;
   useEffect(() => {
@@ -22,6 +22,7 @@ export default function AreaShell({ items, who, where, children }: { items: Area
         <nav id="menu" aria-label="Area menu">
           {items.map(m => <Link key={m.href} href={m.href} className={active === m.href ? 'on' : undefined} aria-current={active === m.href ? 'page' : undefined}>{m.label}</Link>)}
         </nav>
+        {extra}
       </aside>
       <div className="corner whobar">
         <span className="who">{who}<small>{where}</small></span>

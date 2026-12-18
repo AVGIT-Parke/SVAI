@@ -8,6 +8,8 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import Arrow from '@/components/Arrow';
+import { StepStrip } from './TestSteps';
+import { getStep, setStep } from '@/lib/teachStep';
 
 type St = 'away' | 'ready' | 'testing' | 'offline' | 'done' | 'absent';
 type Stu = { n: string; st: St; q: number; hand: boolean; alert: string; extra: number; fin: string };
@@ -31,6 +33,7 @@ export default function TestRoom() {
   const [bar, setBar] = useState(''), [net, setNet] = useState(true);
   const tick = useRef(0);
 
+  useEffect(() => { if (getStep() >= 3) { setPhase('end'); setLeft(0); setKids(k => k.map(x => ({ ...x, st: 'done', fin: '10:30' }))); } else setStep(1); }, []);
   useEffect(() => { // fresh code each time the room opens (no 0/O or 1/I)
     const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; setCode(Array.from({ length: 6 }, () => A[Math.floor(Math.random() * A.length)]).join(''));
     const up = () => setNet(navigator.onLine); up(); addEventListener('online', up); addEventListener('offline', up);
@@ -61,7 +64,7 @@ export default function TestRoom() {
         if (m >= 60 + x.extra && (x.st === 'testing' || x.st === 'offline')) x = { ...x, st: 'done', fin: at(60 + x.extra), q: x.q };
         return x;
       }));
-      if (m >= 60) { clearInterval(t); setPhase('end'); }
+      if (m >= 60) { clearInterval(t); setPhase('end'); setStep(3); }
     }, 1000);
     return () => clearInterval(t);
   }, [phase]);
@@ -70,25 +73,26 @@ export default function TestRoom() {
   const arrived = kids.filter(k => k.st !== 'away' && k.st !== 'absent').length;
   const s = sel === null ? null : kids[sel];
   const upd = (i: number, p: Partial<Stu>) => setKids(k => k.map((x, j) => j === i ? { ...x, ...p } : x));
-  const start = () => { setAsk(''); setPhase('run'); setKids(k => k.map(x => x.st === 'ready' ? { ...x, st: 'testing', q: 1 } : x)); };
-  const stop = () => { setAsk(''); setPhase('end'); setLeft(0); setKids(k => k.map(x => x.st === 'testing' || x.st === 'offline' ? { ...x, st: 'done', fin: at(tick.current) } : x)); };
+  const start = () => { setAsk(''); setPhase('run'); setStep(2); setKids(k => k.map(x => x.st === 'ready' ? { ...x, st: 'testing', q: 1 } : x)); };
+  const stop = () => { setAsk(''); setPhase('end'); setStep(3); setLeft(0); setKids(k => k.map(x => x.st === 'testing' || x.st === 'offline' ? { ...x, st: 'done', fin: at(tick.current) } : x)); };
 
   return (
     <div className="troom">
       {bar && <div className="tbar" role="alert"><b>Alert:</b> {bar}<button className="mini2" onClick={() => setBar('')}>OK</button></div>}
       <div className="thead">
         <div>
-          <h2>Test <em>room</em></h2>
+          <h2>Test <em>Room</em></h2>
           <p className="tmeta"><b>Computer Lab 1</b> &middot; Class 9 &middot; AI, CBSE 417 &middot; 9:30 to 10:30 &middot; 120 questions, 1 hour</p>
         </div>
         <div className="tcodebox"><small>Test code &middot; read it out and write it on the board</small><b>{code}</b></div>
         <div className="tclock"><small>{phase === 'run' ? 'Time left' : phase === 'end' ? 'Finished' : 'Clock'}</small><b className={left <= 300 && phase === 'run' ? 'low' : ''}>{mmss(left)}</b></div>
         <div className="tbtns">
-          {phase === 'wait' && <button className="btn green" onClick={() => setAsk('start')} disabled={!n('ready')}>Start clock</button>}
+          {phase === 'wait' && <button className="btn green" onClick={() => setAsk('start')} disabled={!n('ready')}>Step 2: Start clock</button>}
           {phase === 'run' && <button className="btn line red" onClick={() => setAsk('stop')}>Stop clock</button>}
-          {phase === 'end' && <Link className="btn gold" href="/teacher/report">Close room <Arrow /></Link>}
+          {phase === 'end' && <Link className="btn gold" href="/teacher/report">Step 3: Close room <Arrow /></Link>}
         </div>
       </div>
+      <StepStrip at={phase === 'wait' ? 1 : phase === 'run' ? 2 : 3} note={phase === 'wait' ? 'When every name is checked and the code is on the board, press Step 2: Start clock.' : phase === 'run' ? 'The clock stops by itself at 60:00. Click a tile to help a student.' : 'Test over. Press Step 3: Close room to check and sign off the report.'} />
       {ask && (
         <div className="task">
           {ask === 'start' ? <span>Start the test for <b>{n('ready')} Ready students</b>? Everyone begins together. {arrived < 40 && <>Students who come late can still join, but get only the time left.</>}</span>
