@@ -1161,3 +1161,24 @@ body.stud-grey canvas{display:none}
 .t41head .stcardt{margin:0}.stcardt small{display:block;font-size:12.5px;color:var(--soft)}
 .stpage .stbig{font-size:32px;padding:5px 12px}.stpage .stleft ol{font-size:13.5px;line-height:1.35;margin-bottom:0}
 .stpage .sttry{margin-top:14px}
+/* STUD-33a in India flag colours (William 12-18, 7F): saffron > white > green blended, moving lines kept */
+body.stud-flag{background:linear-gradient(180deg,#ff9933 0%,#ffb260 14%,#ffe9cf 28%,#fff 38%,#fff 64%,#dcefd6 74%,#6fbf62 88%,#138808 100%)}
+body.stud-flag #field{background:transparent;filter:brightness(.42) saturate(1.6)}
+body.stud-flag .glow{display:none}
+.cready.flag{background:transparent;color:#0a1033}
+.cready.flag .crlab{position:absolute;top:118px;left:0;right:0;font-size:19px;color:#5a2a00;opacity:1}
+.flagmid{display:flex;align-items:center;justify-content:center;gap:90px}
+.flbadge{height:190px;width:auto}
+.flbanner{width:330px;height:auto;border-radius:3px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.flnum{min-width:240px}
+.cready.flag .crword{color:#0a1033}
+.cready.flag .crnum{color:#000080;text-shadow:0 4px 18px rgba(0,0,128,.15)}
+.cready.flag .crstate{color:#0a1033;margin-top:4px}
+.cready.flag .crgo{background:#0a1033;color:#f3d77a;margin-top:16px}
+.cready.flag .demo{bottom:14px}
+.cready.flag .sdraft>span:first-child{background:rgba(0,0,0,.55)}
+.flagmid{display:grid;grid-template-columns:1fr auto 1fr;gap:90px;width:100%}
+.flagmid .flbadge{justify-self:end}.flagmid .flbanner{justify-self:start}
+.flnum{text-align:center}
+.cready.flag .crlab{top:78px}
+body.stud-flag{background:linear-gradient(180deg,#ff9933 0%,#ffb260 10%,#ffe9cf 20%,#fff 28%,#fff 68%,#dcefd6 77%,#6fbf62 89%,#138808 100%)}

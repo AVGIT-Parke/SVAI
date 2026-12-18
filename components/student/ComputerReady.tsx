@@ -19,11 +19,11 @@ export default function ComputerReady() {
   const [s, setS] = useState('');
   useEffect(() => { setS(screenParam()); }, []);
   const unset = s === 'c' || st.mine === 0;
-  useStudBody(unset ? 'stud-grey' : 'stud-green');
   const online = useOnline();
   const [bad, setBad] = useState(false);
   useEffect(() => { if (s === 'b') setBad(true); }, [s]);
   const ok = online && !bad;
+  useStudBody(unset ? 'stud-grey' : ok ? 'stud-flag' : 'stud-green');
   const num = st.mine || STUD.computer;
 
   if (unset) return (
@@ -37,17 +37,30 @@ export default function ComputerReady() {
       <Link className="btn crgo crset" href="/station-setup">Teacher: set up this computer <Arrow /></Link>
     </div>
   );
+  if (ok) return ( /* 33a (William 12-18, 7F): India flag colours, saffron to white to green, blended; moving lines like the
+     rest of the site; the white middle holds the veena logo (left), the big number, and the banner (right), with space between. */
+    <div className="cready flag">
+      <Draft tag="STUD-33a" />
+      <p className="crlab">{STUD.school} &middot; {STUD.lab}</p>
+      <div className="flagmid">
+        <img className="flbadge" src="/img/badge.webp" alt="Silicon Valley AI veena logo" />
+        <div className="flnum"><p className="crword">Computer</p><p className="crnum">{num}</p></div>
+        <img className="flbanner" src="/img/banner.webp" alt="Silicon Valley AI" />
+      </div>
+      <p className="crstate">Ready for the test</p>
+      <Link className="btn crgo" href="/student-login">Student log in <Arrow /></Link>
+      <div className="demo">Sales demo: <button onClick={() => setBad(true)}>Show a computer with a problem</button></div>
+    </div>
+  );
   return (
-    <div className={'cready ' + (ok ? 'ok' : 'bad')}>
-      <Draft tag={ok ? 'STUD-33a' : 'STUD-33b'} />
+    <div className="cready bad">
+      <Draft tag="STUD-33b" />
       <img className="crlogo" src="/img/banner.webp" alt="Silicon Valley AI" />
       <p className="crlab">{STUD.school} &middot; {STUD.lab}</p>
       <p className="crword">Computer</p>
       <p className="crnum">{num}</p>
-      {ok ? <p className="crstate">Ready for the test</p>
-          : <p className="crstate">Not ready: {online ? 'Safe Exam Browser is not set up' : 'no internet'}<small>Tell your teacher</small></p>}
-      {ok && <Link className="btn crgo" href="/student-login">Student log in <Arrow /></Link>}
-      <div className="demo">Sales demo: <button onClick={() => setBad(b => !b)}>{bad ? 'Show a ready computer' : 'Show a computer with a problem'}</button></div>
+      <p className="crstate">Not ready: {online ? 'Safe Exam Browser is not set up' : 'no internet'}<small>Tell your teacher</small></p>
+      <div className="demo">Sales demo: <button onClick={() => setBad(false)}>Show a ready computer</button></div>
     </div>
   );
 }
