@@ -2,6 +2,7 @@
 /* Shared frame for the student test pages (STUD-30..33): no menu, no links out, no breadcrumbs (Safe Exam Browser). */
 import { useEffect, useState } from 'react';
 import { STUD } from '@/lib/studSample';
+import { useStation } from '@/lib/useStation';
 
 export function useOnline() {
   const [on, setOn] = useState(true);
@@ -18,11 +19,12 @@ export function useStudBody(extra?: string) {
   }, [extra]);
 }
 
+export function MyNo() { const s = useStation(); return <>{s.mine || STUD.computer}</>; }
 export function StudTop({ middle, right }: { middle?: React.ReactNode; right?: React.ReactNode }) {
   return (
     <header className="stud-top">
       <span className="sleft"><img src="/img/banner.webp" alt="Silicon Valley AI" />{middle && <span className="smid">{middle}</span>}</span>
-      {right ?? <div className="where">{STUD.school}<small>{STUD.lab} &middot; Computer {STUD.computer} &middot; {STUD.when}</small></div>}
+      {right ?? <div className="where">{STUD.school}<small>{STUD.lab} &middot; Computer <MyNo /> &middot; {STUD.when}</small></div>}
     </header>
   );
 }
@@ -42,6 +44,9 @@ export function StudBase({ online, offText, left }: { online: boolean; offText: 
 export const SCREENS: [string, string, string][] = [
   ['STUD-33a', 'Computer ready (green)', '/student-computer'],
   ['STUD-33b', 'Computer not ready (red)', '/student-computer?s=b'],
+  ['STUD-33c', 'Computer not set up yet (grey)', '/student-computer?s=c'],
+  ['TEACH-45b', 'Teacher sets up: type setup code', '/station-setup'],
+  ['TEACH-45c', 'Teacher sets up: pick the number', '/station-setup?s=c'],
   ['STUD-30a', 'Student log in', '/student-login'],
   ['STUD-30b', 'Hello: test getting ready, waiting for teacher', '/student-login?s=b'],
   ['STUD-30c', 'Type the test code', '/student-login?s=c'],

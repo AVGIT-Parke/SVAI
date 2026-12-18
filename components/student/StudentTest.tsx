@@ -8,7 +8,7 @@
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { STUD, question, loadRun, saveRun, Run } from '@/lib/studSample';
-import { StudTop, StudBase, useOnline, useStudBody, Draft, screenParam } from './StudFrame';
+import { StudTop, StudBase, useOnline, useStudBody, Draft, screenParam, MyNo } from './StudFrame';
 import Arrow from '../Arrow';
 
 const L = ['A', 'B', 'C', 'D'];
@@ -84,7 +84,7 @@ export default function StudentTest() {
 
   return (
     <>
-      <StudTop middle={<>{STUD.first} &middot; Computer {STUD.computer}</>}
+      <StudTop middle={<>{STUD.first} &middot; Computer <MyNo /></>}
         right={<div className={'sclock ' + clk} aria-live="off"><small>Time left</small>{fmt(left)}</div>} />
 
       <Draft tag={away ? 'STUD-31c' : left <= 600 ? 'STUD-31b' : 'STUD-31a'} />

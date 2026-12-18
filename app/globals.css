@@ -1120,3 +1120,44 @@ body.stud-green canvas{display:none}
 .sdraft select{background:#0d1742;color:#f3d77a;border:1px solid rgba(201,166,74,.45);border-radius:3px;font-size:12px;padding:3px 6px;max-width:190px}
 .cready .sdraft>span:first-child{background:rgba(0,0,0,.3)}
 @media print{.sdraft{display:none}}
+/* SVAI-7F station setup (12-18): STUD-33c grey screen, TEACH-45b/45c on the student computer, TEACH-45a, T41 card, Test Room numbers */
+body.stud-grey{background:#3a3f4f}
+body.stud-grey canvas{display:none}
+.cready.unset{background:radial-gradient(90% 80% at 50% 45%,#5d6375,#33384a)}
+.cready.unset .crword{font-size:34px;letter-spacing:.02em}
+.cready .crq{font-size:150px;opacity:.55;margin:4px 0 0}
+.cready .crset{color:#33384a}
+.stsetup{position:fixed;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;background:radial-gradient(90% 80% at 50% 45%,#4b5163,#2b2f3d);color:#fff}
+.stcard{width:min(640px,92vw);background:rgba(10,16,48,.88);border:1px solid rgba(201,166,74,.45);border-radius:10px;padding:26px 32px 22px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.stcard h2{margin:2px 0 8px;font:600 30px Georgia,serif}.stcard h2 em{color:var(--gold2)}
+.stfor{margin:0;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--gold2)}
+.stline{margin:0 0 14px;color:var(--soft);font-size:16px}
+.stcode{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--soft)}
+.stcode input{font:700 30px/1.2 ui-monospace,Consolas,monospace;letter-spacing:.3em;text-transform:uppercase;padding:10px 14px;border-radius:6px;border:1px solid rgba(201,166,74,.55);background:#0b1238;color:#f3d77a;width:300px}
+.sterr{color:#ff9b8a;margin:8px 0 0;font-size:14px}
+.strow{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.strow .plain{background:none;border:0;color:var(--soft);cursor:pointer;font-size:15px;text-decoration:underline}
+.sthint{margin:12px 0 0;font-size:13px;color:var(--soft)}.sthint b{color:#f3d77a;letter-spacing:.1em}
+.stnums{display:grid;grid-template-columns:repeat(10,1fr);gap:7px}
+.stn{height:40px;border-radius:5px;border:1px solid rgba(160,172,220,.35);background:rgba(160,172,220,.12);color:#fff;font:700 16px system-ui,sans-serif;cursor:pointer}
+.stn:hover{background:rgba(47,174,79,.35)}.stn.on{background:#2fae4f;border-color:#7be39a;box-shadow:0 0 0 3px rgba(123,227,154,.35)}
+.stn.taken{background:rgba(255,255,255,.05);color:rgba(255,255,255,.28);text-decoration:line-through;cursor:not-allowed;border-style:dashed}
+.stpage .stgrid{display:grid;grid-template-columns:340px 1fr;gap:16px;margin-top:6px}
+.stpage .stleft ol{margin:4px 0 12px;padding-left:20px;font-size:14px;line-height:1.45}.stpage .stleft ol li{margin:2px 0}
+.stbig{font:700 38px/1.1 ui-monospace,Consolas,monospace;letter-spacing:.28em;color:#f3d77a;background:#0b1238;border:1px solid rgba(201,166,74,.5);border-radius:6px;padding:8px 14px;text-align:center;margin:4px 0 6px}
+.stpage .sthow{margin-top:12px}
+.stpage .seats .seat{border:0;cursor:pointer}.stpage .seat.sel{outline:3px solid #f3d77a;outline-offset:1px}
+.stpage .seat.mine{box-shadow:inset 0 0 0 2px #fff}
+.stsel{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:14px;color:var(--soft)}
+.stsel .plain{background:none;border:0;color:var(--soft);cursor:pointer;text-decoration:underline}
+.stcardt{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 0;padding:9px 14px;border-radius:6px;font-size:14px;background:rgba(10,18,56,.6);box-shadow:inset 0 0 0 1px rgba(160,172,220,.25),inset 4px 0 0 #c9a53a}
+.stcardt.ok{box-shadow:inset 0 0 0 1px rgba(160,172,220,.25),inset 4px 0 0 #2fae4f}
+.ttile .tpc,.tkey .tpc{font-style:normal;font:700 10.5px system-ui,sans-serif;color:#f3d77a;background:rgba(0,0,0,.35);border-radius:3px;padding:0 4px;margin-right:5px;vertical-align:1px}
+.ttile .tpc{position:absolute;right:6px;bottom:5px;margin:0}
+.ttile .hand{z-index:1}
+.tkey li.s-num:before{display:none}
+.tside .tpcname{font:600 12px system-ui,sans-serif;color:#f3d77a;margin-left:6px}
+.t41head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.t41head .stcardt{margin:0}.stcardt small{display:block;font-size:12.5px;color:var(--soft)}
+.stpage .stbig{font-size:32px;padding:5px 12px}.stpage .stleft ol{font-size:13.5px;line-height:1.35;margin-bottom:0}
+.stpage .sttry{margin-top:14px}

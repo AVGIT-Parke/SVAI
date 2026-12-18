@@ -4,12 +4,13 @@ import Arrow from '@/components/Arrow';
 import ComingLater from '@/components/ComingLater';
 import { StepStrip } from '@/components/teacher/TestSteps';
 import FirstSession from '@/components/teacher/FirstSession';
+import SetupCard from '@/components/teacher/SetupCard';
 
 /* TEACH-41 Teacher Dashboard (was TEACH-40 until 12-17) (sample: test day, first room ready to open, the afternoon room not yet) */
 export default function TeacherDashboard() {
   return (
     <Panel id="teach-41" inner="area">
-      <h2>Today&rsquo;s <em>tests</em></h2>
+      <div className="t41head"><h2>Today&rsquo;s <em>tests</em></h2><SetupCard /></div>
       <p className="welcome">Thursday 14 January 2027. Each test is 4 steps. The room opens 30 minutes before the start time.</p>
       <StepStrip />
       <div className="sessions">

@@ -4,7 +4,8 @@
    teacher reads it out and writes it on the board, and every student types it to unlock the test. The teacher's
    identity check = each tile shows the name the student logged in with; check it matches the student at that seat.
    Test: 120 questions, 30 seconds each, 1 hour, clock stops by itself at 60:00 on every computer (even offline).
-   DRAFT DEMO: students arrive by themselves; after START one test minute passes every real second. */
+   7F (12-18): each tile shows the student's computer number (station 1..N), so tiles follow the room and a missing
+   student or a dead computer is easy to find. DRAFT DEMO: students arrive by themselves; after START one test minute passes every real second. */
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import Arrow from '@/components/Arrow';
@@ -125,7 +126,7 @@ export default function TestRoom() {
         <div className="ttiles">
           {kids.map((k, i) => (
             <button key={k.n} className={'ttile s-' + k.st + (k.alert ? ' s-alert' : '') + (sel === i ? ' sel' : '')} onClick={() => { setSel(sel === i ? null : i); setReason(REASONS[0]); setNote(''); }}>
-              <b>{k.n}</b>
+              <em className="tpc" title={'Computer ' + (i + 1)}>{i + 1}</em><b>{k.n}</b>
               <small>{k.alert ? 'ALERT' : k.st === 'testing' || k.st === 'offline' ? 'Q ' + k.q + ' of 120' : k.st === 'done' ? (k.fin ? 'Done ' + k.fin : 'Done') : LABEL[k.st]}{k.extra ? ' · +' + k.extra + ' min' : ''}</small>
               {k.hand && <i className="hand" title="Pressed HELP">✋</i>}
             </button>
@@ -133,7 +134,7 @@ export default function TestRoom() {
         </div>
         <aside className={'tside' + (s ? ' on' : '')}>
           {s ? (<>
-            <h4>{s.n}<button className="x" onClick={() => setSel(null)} aria-label="Close">&times;</button></h4>
+            <h4>{s.n} <span className="tpcname">Computer {sel! + 1}</span><button className="x" onClick={() => setSel(null)} aria-label="Close">&times;</button></h4>
             <p className="tst">{s.alert || LABEL[s.st]}{s.st === 'testing' ? ' · question ' + s.q : ''}</p>
             {(s.hand || s.alert) && (<>
               <label className="f"><span>Why? (goes in your Session Report)</span><select value={reason} onChange={e => setReason(e.target.value)}>{REASONS.map(r => <option key={r}>{r}</option>)}</select></label>
@@ -148,7 +149,7 @@ export default function TestRoom() {
             <h4>Colours</h4>
             <ul className="tkey">
               <li className="s-away">Not here yet</li><li className="s-ready">Ready: test downloaded, locked</li><li className="s-testing">Testing</li>
-              <li className="s-offline">Offline: still safe, sends later</li><li className="s-done">Done</li><li className="s-alert">Alert: left the test screen</li><li className="s-hand">✋ Pressed HELP</li>
+              <li className="s-offline">Offline: still safe, sends later</li><li className="s-done">Done</li><li className="s-alert">Alert: left the test screen</li><li className="s-hand">✋ Pressed HELP</li><li className="s-num"><em className="tpc">12</em> Computer number (on its green screen and sticker)</li>
             </ul>
             <p className="tnote">Click a student for Clear, Mark absent or Add 5 minutes.</p>
           </>)}
