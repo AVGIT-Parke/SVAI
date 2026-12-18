@@ -18,7 +18,7 @@ export default function StudentList() {
     const head = 'Student,Badge,School,Grade,Test date,Slot,Version,Taken,Score,Certificate';
     const csv = [head, ...rows.map(k => [k.name, k.badge, '"' + schoolName(k.school) + '"', k.grade, k.date, k.slot, k.version, k.taken, k.score ?? '', k.cert].join(','))].join('\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'SVAI students (sample).csv'; a.click();
-    setDl(`Downloaded ${rows.length} rows. Logged: William Parke, 14 Jan, 3:12 PM.`);
+    setDl(`Downloaded ${rows.length} rows. Logged: W. Parke Cole, 14 Jan, 3:12 PM.`);
   };
   return (
     <>

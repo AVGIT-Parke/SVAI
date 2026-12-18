@@ -25,7 +25,7 @@ export default function ThankYou() {
         </div>
         <div className="box">
           <h4>Email to {r.who}</h4>
-          <p style={{ fontSize: 13.5, lineHeight: 1.5, margin: '0 0 10px' }}>Dear {r.who},<br />Thank you for hosting the Silicon Valley AI test at {r.school.split(',')[0]}. {r.tested ? `${r.tested} students took part.` : ''} Results are checked and released within 24 hours of each session; you will see them on your Results page (PRIN-27), where you choose who receives a certificate.<br />With thanks, William Parke, Silicon Valley AI</p>
+          <p style={{ fontSize: 13.5, lineHeight: 1.5, margin: '0 0 10px' }}>Dear {r.who},<br />Thank you for hosting the Silicon Valley AI test at {r.school.split(',')[0]}. {r.tested ? `${r.tested} students took part.` : ''} Results are checked and released within 24 hours of each session; you will see them on your Results page (PRIN-27), where you choose who receives a certificate.<br />With thanks, W. Parke Cole, Silicon Valley AI</p>
           <button className="btn gold small" disabled={!r.tested || !!r.sent} onClick={() => setRows(rows.map((x, i) => i === pick ? { ...x, sent: '14 Jan' } : x))}>{r.sent ? 'Sent ' + r.sent : 'Send thank-you'}</button>
         </div>
       </div>

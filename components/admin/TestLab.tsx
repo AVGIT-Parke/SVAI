@@ -37,7 +37,7 @@ export function SystemCheck() {
       <div className="box">
         <ol className="checks">{CHECKS.map((c, i) => <li key={c} className={n > i ? 'ok' : n === i ? 'run' : ''}><span>{c}</span><b>{n > i ? RES[i] : n === i ? 'checking…' : '—'}</b></li>)}</ol>
       </div>
-      <p className="amsg" role="status">{n >= CHECKS.length ? 'All 7 checks passed. Saved to the log: 12 Dec, William Parke.' : 'Last check: 9 Dec, all green (Vikram, SVAI team).'}</p>
+      <p className="amsg" role="status">{n >= CHECKS.length ? 'All 7 checks passed. Saved to the log: 12 Dec, W. Parke Cole.' : 'Last check: 9 Dec, all green (Vikram, SVAI team).'}</p>
       <p style={{ margin: '4px 0 0', fontSize: 12.5, color: '#8d93b5' }}>The same check runs on every school computer when it checks in (PRIN-26), so SVAI can see each lab is ready.</p>
     </>
   );
