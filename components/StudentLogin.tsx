@@ -1,9 +1,12 @@
 'use client';
 /* STUD-30 as a SALES DEMO (sample data, nothing checked):
-   Step A log in (school code, teacher, badge number; no PIN: the teacher checks who is who), Step B locked test downloads then "waiting for your teacher", Step C test code unlocks the test.
+   Step A log in (school code, teacher, badge number; no PIN: the teacher checks who is who), Step B locked test downloads then "waiting for your teacher", Step C test code unlocks the test and opens STUD-31.
    No menu and no links out: the student must not leave this page. */
 import { useEffect, useRef, useState } from 'react';
 import Arrow from './Arrow';
+import { useRouter } from 'next/navigation';
+import { StudTop } from './student/StudFrame';
+import { clearRun } from '@/lib/studSample';
 
 type Step = 'A' | 'B' | 'C' | 'go';
 
@@ -12,6 +15,7 @@ export default function StudentLogin() {
   const [pct, setPct] = useState(0), [teacher, setTeacher] = useState(false);
   const [msg, setMsg] = useState(''), [help, setHelp] = useState(false), [online, setOnline] = useState(true);
   const code = useRef<HTMLInputElement>(null);
+  const router = useRouter();
 
   useEffect(() => { document.body.classList.add('stud'); return () => document.body.classList.remove('stud'); }, []);
   useEffect(() => {
@@ -34,15 +38,12 @@ export default function StudentLogin() {
   const begin = (e: React.FormEvent) => {
     e.preventDefault(); const v = (code.current?.value || '').trim();
     if (!/^[A-Za-z]{6}$/.test(v)) return setMsg('That code is not right. Check the board.');
-    setMsg(''); setStep('go');
+    setMsg(''); clearRun(); router.push('/student-test');
   };
 
   return (
     <>
-      <header className="stud-top">
-        <img src="/img/banner.webp" alt="Silicon Valley AI" />
-        <div className="where">Delhi Public School, Bengaluru East<small>Computer Lab 2 &middot; 10 January 2027, 9:30 AM</small></div>
-      </header>
+      <StudTop />
 
       <div className="stud-main">
         <div className="fcard scard">
@@ -77,14 +78,6 @@ export default function StudentLogin() {
               <p className="smsg" role="alert">{msg}</p>
               <button className="btn green" type="submit" style={{ marginTop: 8 }}>Begin test <Arrow /></button>
             </form>
-          )}
-
-          {step === 'go' && (
-            <div style={{ textAlign: 'center', padding: '20px 0' }}>
-              <h2>Your test is starting</h2>
-              <p className="sub">The question page (STUD-31) comes in the next build.</p>
-              <button className="btn line small" style={{ width: 'auto' }} onClick={() => { setStep('A'); setPct(0); setTeacher(false); }}>Start the demo again</button>
-            </div>
           )}
         </div>
       </div>
