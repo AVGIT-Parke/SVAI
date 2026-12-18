@@ -18,7 +18,7 @@ export default function StationsPage() {
   return (
     <div className="tplan comp stpage">
       <h2>Set up <em>computers</em></h2>
-      <p className="welcome">Do this well before test day. Each computer keeps its number for good, unless it fails or is replaced. Every class that tests in {STATION_LAB} uses the same numbers.</p>
+      <p className="welcome">Do this well before test day. Each computer keeps its number for good, unless it fails or is replaced. Every class that tests in {STATION_LAB} uses the same numbers. This is most easily accomplished as a two-person action: one person at the teacher computer, one at the student computer being added.</p>
       <div className="stgrid">
         <div className="box stleft">
           <h4>Lab setup code</h4>
