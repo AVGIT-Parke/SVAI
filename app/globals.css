@@ -1182,3 +1182,20 @@ body.stud-flag .glow{display:none}
 .flnum{text-align:center}
 .cready.flag .crlab{top:78px}
 body.stud-flag{background:linear-gradient(180deg,#ff9933 0%,#ffb260 10%,#ffe9cf 20%,#fff 28%,#fff 68%,#dcefd6 77%,#6fbf62 89%,#138808 100%)}
+/* 12-18 (William): student boxes were too dark. Slate blue-grey boxes (not white, not light blue) with a brighter rim, so they lift off the navy */
+body.stud .f input,body.stud .f select{background:#3a4468;box-shadow:inset 0 0 0 1px rgba(205,214,245,.5);color:#fff}
+body.stud .f input::placeholder{color:#b3bad6}
+body.stud .f input:focus,body.stud .f select:focus{background:#434e76;box-shadow:inset 0 0 0 2px var(--gold2),0 0 0 3px rgba(212,175,55,.2)}
+body.stud .f select option{background:#3a4468}
+body.stud .tan{background:#343e62;box-shadow:inset 0 0 0 1px rgba(205,214,245,.42)}
+body.stud .tan:hover{background:#3c476e;box-shadow:inset 0 0 0 1px var(--gold2)}
+body.stud .tan b{background:rgba(243,215,122,.2)}
+body.stud .tan.on{background:#2f56b8;box-shadow:inset 0 0 0 2px var(--gold2)}
+/* STUD-31 per-question clock (30 s each) */
+.sclockbox{text-align:right}.sclockbox .stotal{display:block;font-size:12px;color:var(--soft);margin-top:2px}
+.sclock{font-size:30px}
+.qbar{height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;margin:-4px 0 10px}
+.qbar b{display:block;height:100%;background:var(--grn);transition:width .2s linear}
+.qbar.saf b{background:var(--saf)}.qbar.red b{background:#ff6b5a}
+.sclockbox .sclock{font-size:28px}.sclockbox .sclock small{margin-bottom:1px}
+.stud-main:has(.tcard){gap:10px}.tcard .tq{margin-bottom:12px}.tcard .tans{gap:8px}.tcard .tfoot{margin-top:12px}

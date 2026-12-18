@@ -20,7 +20,7 @@ export default function TestFinished() {
   const [answered, setAnswered] = useState(STUD.total), [why, setWhy] = useState<keyof typeof WHY>('finish');
   useEffect(() => {
     const k = screenParam(); setMode(k); if (k === 'b') setSent(true);
-    const r = loadRun(); if (r) { setAnswered(r.answers.filter(a => a !== null).length); setWhy(r.stopped || 'finish'); }
+    const r = loadRun(); if (r) { setAnswered(r.answers.filter(a => a !== null && a >= 0).length); setWhy(r.stopped || 'finish'); }
   }, []);
   useEffect(() => { if (!online || mode === 'a' || mode === 'b') return; const t = setTimeout(() => setSent(true), 3200); return () => clearTimeout(t); }, [online, mode]);
 

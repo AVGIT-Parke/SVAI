@@ -1,6 +1,6 @@
 /* Student area (STUD-30..33) sample data for the draft and sales demo. Nothing here is real.
-   Test format is the working assumption from SVAI-6 (12-09, not final): 120 questions, about 30 seconds each,
-   60 minutes, no skipping, an answer is locked once the student moves on. */
+   Test format (William 12-18): 120 questions, each gets 30 seconds, then the test moves on by itself (60 minutes in all).
+   No going back: an answer is locked once the test moves on. */
 export const STUD = {
   school: 'Delhi Public School, Bengaluru East',
   lab: 'Computer Lab 2',
@@ -32,7 +32,9 @@ export const question = (n: number): Q => SAMPLE_Q[(n - 1) % SAMPLE_Q.length];
 
 /* Demo memory between the student pages (on test day this lives on the computer, so answers survive a dropped internet). */
 const K = 'svaiStudDemo';
-export type Run = { answers: (number | null)[]; endsAt: number; stopped?: 'finish' | 'time' | 'teacher' };
+/* answers: null = not reached yet, 0-3 = A-D, -1 = the 30 seconds ran out with no answer. qEndsAt = when the current question moves on. */
+export type Run = { answers: (number | null)[]; endsAt: number; qEndsAt?: number; stopped?: 'finish' | 'time' | 'teacher' };
+export const PER_Q = 30; // seconds per question (120 x 30 s = 60 min)
 export const loadRun = (): Run | null => { try { return JSON.parse(sessionStorage.getItem(K) || 'null'); } catch { return null; } };
 export const saveRun = (r: Run) => { try { sessionStorage.setItem(K, JSON.stringify(r)); } catch {} };
 export const clearRun = () => { try { sessionStorage.removeItem(K); } catch {} };
