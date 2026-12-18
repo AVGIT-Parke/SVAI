@@ -1,0 +1,66 @@
+'use client';
+/* TEACH-43 Session Report (7D, 12-17; was spec TEACH-42). Closes the session: who finished, absent, alerts, answers
+   still sending; teacher notes; SIGN OFF sends it to the principal and SVAI. No scores shown. Sample data. */
+import Link from 'next/link';
+import { useEffect, useState } from 'react';
+import Arrow from '@/components/Arrow';
+
+type Row = { n: string; fin: string; note: string; wait?: boolean };
+const ROWS: Row[] = [
+  { n: 'Priya S.', fin: '10:30', note: 'Alert 9:42, left the test screen. Cleared: Helped, all fine' },
+  { n: 'Arjun N.', fin: '10:30', note: 'Came late (9:34), had 56 minutes' },
+  { n: 'Pari B.', fin: '10:30', note: 'Offline 9:50 to 10:01, answers kept safe' },
+  { n: 'Kavya L.', fin: '10:30', note: 'Pressed HELP before the start. Cleared: Student asked a question' },
+  { n: 'Avni S.', fin: '10:35', note: 'Pressed HELP 9:56. Cleared: Computer problem, fixed. +5 minutes', wait: true },
+  { n: 'Saanvi R.', fin: '', note: 'Absent' },
+  ...['Aarav S.', 'Rohan M.', 'Ananya K.', 'Vihaan R.', 'Diya P.', 'Isha G.', 'Kabir J.', 'Meera T.', 'Aditya V.', 'Sanya B.', 'Reyansh D.', 'Ishaan C.', 'Myra A.', 'Siya L.',
+    'Vivaan H.', 'Anika S.', 'Krish P.', 'Riya M.', 'Dhruv K.', 'Atharv N.', 'Navya G.', 'Shaurya J.', 'Aadhya T.', 'Ayaan V.', 'Arnav D.', 'Yash C.', 'Tara A.',
+    'Rudra H.', 'Laksh P.', 'Zara M.', 'Om K.', 'Nisha R.', 'Parth N.', 'Gauri G.'].map((n, i) => ({ n, fin: '10:' + String(12 + (i * 7) % 18), note: '' })),
+];
+
+export default function SessionReport() {
+  const [waiting, setWaiting] = useState(1), [notes, setNotes] = useState(''), [signed, setSigned] = useState(''), [more, setMore] = useState('');
+  useEffect(() => { const t = setTimeout(() => setWaiting(0), 6000); return () => clearTimeout(t); }, []);
+  const finished = ROWS.filter(r => r.fin).length, absent = ROWS.length - finished;
+
+  return (
+    <div className="trep">
+      <h2>Session <em>report</em></h2>
+      <p className="tmeta"><b>Thursday 14 January 2027</b> &middot; 9:30 to 10:30 &middot; Computer Lab 1 &middot; Class 9 &middot; AI, CBSE 417 &middot; Teacher: Mr. Ravi Kumar</p>
+      <div className="tsum">
+        <div><b>{finished}</b><small>Finished</small></div>
+        <div><b>{absent}</b><small>Absent</small></div>
+        <div className={waiting ? 'warn' : 'ok'}><b>{waiting ? waiting : '✓'}</b><small>{waiting ? 'Answers still sending' : 'All answers sent'}</small></div>
+        <div><b>1</b><small>Alert</small></div>
+        <div><b>2</b><small>Help hands</small></div>
+      </div>
+      {waiting > 0 && <p className="twait">1 computer has not sent its answers yet (Avni S.). Leave it switched on: it keeps sending for up to 24 hours. You can still sign off.</p>}
+      <div className="cols2 trepcols">
+        <div className="box">
+          <h4>Students ({ROWS.length})</h4>
+          <div className="scroll trepl">
+            <table className="tbl">
+              <thead><tr><th>Student</th><th>Finished</th><th>Answers</th><th>What happened</th></tr></thead>
+              <tbody>{ROWS.map(r => (
+                <tr key={r.n}><td>{r.n}</td><td>{r.fin || '—'}</td><td>{!r.fin ? '—' : r.wait && waiting ? <span className="st wait">Sending</span> : <span className="st ok">Sent ✓</span>}</td><td className="tn">{r.note}</td></tr>
+              ))}</tbody>
+            </table>
+          </div>
+        </div>
+        <div className="box tsign">
+          <h4>Anything SVAI should know?</h4>
+          {!signed ? (<>
+            <textarea value={notes} onChange={e => setNotes(e.target.value)} placeholder="Power cut, noise, a computer that was slow... (optional)" />
+            <p className="tnote">Signing off sends this report to your principal and SVAI. After that it can’t be changed; you can only add a dated note.</p>
+            <div className="trow"><button className="btn gold" onClick={() => setSigned('14 Jan, 10:41')}>Sign off <Arrow /></button><button className="btn line mini" onClick={() => print()}>Print</button></div>
+          </>) : (<>
+            <p className="tdone2">Report sent. Thank you. <small>Signed off {signed}</small></p>
+            {notes && <p className="tnote">Your note: “{notes}”</p>}
+            <input value={more} onChange={e => setMore(e.target.value)} placeholder="Add a dated note (optional)" />
+            <div className="trow"><Link className="btn gold" href="/teacher">Back to my dashboard <Arrow /></Link><button className="btn line mini" onClick={() => print()}>Print</button></div>
+          </>)}
+        </div>
+      </div>
+    </div>
+  );
+}

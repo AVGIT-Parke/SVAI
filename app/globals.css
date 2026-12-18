@@ -934,3 +934,69 @@ body.splashing .crumbs{display:none}
 .later.box .laterhead b{font:600 13px var(--mf),serif;letter-spacing:.04em;white-space:nowrap}
 .later.box p{margin:0;font-size:13px;line-height:1.4}
 .t40spark{display:block;width:100%;height:34px;color:#b9bfd6;margin:0 0 4px}
+/* ---- Teacher area v1 (7D, 12-17): TEACH-40 log in, TEACH-42 Test Room, TEACH-43 Session Report ---- */
+.tlogin{max-width:560px!important}
+.tlogin .tfirst{display:flex;flex-direction:column;align-items:center;gap:10px}
+.tlogin .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}.tlogin .tgrid .f{margin-bottom:8px}
+.tlogin .tcode{letter-spacing:.3em;text-transform:uppercase;font-weight:600}
+.tlogin .trule{font-size:12.5px;color:var(--soft);margin:0 0 8px}
+.tlogin .tagree{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--soft)}.tlogin .tagree a{color:var(--gold2)}
+.tlogin .lrow{font-size:13px;color:var(--soft)}
+#teach-42,#teach-43{padding-top:54px;padding-bottom:8px}
+#teach-42 .in,#teach-43 .in{max-width:none}
+.troom h2,.trep h2{font-size:34px;margin:0}
+.tmeta{color:var(--soft);font-size:14px;margin:2px 0 0}.tmeta b{color:var(--ivory);font-weight:600}
+.thead{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:18px;align-items:center;margin-bottom:8px}
+.tcodebox,.tclock{background:linear-gradient(180deg,rgba(20,30,78,.8),rgba(10,18,56,.8));border-radius:10px;padding:6px 18px 8px;box-shadow:inset 0 0 0 1.5px var(--gold);text-align:center}
+.tcodebox small,.tclock small{display:block;font-size:11px;letter-spacing:.06em;color:var(--gold2);text-transform:uppercase}
+.tcodebox b{font:700 40px/1.05 ui-monospace,Consolas,monospace;letter-spacing:.22em;color:#fff}
+.tclock{box-shadow:inset 0 0 0 1px rgba(160,172,220,.35);min-width:120px}.tclock b{font:400 38px/1.05 Georgia,serif;color:#fff}.tclock b.low{color:#ffb070}
+.tbtns .btn{min-width:150px;justify-content:center}
+.btn.red{color:#ff9d8a;box-shadow:inset 0 0 0 1.5px #e0583f}
+.task{display:flex;gap:14px;align-items:center;background:rgba(212,175,55,.12);border:1px solid var(--gold);border-radius:8px;padding:8px 14px;margin-bottom:8px;font-size:14.5px}
+.task .plain{font-size:14px}
+.tbar{background:#b8321f;color:#fff;padding:8px 16px;border-radius:6px;font-size:15px;display:flex;gap:10px;align-items:center;margin:0 0 8px;animation:tbar .35s ease both}
+.tbar button{margin-left:auto}
+@keyframes tbar{from{transform:translateY(-12px);opacity:0}to{transform:none;opacity:1}}
+.tcount{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:13.5px;color:var(--soft);margin:0 0 8px}.tcount b{color:var(--ivory)}
+.tcount .k:before,.tkey li:before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.tcheck{margin-left:auto;color:var(--gold2)}
+.troom .s-ready{--c:#4f8fe8}.troom .s-testing{--c:#2fae55}.troom .s-offline{--c:#e6c13a}.troom .s-done{--c:#f1f1f4}.troom .s-away{--c:#5b6080}.troom .s-absent{--c:#2b2f48}.troom .s-alert{--c:#e0583f}
+.tgridw{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:14px}
+.ttiles{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px}
+.ttile{position:relative;text-align:left;height:54px;padding:5px 8px;border:0;border-radius:6px;cursor:pointer;background:rgba(10,18,56,.7);box-shadow:inset 0 0 0 1px rgba(160,172,220,.25),inset 4px 0 0 var(--c);color:var(--ivory);transition:background .3s,box-shadow .3s}
+.ttile b{display:block;font:600 13.5px system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttile small{display:block;font-size:11px;color:var(--soft);white-space:nowrap}
+.ttile.s-ready{background:rgba(79,143,232,.18)}.ttile.s-testing{background:rgba(47,174,85,.2)}.ttile.s-offline{background:rgba(230,193,58,.2)}
+.ttile.s-done{background:rgba(241,241,244,.92);color:#0a1033}.ttile.s-done small{color:#3a4064}
+.ttile.s-away,.ttile.s-absent{opacity:.55}.ttile.s-absent b{text-decoration:line-through}
+.ttile.s-alert{background:#b8321f;animation:tpulse 1.2s ease-in-out infinite}.ttile.s-alert small{color:#fff;font-weight:700}
+@keyframes tpulse{50%{box-shadow:0 0 0 3px rgba(224,88,63,.45),inset 4px 0 0 var(--c)}}
+.ttile.sel{outline:2px solid var(--gold2);outline-offset:1px}
+.ttile .hand{position:absolute;right:5px;top:4px;font-style:normal;font-size:16px}
+.tside{background:rgba(10,18,56,.6);border-radius:8px;box-shadow:inset 0 0 0 1px rgba(212,175,55,.25);padding:10px 14px;font-size:13px}
+.tside h4{font:600 14px var(--mf),serif;color:var(--gold2);margin:0 0 6px;display:flex;justify-content:space-between}
+.tside .x{background:none;border:0;color:var(--gold2);font-size:18px;cursor:pointer;line-height:1}
+.tside .tst{margin:0 0 8px;color:var(--ivory)}
+.tside .f{display:block;margin-bottom:8px}.tside select{width:100%;height:32px;border-radius:5px;border:0;background:rgba(4,9,32,.75);color:var(--ivory);box-shadow:inset 0 0 0 1px rgba(160,172,220,.28);padding:0 8px}
+.tside .btn{display:flex;width:100%;justify-content:center;margin-bottom:6px}
+.tkey{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:4px;color:var(--soft)}.tkey li.s-hand:before{display:none}
+.tnote{font-size:12px;color:var(--soft);margin:6px 0 0}
+.tbase{display:flex;gap:16px;align-items:center;font-size:13px;color:var(--soft);margin:8px 0 0}.tbase b{color:var(--gold2)}
+.tnet:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:#2fae55}.tnet.down:before{background:#e0583f}.tnet.down{color:#ffb4a0}
+.tdemo{margin-left:auto;font-size:11.5px;opacity:.7}
+.tsum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:10px 0 8px}
+.tsum div{background:rgba(10,18,56,.6);border-radius:8px;box-shadow:inset 0 0 0 1px rgba(212,175,55,.25);padding:6px 14px}
+.tsum b{display:block;font:400 30px/1.1 Georgia,serif}.tsum small{color:var(--soft);font-size:13px}
+.tsum .warn b{color:#e6c13a}.tsum .ok b{color:#45c466}
+.twait{font-size:13.5px;color:#e6c13a;margin:0 0 8px}
+.trepcols{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+.trepl{max-height:300px}.trep .tbl th{text-align:left;font-size:12px;position:sticky;top:0;background:#0d1742}.trep .tbl td{font-size:13px;padding:4px 8px 4px 0}.trep .tbl td.tn{color:var(--soft);font-size:12.5px}
+.st.ok{color:#45c466}.st.wait{color:#e6c13a}
+.tsign textarea,.tsign input{width:100%;box-sizing:border-box;border-radius:5px;border:0;background:rgba(4,9,32,.75);box-shadow:inset 0 0 0 1px rgba(160,172,220,.28);color:var(--ivory);padding:8px 10px;font:14px system-ui,sans-serif}
+.tsign textarea{height:120px;resize:none}.tsign input{height:34px;margin:8px 0}
+.tsign .trow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.tdone2{font:400 22px Georgia,serif;color:#45c466;margin:4px 0 6px}.tdone2 small{display:block;font:13px system-ui,sans-serif;color:var(--soft)}
+@media print{.tbar,.tdemo,.tsign .trow,.tsign textarea{display:none!important}.trepl{max-height:none!important;overflow:visible!important}.ttile{color:#111!important;background:#fff!important;border:1px solid #999}}
+#teach-40 .clogos{margin-bottom:6px}#teach-40 .cbadge{width:13vh}#teach-40 .cbanner{width:40vh}#teach-40 h2{margin-bottom:10px}
+#teach-40 .fcard.login{padding:16px 26px}#teach-40 .fcard.small .f{margin-bottom:8px}#teach-40 .tlogin .lstudent{margin-top:10px;padding-top:10px}

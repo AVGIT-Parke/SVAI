@@ -3,17 +3,17 @@ import Panel from '@/components/Panel';
 import Arrow from '@/components/Arrow';
 import ComingLater from '@/components/ComingLater';
 
-/* TEACH-40 Teacher Dashboard (sample: test day, first room ready to open, the afternoon room not yet) */
+/* TEACH-41 Teacher Dashboard (was TEACH-40 until 12-17) (sample: test day, first room ready to open, the afternoon room not yet) */
 export default function TeacherDashboard() {
   return (
-    <Panel id="teach-40" inner="area">
+    <Panel id="teach-41" inner="area">
       <h2>Today&rsquo;s <em>tests</em></h2>
       <p className="welcome">Thursday 14 January 2027. Open the room up to 30 minutes before the start time.</p>
       <div className="sessions">
         <div className="scard2">
           <div className="time">9:30 to 10:30</div>
           <p className="meta"><b>Computer Lab 1</b> &middot; 40 students &middot; Class 9 &middot; AI, CBSE 417</p>
-          <Link className="btn green" href="/teacher">Open room <Arrow /></Link>
+          <Link className="btn green" href="/teacher/room">Open room <Arrow /></Link>
         </div>
         <div className="scard2">
           <div className="time">2:00 to 3:00</div>
