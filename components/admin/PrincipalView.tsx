@@ -27,7 +27,7 @@ export default function PrincipalView() {
   return (
     <>
       <div className="ahead" style={{ marginBottom: 8 }}>
-        <div><h2>{C ? <>Principal Screen <em>View</em></> : <>Principal <em>view</em></>}</h2><p className="welcome">See what the school sees, page by page, to help on the phone. View only.</p></div>
+        <div><h2>{C ? <>Principal Screen <em>View</em></> : <>Principal <em>view</em></>}</h2><p className="welcome">View-only screens, for seeing the school's issues and helping them correct them.</p></div>
         {C && <span className="pvwho" role="group" aria-label="Whose screens"><button className={'invchip' + (who === 'p' ? ' on' : '')} onClick={() => pick('p')}>Principal</button><button className={'invchip' + (who === 'a' ? ' on' : '')} onClick={() => pick('a')}>School administrator</button></span>}
         <select className="pvsel" value={school} onChange={e => setSchool(e.target.value)} aria-label="School">{SCHOOLS.map(x => <option key={x.id} value={x.id} data-p={x.principal}>{x.name.split(',')[0]}</option>)}</select>
       </div>

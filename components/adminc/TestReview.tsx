@@ -1,5 +1,5 @@
 'use client';
-/* SVAI-13c (Version C) Test Review: how each question did across all students.
+/* SVAI-13c (Version C) Test Q Review: how each question did across all students.
    Parke 12-15: the user sets "too hard" and "too easy" (starting at below 30% and above 70%), because nobody knows yet where the
    numbers will fall; nothing is fixed into the system. Shows every question in a scrolling list. Sample data. */
 import { useMemo, useState } from 'react';
@@ -36,7 +36,7 @@ export default function TestReview() {
   return (
     <>
       <div className="ahead">
-        <div><h2>Test <em>Review</em><span className="dayflag">Sample day: 14 Jan</span></h2>
+        <div><h2>Test Q <em>Review</em><span className="dayflag">Sample day: 14 Jan</span></h2>
           <p className="welcome">How each question did across all students. You decide what counts as too hard and too easy; change the numbers as the results come in. Send the list to the Question Workshop to fix questions for next season.</p></div>
         <button className="btn line mini" style={{ whiteSpace: 'nowrap', flexShrink: 0, width: 'auto' }} onClick={() => setMsg('Downloaded as Excel for the Question Workshop: every question with its % right and band. (Sample: no file in the draft.)')}>Download for the workshop</button>
       </div>

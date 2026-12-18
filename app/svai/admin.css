@@ -297,3 +297,8 @@ body:has(.cmain) .note.anote.anote{right:446px!important}
 .pvwho{display:flex;gap:6px;align-items:center;margin-right:10px}.ahead:has(.pvwho){align-items:center}
 .pvwho .invchip{white-space:nowrap}
 .cmain #svai-13 .ahead{margin-bottom:2px!important}.cmain #svai-13 .ahead .welcome{margin-bottom:0}
+/* 12-17: sidebar group headings read as heads of the menu; 13d day picker */
+.cside nav .cgroup{font:700 15px var(--mf),serif!important;padding:14px 22px 4px 12px!important;color:var(--gold2)!important;letter-spacing:.12em!important}
+.daypick{display:inline-flex;align-items:center;gap:6px;margin-left:8px;font-size:12.5px;color:var(--soft)}
+.daypick input{background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.45);border-radius:3px;color:#e8e9f3;font:inherit;padding:3px 6px;color-scheme:dark}
+.daypick input{min-width:140px}

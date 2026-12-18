@@ -23,7 +23,7 @@ export const SECTIONS: BSection[] = [
   { key: 'maintenance', href: '/svai-c/maintenance', label: 'Testing and Oversight dashboard', code: 'SVAI-13', items: [
     { href: '/svai-c/maintenance/load-tests', label: 'Test Loading', code: 'SVAI-13a', group: 'Test Data', blurb: 'Load the 20 finished test versions' },
     { href: '/svai-c/maintenance/who-got-test', label: 'Test Assignment', code: 'SVAI-13b', group: 'Test Data', blurb: 'Which version each student got' },
-    { href: '/svai-c/maintenance/question-scores', label: 'Test Review', code: 'SVAI-13c', group: 'Test Data', blurb: 'How each question did: too hard, too easy' },
+    { href: '/svai-c/maintenance/question-scores', label: 'Test Q Review', code: 'SVAI-13c', group: 'Test Data', blurb: 'How each question did: too hard, too easy' },
     { href: '/svai-c/maintenance/live-monitor', label: 'Test Live Monitor', code: 'SVAI-13d', group: 'Site Review', blurb: 'Each session’s end-of-test report' },
     { href: '/svai-c/maintenance/principal-view', label: 'Principal Screen View', code: 'SVAI-13e', group: 'Site Review', blurb: 'Every principal screen for one school, view only' },
   ] },

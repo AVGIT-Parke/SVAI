@@ -20,6 +20,7 @@ export default function LoadTests() {
   const [busy, setBusy] = useState(false);
   const [tried, setTried] = useState(false);
   const [locked, setLocked] = useState(false);
+  const [ask, setAsk] = useState(false);
   const [msg, setMsg] = useState<{ t: string; warn?: boolean }>({ t: '' });
   const cell = Array.isArray(open) ? open : null;
   const x = cell ? g[cell[0]][cell[1]] : null;
@@ -33,6 +34,11 @@ export default function LoadTests() {
       setMsg({ t: `Class ${GRADES[r].g} Version ${v + 1}: ${QN} questions loaded.` }); setOpen(null);
     }, 1200);
   };
+  const unload = () => {
+    if (!cell) return; const [r, v] = cell;
+    setG(old => old.map((row, i) => i !== r ? row : row.map((y, k) => k !== v ? y : null)));
+    setMsg({ t: `Class ${GRADES[r].g} Version ${v + 1} unloaded. No student gets this version until a file is loaded again.` }); setAsk(false); setOpen(null);
+  };
   const lock = () => {
     if (g.some(r => r.some(y => !y))) { setMsg({ t: 'All 20 versions must be loaded before the season can be locked.', warn: true }); return; }
     setLocked(true); setMsg({ t: 'All 20 versions locked for the season.' });
@@ -41,7 +47,7 @@ export default function LoadTests() {
   return (
     <>
       <div className="ahead">
-        <div><h2>Test <em>Loading</em></h2><p className="welcome">Each class has its own test and each test has 5 versions: 20 in all. Tests arrive finished and reviewed, in the SVAI Test File Format. A file that breaks the format is not loaded. Click a version to load it.</p></div>
+        <div><h2>Test <em>Loading</em></h2><p className="welcome">Each class has its own test and each test has 5 versions: 20 in all. Tests arrive finished and reviewed, in the SVAI Test File Format. A file that breaks the format is not loaded. Click a version to load or unload it. Lock all versions only at the very end, when every test is final.</p></div>
         <div style={{ display: 'flex', gap: 8, flexShrink: 0 }}>
           <button className="btn line mini" style={{ whiteSpace: 'nowrap', width: 'auto' }} onClick={() => setOpen('format')}>File format</button>
           <button className="btn gold mini" style={{ whiteSpace: 'nowrap', width: 'auto', paddingLeft: 14, paddingRight: 14 }} onClick={lock} disabled={locked}>{locked ? 'Locked for the season' : 'Lock all versions'}</button>
@@ -50,7 +56,7 @@ export default function LoadTests() {
       <table className="tbl sm ctr">
         <thead><tr><th style={{ textAlign: 'left' }}>Test</th>{[1, 2, 3, 4, 5].map(v => <th key={v}>Version {v}</th>)}</tr></thead>
         <tbody>{GRADES.map((G, r) => <tr key={G.g}><td style={{ textAlign: 'left', whiteSpace: 'nowrap' }}><b>Class {G.g}</b> <span style={{ color: 'var(--soft)' }}>{G.c}</span></td>
-          {g[r].map((y, v) => { const s = locked ? 'Locked' : y ? 'Loaded' : 'Not loaded'; return <td key={v}><button className={'vcell ' + (y ? 'ok' : '') + (cell && cell[0] === r && cell[1] === v ? ' on' : '')} onClick={() => setOpen([r, v])}>{s}{y && <small>{y.when}</small>}</button></td>; })}</tr>)}</tbody>
+          {g[r].map((y, v) => { const s = locked ? 'Locked' : y ? 'Loaded' : 'Not loaded'; return <td key={v}><button className={'vcell ' + (y ? 'ok' : '') + (cell && cell[0] === r && cell[1] === v ? ' on' : '')} onClick={() => { setAsk(false); setOpen([r, v]); }}>{s}{y && <small>{y.when}</small>}</button></td>; })}</tr>)}</tbody>
       </table>
       <p className="amsg" style={msg.warn ? { color: '#ffb98a' } : undefined}>{msg.t || `${done} of 20 versions loaded.`}</p>
       <SidePanel open={!!open} wide={open === 'format'}>
@@ -68,7 +74,10 @@ export default function LoadTests() {
           <p>{GRADES[cell[0]].c} &middot; {QN} questions</p>
           {x ? <p>Loaded {x.when} from <b>{x.file}</b>. Loading a new file replaces it.</p> : <p>Not loaded yet. Pick the file <b>SVAI Test Class {GRADES[cell[0]].g} Version {cell[1] + 1}.xlsx</b>.</p>}
           {msg.warn && <p style={{ color: '#ffb98a' }}>{msg.t}</p>}
-          {!locked && <div className="acts"><button className="btn gold mini" disabled={busy} onClick={upload}>{busy ? 'Checking…' : x ? 'Load a new file' : 'Load file'}</button><button className="btn line mini" onClick={() => setOpen(null)}>Close</button></div>}
+          {!locked && ask && <p style={{ color: '#ffb98a' }}>Unload this version? Students can't get it until a file is loaded again.</p>}
+          {!locked && ask && <div className="acts"><button className="btn gold mini" onClick={unload}>Yes, unload it</button><button className="btn line mini" onClick={() => setAsk(false)}>Keep it</button></div>}
+          {locked && <p>The season is locked, so this version can't be changed or unloaded.</p>}
+          {!locked && !ask && <div className="acts"><button className="btn gold mini" disabled={busy} onClick={upload}>{busy ? 'Checking…' : x ? 'Load a new file' : 'Load file'}</button>{x && <button className="btn line mini" onClick={() => setAsk(true)}>Unload</button>}<button className="btn line mini" onClick={() => setOpen(null)}>Close</button></div>}
         </>}
       </SidePanel>
     </>
