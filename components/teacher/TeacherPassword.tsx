@@ -38,8 +38,8 @@ export default function TeacherPassword() {
         <p className="trule">8 characters or more, with 1 capital letter and 1 symbol. Your email is your user name.</p>
         <label className="tagree"><input type="checkbox" checked={agree} onChange={e => setAgree(e.target.checked)} /> I agree to the <Link href="/privacy">Privacy and Terms</Link>.</label>
         <p className="fmsg" role="alert">{msg}</p>
-        <button className="btn gold wide" type="submit">Generate my password <Arrow /></button>
-        <p className="lrow"><Link href="/teacher/login" className="plain">Back to log in</Link> &middot; Code not working? Ask your principal to press Resend.</p>
+        <button className="btn gold wide" type="submit">Save Password <Arrow /></button>
+        <p className="lrow"><Link href="/teacher/login" className="plain">Back to Login</Link> &middot; Code not working? Ask your principal to press Resend.</p>
       </form>
     </div>
   );
