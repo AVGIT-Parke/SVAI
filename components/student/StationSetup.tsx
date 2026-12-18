@@ -32,7 +32,7 @@ export default function StationSetup() {
         <p className="stfor">For the teacher &middot; {STUD.school} &middot; {STATION_LAB}</p>
         {step === 'code' ? (<>
           <h2>Set up this <em>computer</em></h2>
-          <p className="stline">Type today&rsquo;s setup code. You&rsquo;ll find it on your <b>Set up computers</b> page, on your own computer.</p>
+          <p className="stline">Type the lab setup code. You&rsquo;ll find it on your <b>Set up computers</b> page, on your own computer.</p>
           <label className="stcode"><span>Setup code</span>
             <input value={code} maxLength={6} autoFocus onChange={e => { setCode(e.target.value.toUpperCase()); setErr(''); }} onKeyDown={e => e.key === 'Enter' && tryCode()} placeholder="6 letters and numbers" />
           </label>
@@ -41,9 +41,9 @@ export default function StationSetup() {
             <Link className="plain" href="/student-computer?s=c">Back</Link>
             <button className="btn gold" onClick={tryCode} disabled={code.length < 6}>Next <Arrow /></button>
           </div>
-          <p className="sthint">Draft: today&rsquo;s sample code is <b>{SETUP_CODE}</b>. The code works today only, for this lab.</p>
+          <p className="sthint">Draft: the sample code is <b>{SETUP_CODE}</b>. It works until every computer in this lab has its number.</p>
         </>) : (<>
-          <h2>Which number is this <em>computer</em>?</h2>
+          <h2>This computer is <em>number&hellip;</em></h2>
           <p className="stline">Tap the number on this computer&rsquo;s sticker. Grey numbers are already taken by other computers.</p>
           <div className="stnums">
             {Array.from({ length: st.count }, (_, i) => i + 1).map(n => {

@@ -1206,3 +1206,6 @@ body.stud .tan.on{background:#2f56b8;box-shadow:inset 0 0 0 2px var(--gold2)}
 @media print{.pgjump select{display:none}}
 /* Message SVAI sits under the test-day steps (William 12-18) */
 .tsteps.sidebox .navafter{margin:10px 0 0 -12px;padding:8px 0 0 12px;border-top:1px solid rgba(212,175,55,.35);width:calc(100% + 24px)}
+/* T45a: numbered but switched off = gold outline; on now = green (William 12-18) */
+.comp .seat.num{background:rgba(212,175,55,.10);color:#f3d77a;box-shadow:inset 0 0 0 1.5px #d4af37}
+.stpage .stsel .btn[disabled]{opacity:.4;cursor:not-allowed}
