@@ -42,9 +42,12 @@ export default function ComputerReady() {
     <div className="cready flag">
       <Draft tag="STUD-33a" />
       <p className="crlab">{STUD.school} &middot; {STUD.lab}</p>
-      <div className="flagmid">
+      {/* William 12-18 (7E): veena, number and banner share ONE centre line (the number's); veena no taller than the number;
+          a faint band (9%) behind all three, as tall as the number, from the veena's left edge to the banner's right edge. */}
+      <p className="crword">Computer</p>
+      <div className="flagmid band">
         <img className="flbadge" src="/img/badge.webp" alt="Silicon Valley AI veena logo" />
-        <div className="flnum"><p className="crword">Computer</p><p className="crnum">{num}</p></div>
+        <p className="crnum">{num}</p>
         <img className="flbanner" src="/img/banner.webp" alt="Silicon Valley AI" />
       </div>
       <p className="crstate">Ready for the test</p>
