@@ -15,6 +15,7 @@ export default function TeacherLogin() {
   const [email, setEmail] = useState(''), [pw, setPw] = useState(''), [pw2, setPw2] = useState(''), [code, setCode] = useState('');
   const [show, setShow] = useState(false), [agree, setAgree] = useState(false), [msg, setMsg] = useState(''), [shake, setShake] = useState(0);
   useEffect(() => { dispatchEvent(new CustomEvent('teachsub', { detail: s })); }, [s]);
+  useEffect(() => () => { dispatchEvent(new CustomEvent('teachsub', { detail: '' })); }, []);
   const wrong = (m: string) => { setMsg(m); setShake(x => x + 1); };
   const go = (n: S) => { setS(n); setMsg(''); setPw(''); setPw2(''); };
   const emailOk = /^\S+@\S+\.\S+$/.test(email.trim());
