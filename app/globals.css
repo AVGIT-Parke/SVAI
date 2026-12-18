@@ -1051,3 +1051,72 @@ body.splashing .crumbs{display:none}
 .tbar .tbarfix button{margin-left:0}
 .tbar{font-size:14px;padding:6px 12px}.tbar select{width:165px}.tbar input{width:170px}.tbar .mini2{white-space:nowrap}
 .tbar ~ .tsteps .tsnote{display:none}
+/* STUD-30 (12-17): teacher drop-down same height as the big inputs; "Not you?" line */
+.scard .f select{height:48px;font-size:17px}
+.scard .notyou{margin:-4px 0 12px 36px;font-size:13px;color:var(--soft)}
+/* ===== STUD-31/32/33 (7E, 12-17). Student test pages: no menu, no links out ===== */
+.stud-top .smid{position:absolute;left:50%;transform:translateX(-50%);font-family:Georgia,serif;font-size:18px;color:var(--ivory)}
+.sclock{font:600 34px/1 Georgia,serif;color:var(--ivory);text-align:right;font-variant-numeric:tabular-nums;transition:color .4s}
+.sclock small{display:block;font:500 11px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-bottom:3px}
+.sclock.saf{color:var(--saf)}.sclock.red{color:#ff6b5a}
+.stud-main:has(.tcard){align-content:center;gap:14px}
+.tcard{width:min(780px,92vw);background:linear-gradient(180deg,rgba(20,30,78,.8),rgba(10,18,56,.8));border-radius:10px;padding:18px 26px 16px;box-shadow:inset 0 0 0 1px rgba(212,175,55,.38),0 24px 50px -18px rgba(0,0,0,.7);animation:tslide .2s ease-out both}
+@keyframes tslide{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.tqhead{display:flex;justify-content:space-between;font-size:14px;color:var(--gold2);letter-spacing:.03em;margin-bottom:6px}
+.tqhead .tpace{color:var(--soft)}
+.tq{font-size:23px;line-height:1.35;margin:0 0 14px;min-height:62px}
+.tans{display:grid;gap:9px}
+.tan{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:rgba(4,9,32,.6);border:0;box-shadow:inset 0 0 0 1px rgba(160,172,220,.28);border-radius:7px;padding:10px 14px;color:var(--ivory);font:17px/1.3 system-ui,sans-serif;cursor:pointer;transition:background .1s,box-shadow .1s}
+.tan:hover{box-shadow:inset 0 0 0 1px var(--gold2)}
+.tan b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(212,175,55,.16);color:var(--gold2);font-size:15px}
+.tan span{flex:1}
+.tan svg{width:22px;height:22px;flex:none;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.tan.on{background:#1d3a8a;box-shadow:inset 0 0 0 2px var(--gold2)}
+.tan.on b{background:#fff;color:#0d1742}
+.tfoot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px;font-size:14px;color:var(--soft)}
+.tfoot .btn{width:auto}
+.btn:disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.6)}
+.tprog{position:relative;width:min(780px,92vw);height:20px;border-radius:10px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(212,175,55,.3);overflow:hidden}
+.tprog b{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--saf),var(--gold2),var(--grn));opacity:.55;transition:width .3s}
+.tprog span{position:relative;display:block;text-align:center;font-size:12.5px;line-height:20px;color:var(--ivory)}
+.tnote{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:7;background:#3a2a06;color:var(--gold2);border:1px solid var(--gold);border-radius:6px;padding:8px 18px;font-size:16px;animation:fadein .3s both}
+.taway{position:fixed;inset:0;z-index:20;background:#060b24;display:grid;place-items:center;text-align:center}
+.taway h2{font-size:34px;margin:0 0 10px}.taway p{color:var(--soft);margin:0 0 22px}
+.sbl{display:inline-flex;align-items:center;gap:22px}.tsaved{font-size:12.5px;color:#8f94b3}
+.demo button{background:none;border:1px solid rgba(255,255,255,.3);color:#e6e8f3;border-radius:3px;font-size:12px;padding:1px 8px;margin-left:8px;cursor:pointer}
+.fincard{width:min(560px,92vw);text-align:left}
+.fincard h2{font-size:30px;margin:0 0 16px}
+.finwhy{margin:0 0 6px;color:var(--saf);font-size:15px}
+.finstat{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:8px;margin-bottom:14px}
+.finstat.wait{background:rgba(230,193,58,.1);box-shadow:inset 0 0 0 1px rgba(230,193,58,.5)}
+.finstat.ok{background:rgba(47,174,79,.13);box-shadow:inset 0 0 0 1px rgba(47,174,79,.6)}
+.finstat i{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--grn);animation:fadein .5s both}
+.finstat i svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.finstat i.ring{background:none;border:4px solid rgba(230,193,58,.25);border-top-color:#e6c13a;animation:spin 1.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.finstat b{display:block;font-size:18px}.finstat span{display:block;font-size:14px;color:var(--soft)}
+.finline{margin:0 0 4px;font-size:15px;color:var(--soft)}
+.finclose{width:100%;justify-content:center;margin-top:14px}
+.fincard .later{margin-top:16px}
+body.stud-green{background:#0c7a32}
+body.stud-green canvas{display:none}
+.cready{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;transition:background .4s}
+.cready.ok{background:radial-gradient(90% 80% at 50% 45%,#1fa64e,#0c7a32)}
+.cready.bad{background:radial-gradient(90% 80% at 50% 45%,#b8392b,#7a1c14)}
+.crlogo{position:absolute;top:18px;left:28px;height:40px}
+.crlab{margin:0;font-size:18px;opacity:.9}
+.crword{margin:4px 0 0;font:600 40px Georgia,serif;letter-spacing:.06em}
+.crnum{margin:-10px 0 0;font:700 230px/1 Georgia,serif;text-shadow:0 6px 30px rgba(0,0,0,.25)}
+.crstate{margin:6px 0 0;font-size:26px}.crstate small{display:block;font-size:17px;opacity:.85}
+.crgo{margin-top:22px;background:rgba(255,255,255,.95);color:#0c5a26;font-weight:700}
+.cready .demo{bottom:14px}
+@media print{.cready{position:static;background:#fff!important;color:#0c7a32!important}.taway,.demo{display:none}}
+/* student review strip (draft only): page tag + list of every student screen, top centre */
+.stud-top .sleft{display:flex;align-items:center;gap:18px}
+.stud-top .sleft .smid{position:static;transform:none;font-size:17px}
+.sdraft{position:fixed;top:10px;left:55%;transform:translateX(-50%);z-index:30;display:flex;gap:8px;align-items:center;font-size:12px;color:#cfd2e2}
+.sdraft>span:first-child{background:rgba(0,0,0,.45);padding:6px 10px;border-radius:4px}
+.sdraft .sdtag{font-size:11px;letter-spacing:.06em;color:#f3d77a;background:rgba(0,0,0,.55);border:1px solid rgba(201,166,74,.45);border-radius:3px;padding:3px 7px}
+.sdraft select{background:#0d1742;color:#f3d77a;border:1px solid rgba(201,166,74,.45);border-radius:3px;font-size:12px;padding:3px 6px;max-width:190px}
+.cready .sdraft>span:first-child{background:rgba(0,0,0,.3)}
+@media print{.sdraft{display:none}}
