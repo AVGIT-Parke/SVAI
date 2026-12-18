@@ -1051,3 +1051,7 @@ body.splashing .crumbs{display:none}
 .tbar .tbarfix button{margin-left:0}
 .tbar{font-size:14px;padding:6px 12px}.tbar select{width:165px}.tbar input{width:170px}.tbar .mini2{white-space:nowrap}
 .tbar ~ .tsteps .tsnote{display:none}
+/* draft: teacher screen list beside the page tag (12-18) */
+.pgtag.pgjump{display:flex;align-items:center;gap:8px;padding:2px 4px 2px 7px}
+.pgjump select{background:#0d1742;color:#f3d77a;border:1px solid rgba(201,166,74,.45);border-radius:3px;font-size:11.5px;padding:2px 4px;max-width:170px;cursor:pointer}
+@media print{.pgjump select{display:none}}
