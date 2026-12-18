@@ -926,3 +926,6 @@ body.splashing .crumbs{display:none}
 #prin-20 .later{margin:0 0 0 auto;display:inline-flex;font-family:Inter,system-ui,sans-serif;text-transform:none;letter-spacing:0;font-size:11.5px;padding:3px 10px}
 #prin-20 .box.steps h4{display:flex;align-items:center;gap:12px}
 #home .later{display:inline-flex;font-size:14px;opacity:.7}
+/* STUD-30 (12-17): teacher drop-down same height as the big inputs; "Not you?" line */
+.scard .f select{height:48px;font-size:17px}
+.scard .notyou{margin:-4px 0 12px 36px;font-size:13px;color:var(--soft)}
