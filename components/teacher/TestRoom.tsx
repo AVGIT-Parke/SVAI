@@ -9,7 +9,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import Arrow from '@/components/Arrow';
 import { StepStrip } from './TestSteps';
-import { getStep, setStep } from '@/lib/teachStep';
+import { getStep, setStep, addLog, clearLog } from '@/lib/teachStep';
 
 type St = 'away' | 'ready' | 'testing' | 'offline' | 'done' | 'absent';
 type Stu = { n: string; st: St; q: number; hand: boolean; alert: string; extra: number; fin: string };
@@ -29,11 +29,12 @@ export default function TestRoom() {
   const [phase, setPhase] = useState<'wait' | 'run' | 'end'>('wait');
   const [left, setLeft] = useState(3600);
   const [ask, setAsk] = useState<'' | 'start' | 'stop'>('');
-  const [sel, setSel] = useState<number | null>(null), [reason, setReason] = useState(REASONS[0]);
+  const [sel, setSel] = useState<number | null>(null), [reason, setReason] = useState(REASONS[0]), [note, setNote] = useState('');
+  const [barWho, setBarWho] = useState<number | null>(null);
   const [bar, setBar] = useState(''), [net, setNet] = useState(true);
   const tick = useRef(0);
 
-  useEffect(() => { if (getStep() >= 3) { setPhase('end'); setLeft(0); setKids(k => k.map(x => ({ ...x, st: 'done', fin: '10:30' }))); } else setStep(1); }, []);
+  useEffect(() => { if (getStep() >= 3) { setPhase('end'); setLeft(0); setKids(k => k.map(x => ({ ...x, st: 'done', fin: '10:30' }))); } else { setStep(1); clearLog(); } }, []);
   useEffect(() => { // fresh code each time the room opens (no 0/O or 1/I)
     const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; setCode(Array.from({ length: 6 }, () => A[Math.floor(Math.random() * A.length)]).join(''));
     const up = () => setNet(navigator.onLine); up(); addEventListener('online', up); addEventListener('offline', up);
@@ -56,7 +57,7 @@ export default function TestRoom() {
         let x = { ...s };
         if (x.st === 'testing' || x.st === 'offline') x.q = Math.min(120, Math.round(m * 2 * (0.9 + (i % 7) * 0.03)));
         if (m === 4 && i === 6 && x.st === 'away') x = { ...x, st: 'testing', q: 1 }; // late student joins, gets only the time left
-        if (m === 12 && i === 1) { x.alert = 'Left the test screen (' + at(12) + ')'; setBar('Priya S. left the test screen (' + at(12) + '). Go to her computer, then press Clear.'); }
+        if (m === 12 && i === 1) { x.alert = 'Left the test screen (' + at(12) + ')'; setBar('Priya S. left the test screen (' + at(12) + '). Go to her computer, then clear it here.'); setBarWho(1); }
         if (m === 20 && i === 27) x.st = 'offline';
         if (m === 31 && i === 27) x.st = 'testing';
         if (m === 26 && i === 33) x.hand = true;
@@ -72,13 +73,27 @@ export default function TestRoom() {
   const n = (st: St) => kids.filter(k => k.st === st).length;
   const arrived = kids.filter(k => k.st !== 'away' && k.st !== 'absent').length;
   const s = sel === null ? null : kids[sel];
+  const clearIt = (i: number) => { // clear an alert or help hand: logged with the reason and the teacher's note
+    const k = kids[i]; const now = at(tick.current);
+    addLog({ kind: k.alert ? 'alert' : 'help', who: k.n, time: k.alert ? (k.alert.match(/\((.*)\)/)?.[1] || now) : now, what: k.alert ? 'Left the test screen' : 'Pressed HELP', reason, note: note.trim(), cleared: now });
+    upd(i, { hand: false, alert: '' }); if (k.alert) { setBar(''); setBarWho(null); } setReason(REASONS[0]); setNote('');
+  };
   const upd = (i: number, p: Partial<Stu>) => setKids(k => k.map((x, j) => j === i ? { ...x, ...p } : x));
   const start = () => { setAsk(''); setPhase('run'); setStep(2); setKids(k => k.map(x => x.st === 'ready' ? { ...x, st: 'testing', q: 1 } : x)); };
   const stop = () => { setAsk(''); setPhase('end'); setStep(3); setLeft(0); setKids(k => k.map(x => x.st === 'testing' || x.st === 'offline' ? { ...x, st: 'done', fin: at(tick.current) } : x)); };
 
   return (
     <div className="troom">
-      {bar && <div className="tbar" role="alert"><b>Alert:</b> {bar}<button className="mini2" onClick={() => setBar('')}>OK</button></div>}
+      {bar && (
+        <div className="tbar" role="alert">
+          <span><b>Alert:</b> {bar}</span>
+          {barWho !== null && sel !== barWho && (<span className="tbarfix">
+            <select value={reason} onChange={e => setReason(e.target.value)} aria-label="Why?">{REASONS.map(r => <option key={r}>{r}</option>)}</select>
+            <input value={note} onChange={e => setNote(e.target.value)} placeholder="Your note (optional)" aria-label="Your note" />
+            <button className="mini2" onClick={() => clearIt(barWho)}>Clear alert</button>
+          </span>)}
+        </div>
+      )}
       <div className="thead">
         <div>
           <h2>Test <em>Room</em></h2>
@@ -109,7 +124,7 @@ export default function TestRoom() {
       <div className="tgridw">
         <div className="ttiles">
           {kids.map((k, i) => (
-            <button key={k.n} className={'ttile s-' + k.st + (k.alert ? ' s-alert' : '') + (sel === i ? ' sel' : '')} onClick={() => { setSel(sel === i ? null : i); setReason(REASONS[0]); }}>
+            <button key={k.n} className={'ttile s-' + k.st + (k.alert ? ' s-alert' : '') + (sel === i ? ' sel' : '')} onClick={() => { setSel(sel === i ? null : i); setReason(REASONS[0]); setNote(''); }}>
               <b>{k.n}</b>
               <small>{k.alert ? 'ALERT' : k.st === 'testing' || k.st === 'offline' ? 'Q ' + k.q + ' of 120' : k.st === 'done' ? (k.fin ? 'Done ' + k.fin : 'Done') : LABEL[k.st]}{k.extra ? ' · +' + k.extra + ' min' : ''}</small>
               {k.hand && <i className="hand" title="Pressed HELP">✋</i>}
@@ -121,8 +136,9 @@ export default function TestRoom() {
             <h4>{s.n}<button className="x" onClick={() => setSel(null)} aria-label="Close">&times;</button></h4>
             <p className="tst">{s.alert || LABEL[s.st]}{s.st === 'testing' ? ' · question ' + s.q : ''}</p>
             {(s.hand || s.alert) && (<>
-              <label className="f"><span>Why? (saved for SVAI)</span><select value={reason} onChange={e => setReason(e.target.value)}>{REASONS.map(r => <option key={r}>{r}</option>)}</select></label>
-              <button className="btn gold mini" onClick={() => { upd(sel!, { hand: false, alert: '' }); if (s.alert) setBar(''); }}>Clear {s.alert ? 'alert' : 'help hand'}</button>
+              <label className="f"><span>Why? (goes in your Session Report)</span><select value={reason} onChange={e => setReason(e.target.value)}>{REASONS.map(r => <option key={r}>{r}</option>)}</select></label>
+              <label className="f"><span>Your note (optional)</span><input value={note} onChange={e => setNote(e.target.value)} placeholder="What happened?" /></label>
+              <button className="btn gold mini" onClick={() => clearIt(sel!)}>Clear {s.alert ? 'alert' : 'help hand'}</button>
             </>)}
             {(s.st === 'away' || s.st === 'ready') && <button className="btn line mini" onClick={() => upd(sel!, { st: 'absent', hand: false })}>Mark absent</button>}
             {s.st === 'absent' && <button className="btn line mini" onClick={() => upd(sel!, { st: 'away' })}>Undo absent</button>}

@@ -1043,3 +1043,11 @@ body.splashing .crumbs{display:none}
 .t40chart .bars rect{fill:currentColor;fill-opacity:.35}
 .t40chart .me{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
 .t40chart text{fill:currentColor;fill-opacity:.8;font:7.5px system-ui,sans-serif}
+/* T42 alert bar: clear it right there with a reason and a note (12-18) */
+.tbar .tbarfix{margin-left:auto;display:flex;gap:6px;align-items:center}
+.tbar select,.tbar input{height:28px;border-radius:4px;border:0;padding:0 6px;font-size:13px;color:#0a1033;background:#fff}
+.tbar input{width:190px}
+.tbar .mini2{background:#fff;color:#8a2414;font-weight:700}
+.tbar .tbarfix button{margin-left:0}
+.tbar{font-size:14px;padding:6px 12px}.tbar select{width:165px}.tbar input{width:170px}.tbar .mini2{white-space:nowrap}
+.tbar ~ .tsteps .tsnote{display:none}

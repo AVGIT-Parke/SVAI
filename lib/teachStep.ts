@@ -9,3 +9,10 @@ export const STEPS = [
 ];
 export const getStep = (): number => { try { return Number(sessionStorage.getItem('teachStep') || 0); } catch { return 0; } };
 export const setStep = (s: number) => { try { sessionStorage.setItem('teachStep', String(s)); } catch {} ; dispatchEvent(new Event('teachstep')); };
+
+/* Room log (William 12-18): each alert or help hand the teacher clears, with the reason and their own note,
+   so they can review it in the Session Report before signing off. Draft: kept in sessionStorage. */
+export type LogItem = { kind: 'alert' | 'help'; who: string; time: string; what: string; reason: string; note: string; cleared: string };
+export const getLog = (): LogItem[] => { try { return JSON.parse(sessionStorage.getItem('teachLog') || '[]'); } catch { return []; } };
+export const addLog = (x: LogItem) => { try { sessionStorage.setItem('teachLog', JSON.stringify([...getLog(), x])); } catch {} };
+export const clearLog = () => { try { sessionStorage.removeItem('teachLog'); } catch {} };

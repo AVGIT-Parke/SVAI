@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import Arrow from '@/components/Arrow';
 import { StepStrip } from './TestSteps';
-import { getStep, setStep } from '@/lib/teachStep';
+import { getStep, setStep, getLog, type LogItem } from '@/lib/teachStep';
 
 type Row = { n: string; fin: string; note: string; wait?: boolean };
 const ROWS: Row[] = [
@@ -33,6 +33,12 @@ export default function SessionReport() {
   useEffect(() => { const t = setTimeout(() => setWaiting(0), 6000); return () => clearTimeout(t); }, []);
   useEffect(() => { const s = getStep(); if (s >= 5) setSigned('14 Jan, 10:41'); else if (s < 4) setStep(4); }, []);
   const [pop, setPop] = useState<'' | keyof typeof EVENTS>('');
+  const [log, setLog] = useState<LogItem[]>([]);
+  useEffect(() => setLog(getLog()), []);
+  // the teacher's own clears and notes from the Test Room replace the sample rows (draft)
+  const fromLog = (k: 'alert' | 'help') => log.filter(x => x.kind === k).map(x => [x.who, x.time, x.what, 'Cleared ' + x.cleared + ': ' + x.reason + (x.note ? '. Your note: "' + x.note + '"' : '')]);
+  const ev = (k: keyof typeof EVENTS) => ((k === 'alert' || k === 'help') && fromLog(k).length ? fromLog(k) : EVENTS[k].rows);
+  const noteOf = (n: string) => { const x = log.filter(l => l.who === n); return x.length ? x.map(l => (l.what === 'Left the test screen' ? 'Alert ' : 'Pressed HELP ') + l.time + '. Cleared: ' + l.reason + (l.note ? '. Your note: "' + l.note + '"' : '')).join(' · ') : ''; };
   const finished = ROWS.filter(r => r.fin).length, absent = ROWS.length - finished;
 
   return (
@@ -44,14 +50,14 @@ export default function SessionReport() {
         <div><b>{finished}</b><small>Finished</small></div>
         <button className="tsumb" onClick={() => setPop('absent')}><b>{absent}</b><small>Absent &middot; see who</small></button>
         <button className={'tsumb ' + (waiting ? 'warn' : 'ok')} onClick={() => setPop('sending')}><b>{waiting ? waiting : '✓'}</b><small>{waiting ? 'Answers still sending' : 'All answers sent'} &middot; see</small></button>
-        <button className="tsumb" onClick={() => setPop('alert')}><b>1</b><small>Alert &middot; see what happened</small></button>
-        <button className="tsumb" onClick={() => setPop('help')}><b>2</b><small>Help hands &middot; see what happened</small></button>
+        <button className="tsumb" onClick={() => setPop('alert')}><b>{ev('alert').length}</b><small>Alert &middot; see what happened</small></button>
+        <button className="tsumb" onClick={() => setPop('help')}><b>{ev('help').length}</b><small>Help hands &middot; see what happened</small></button>
       </div>
       {pop && (
         <div className="tpop" role="dialog" aria-label={EVENTS[pop].title}>
-          <div className="tpophead"><b>{EVENTS[pop].title}</b><button className="mini2" onClick={() => setPop('')}>Close</button></div>
+          <div className="tpophead"><b>{EVENTS[pop].title.replace(/\(\d+\)/, '(' + ev(pop).length + ')')}</b><button className="mini2" onClick={() => setPop('')}>Close</button></div>
           <table className="tbl"><thead><tr><th>Student</th><th>Time</th><th>What happened</th><th>How it was cleared</th></tr></thead>
-            <tbody>{EVENTS[pop].rows.filter(r => pop !== 'sending' || waiting).map(r => <tr key={r[0] + r[1]}><td>{r[0]}</td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td></tr>)}</tbody></table>
+            <tbody>{ev(pop).filter(r => pop !== 'sending' || waiting).map(r => <tr key={r[0] + r[1]}><td>{r[0]}</td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td></tr>)}</tbody></table>
           {pop === 'sending' && !waiting && <p className="tnote">All 39 computers have sent their answers.</p>}
           <p className="tnote">Everything here is part of the session log that goes to your principal and SVAI when you sign off.</p>
         </div>
@@ -64,7 +70,7 @@ export default function SessionReport() {
             <table className="tbl">
               <thead><tr><th>Student</th><th>Finished</th><th>Answers</th><th>What happened</th></tr></thead>
               <tbody>{ROWS.map(r => (
-                <tr key={r.n}><td>{r.n}</td><td>{r.fin || '—'}</td><td>{!r.fin ? '—' : r.wait && waiting ? <span className="st wait">Sending</span> : <span className="st ok">Sent ✓</span>}</td><td className="tn">{r.note}</td></tr>
+                <tr key={r.n}><td>{r.n}</td><td>{r.fin || '—'}</td><td>{!r.fin ? '—' : r.wait && waiting ? <span className="st wait">Sending</span> : <span className="st ok">Sent ✓</span>}</td><td className="tn">{noteOf(r.n) || r.note}</td></tr>
               ))}</tbody>
             </table>
           </div>
@@ -73,7 +79,7 @@ export default function SessionReport() {
           <h4>Anything SVAI should know?</h4>
           {!signed ? (<>
             <textarea value={notes} onChange={e => setNotes(e.target.value)} placeholder="Power cut, noise, a computer that was slow... (optional)" />
-            <p className="tnote">Signing off sends this report to your principal and SVAI. After that it can’t be changed; you can only add a dated note.</p>
+            <p className="tnote">Check your notes first: click Alert or Help hands above. Signing off sends this report to your principal and SVAI. After that it can’t be changed; you can only add a dated note.</p>
             <div className="trow"><button className="btn gold" onClick={() => { setSigned('14 Jan, 10:41'); setStep(5); }}>Sign off <Arrow /></button><button className="btn line mini" onClick={() => print()}>Print</button></div>
           </>) : (<>
             <p className="tdone2">Report sent. Thank you. <small>Signed off {signed}</small></p>
