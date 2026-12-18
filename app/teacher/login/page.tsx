@@ -1,6 +1,6 @@
 import Panel from '@/components/Panel';
 import TeacherLogin from '@/components/teacher/TeacherLogin';
-/* TEACH-40 Teacher Log In: 40a log in, 40b first-time sign-up with the principal's code, 40c signed up. */
+/* T40 Teacher Log In (email + password). First time: T40b Generate Your Password (/teacher/password). */
 export default function Page() {
   return (
     <Panel id="teach-40" inner="ccontact clogin sub">

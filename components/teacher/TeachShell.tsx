@@ -10,7 +10,7 @@ const ITEMS = [{ href: '/teacher', label: 'Today' }, { href: '/teacher/message',
 
 export default function TeachShell({ children }: { children: React.ReactNode }) {
   const path = usePathname() || '';
-  const bare = path === '/teacher/login';
+  const bare = path === '/teacher/login' || path === '/teacher/password';
   useEffect(() => { document.body.classList.toggle('oncontact', bare); return () => document.body.classList.remove('oncontact'); }, [bare]);
   if (bare) return (<><Link className="btn gold small tophome" href="/">Home</Link><TeachCrumbs /><main>{children}</main><div className="note anote">Draft for review &middot; sample data</div></>);
   return <AreaShell items={ITEMS} who="Mr. Ravi Kumar" where="Teacher · Delhi Public School, Bengaluru East"><TeachCrumbs />{children}</AreaShell>;

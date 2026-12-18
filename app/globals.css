@@ -998,5 +998,8 @@ body.splashing .crumbs{display:none}
 .tsign .trow{display:flex;gap:10px;align-items:center;margin-top:10px}
 .tdone2{font:400 22px Georgia,serif;color:#45c466;margin:4px 0 6px}.tdone2 small{display:block;font:13px system-ui,sans-serif;color:var(--soft)}
 @media print{.tbar,.tdemo,.tsign .trow,.tsign textarea{display:none!important}.trepl{max-height:none!important;overflow:visible!important}.ttile{color:#111!important;background:#fff!important;border:1px solid #999}}
-#teach-40 .clogos{margin-bottom:6px}#teach-40 .cbadge{width:13vh}#teach-40 .cbanner{width:40vh}#teach-40 h2{margin-bottom:10px}
-#teach-40 .fcard.login{padding:16px 26px}#teach-40 .fcard.small .f{margin-bottom:8px}#teach-40 .tlogin .lstudent{margin-top:10px;padding-top:10px}
+#teach-40b .clogos,#teach-40 .clogos{margin-bottom:6px}#teach-40 .cbadge,#teach-40b .cbadge{width:13vh}#teach-40 .cbanner,#teach-40b .cbanner{width:40vh}#teach-40 h2,#teach-40b h2{margin-bottom:10px}
+#teach-40 .fcard.login,#teach-40b .fcard.login{padding:16px 26px}#teach-40 .fcard.small .f,#teach-40b .fcard.small .f{margin-bottom:8px}#teach-40 .tlogin .lstudent{margin-top:10px;padding-top:10px}
+
+.tlogin .tmade{background:rgba(69,196,102,.15);border:1px solid #45c466;color:#bff0cc;border-radius:6px;padding:8px 12px;font-size:14px;margin:0 0 12px}
+.tlogin .tintro{font-size:14px;color:var(--soft);margin:0 0 12px}
