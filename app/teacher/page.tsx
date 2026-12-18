@@ -10,7 +10,7 @@ export default function TeacherDashboard() {
   return (
     <Panel id="teach-41" inner="area">
       <h2>Today&rsquo;s <em>tests</em></h2>
-      <p className="welcome">Thursday 14 January 2027. Each test is 3 steps. The room opens 30 minutes before the start time.</p>
+      <p className="welcome">Thursday 14 January 2027. Each test is 4 steps. The room opens 30 minutes before the start time.</p>
       <StepStrip />
       <div className="sessions">
         <FirstSession />
@@ -34,8 +34,15 @@ export default function TeacherDashboard() {
           <p>A 10-question quiz for your class, picked by chapter. Marked for you in seconds.</p>
         </ComingLater>
         <ComingLater title="My class's progress">
-          <svg className="t40spark" viewBox="0 0 200 44" aria-hidden="true"><polyline points="4,38 40,33 76,30 112,22 148,17 196,7" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-          <p>Quiz scores over the year, so you can see your class improve.</p>
+          <svg className="t40chart" viewBox="0 0 220 64" aria-label="Sample chart: quiz scores rising from September to February">
+            <g className="grid"><line x1="22" y1="6" x2="216" y2="6" /><line x1="22" y1="20" x2="216" y2="20" /><line x1="22" y1="34" x2="216" y2="34" /><line x1="22" y1="48" x2="216" y2="48" /></g>
+            <text x="2" y="9">100</text><text x="8" y="51">0</text>
+            <g className="bars">{[18, 22, 27, 30, 35, 39].map((h, i) => <rect key={i} x={30 + i * 31} y={48 - h} width="16" height={h} rx="1.5" />)}</g>
+            <polyline className="me" points="38,36 69,33 100,26 131,24 162,17 193,10" />
+            <line className="axis" x1="22" y1="48" x2="216" y2="48" />
+            {['Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb'].map((m, i) => <text key={m} x={30 + i * 31} y="61">{m}</text>)}
+          </svg>
+          <p>Quiz scores over the year, showing class and individual improvement.</p>
         </ComingLater>
       </div>
       <p className="helpline">Test-day help line: <b>+91 80 0000 0000</b> &middot; or <Link href="/teacher/message" style={{ color: 'var(--gold2)' }}>message SVAI</Link></p>

@@ -1,5 +1,5 @@
 'use client';
-/* The 3 test-day steps, shown two ways (William 12-18, "they need to know this is a three-step process"):
+/* The 4 test-day steps (step 4 Session report added 12-18), shown two ways (William 12-18, "they need to know this is a three-step process"):
    side = always in the teacher sidebar (steps not reachable yet are grey); strip = across the top of T41, T42, T43. */
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -11,18 +11,18 @@ export function useStep() {
   useEffect(() => { const up = () => set(getStep()); up(); addEventListener('teachstep', up); return () => removeEventListener('teachstep', up); }, []);
   return s;
 }
-// which step is "now": open room = 1, running = 2, over or signed = 3
-const nowOf = (s: number) => (s <= 1 ? 1 : s === 2 ? 2 : 3);
-const doneOf = (n: number, s: number) => (n === 1 ? s >= 2 : n === 2 ? s >= 3 : s >= 4);
-const hrefOf = (n: number, s: number) => (n === 1 ? '/teacher/room' : n === 2 ? (s === 2 ? '/teacher/room' : '') : s >= 3 ? '/teacher/report' : '');
-const LOCK = ['', 'Opens 9:00, 30 min before the test', 'After you press Start clock', 'After the test ends'];
+// which step is "now": open room = 1, running = 2, over = 3, report = 4
+const nowOf = (s: number) => (s <= 1 ? 1 : Math.min(s, 4));
+const doneOf = (n: number, s: number) => s > n;
+const hrefOf = (n: number, s: number) => (n === 1 ? (s <= 3 ? '/teacher/room' : '') : n === 2 ? (s === 2 ? '/teacher/room' : '') : n === 3 ? (s === 3 ? '/teacher/room' : '') : s >= 4 ? '/teacher/report' : '');
+const LOCK = ['', 'Opens 9:00, 30 minutes before the test', 'After you press Start clock', 'When the test ends', 'After you close the room'];
 
 export function SideSteps() {
   const s = useStep(); const path = usePathname() || '';
   const onPage = path === '/teacher/room' || path === '/teacher/report';
   return (
     <div className="tsteps sidebox">
-      <div className="tshead">Today&rsquo;s test <small>9:30 &middot; Lab 1 &middot; 3 steps</small></div>
+      <div className="tshead">Today&rsquo;s test <small>9:30 &middot; Lab 1 &middot; 4 steps</small></div>
       {STEPS.map(st => {
         const done = doneOf(st.n, s), now = onPage && nowOf(s) === st.n && !done, href = hrefOf(st.n, s);
         const cls = 'tstep' + (done ? ' t-done' : '') + (now ? ' t-now' : '') + (!href && !done ? ' t-locked' : '');
@@ -34,7 +34,7 @@ export function SideSteps() {
 }
 
 export function StepStrip({ at, note, compact }: { at?: number; note?: React.ReactNode; compact?: boolean }) {
-  const s = useStep(); const a = at ?? (s >= 4 ? 0 : nowOf(s));
+  const s = useStep(); const a = at ?? (s >= 5 ? 0 : nowOf(s));
   return (
     <div className={'tsteps strip' + (compact ? ' compact' : '')}>
       {STEPS.map((st, i) => {

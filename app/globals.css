@@ -1028,3 +1028,18 @@ body.splashing .crumbs{display:none}
 .tlive{color:#8fd19e}
 @media print{.tsteps{display:none}}
 .tsteps.strip.compact .tstep small{display:none}.tsteps.strip.compact .tstep{padding:4px 10px}.tsteps.strip.compact{margin-bottom:8px}
+/* T43 summary boxes open the test-room log behind each number (12-18) */
+.tsum .tsumb{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;background:rgba(10,18,56,.6);border-radius:8px;box-shadow:inset 0 0 0 1px rgba(212,175,55,.25);padding:6px 14px}
+.tsum .tsumb:hover{box-shadow:inset 0 0 0 1px var(--gold)}
+.tsum .tsumb small{text-decoration:underline dotted;text-underline-offset:3px}
+.trep{position:relative}
+.tpop{position:absolute;z-index:20;left:0;right:0;top:150px;background:#0b1440;border:1px solid var(--gold);border-radius:8px;padding:14px 18px;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.tpophead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.tpophead b{font:600 17px var(--mf),serif;color:var(--gold2)}
+.tpop .tnote{margin:8px 0 0}
+/* T41 Coming later "My class's progress": a real little chart (bars = class, line = one student), greyed by .later (12-18) */
+.t40chart{display:block;width:100%;height:58px;margin:0 0 4px;color:#b9bfd6}
+.t40chart .grid line{stroke:currentColor;stroke-opacity:.18;stroke-width:.6}
+.t40chart .axis{stroke:currentColor;stroke-opacity:.6;stroke-width:1}
+.t40chart .bars rect{fill:currentColor;fill-opacity:.35}
+.t40chart .me{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.t40chart text{fill:currentColor;fill-opacity:.8;font:7.5px system-ui,sans-serif}

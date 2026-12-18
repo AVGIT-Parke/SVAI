@@ -89,10 +89,10 @@ export default function TestRoom() {
         <div className="tbtns">
           {phase === 'wait' && <button className="btn green" onClick={() => setAsk('start')} disabled={!n('ready')}>Step 2: Start clock</button>}
           {phase === 'run' && <button className="btn line red" onClick={() => setAsk('stop')}>Stop clock</button>}
-          {phase === 'end' && <Link className="btn gold" href="/teacher/report">Step 3: Close room <Arrow /></Link>}
+          {phase === 'end' && <Link className="btn gold" href="/teacher/report" onClick={() => { if (getStep() < 4) setStep(4); }}>Step 3: Close room <Arrow /></Link>}
         </div>
       </div>
-      <StepStrip at={phase === 'wait' ? 1 : phase === 'run' ? 2 : 3} note={phase === 'wait' ? 'When every name is checked and the code is on the board, press Step 2: Start clock.' : phase === 'run' ? 'The clock stops by itself at 60:00. Click a tile to help a student.' : 'Test over. Press Step 3: Close room to check and sign off the report.'} />
+      <StepStrip at={phase === 'wait' ? 1 : phase === 'run' ? 2 : 3} note={phase === 'wait' ? 'When every name is checked and the code is on the board, press Step 2: Start clock.' : phase === 'run' ? 'The clock stops by itself at 60:00. Click a tile to help a student.' : 'Test over. Press Step 3: Close room. Then Step 4: check and sign off the Session Report.'} />
       {ask && (
         <div className="task">
           {ask === 'start' ? <span>Start the test for <b>{n('ready')} Ready students</b>? Everyone begins together. {arrived < 40 && <>Students who come late can still join, but get only the time left.</>}</span>

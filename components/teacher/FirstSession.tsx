@@ -8,8 +8,8 @@ import { useStep } from './TestSteps';
 export default function FirstSession() {
   const s = useStep();
   const btn = s === 0 ? <Link className="btn green" href="/teacher/room">Step 1: Open room <Arrow /></Link>
-    : s <= 2 ? <Link className="btn green" href="/teacher/room">Back to the room <Arrow /></Link>
-    : s === 3 ? <Link className="btn gold" href="/teacher/report">Step 3: Sign off report <Arrow /></Link>
+    : s <= 3 ? <Link className="btn green" href="/teacher/room">Back to the room <Arrow /></Link>
+    : s === 4 ? <Link className="btn gold" href="/teacher/report">Step 4: Sign off report <Arrow /></Link>
     : <span className="tdonecard">Signed off &#10003; <Link href="/teacher/report">View report</Link></span>;
   return (
     <div className="scard2">

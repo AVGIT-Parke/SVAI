@@ -20,24 +20,42 @@ const ROWS: Row[] = [
     'Rudra H.', 'Laksh P.', 'Zara M.', 'Om K.', 'Nisha R.', 'Parth N.', 'Gauri G.'].map((n, i) => ({ n, fin: '10:' + String(12 + (i * 7) % 18), note: '' })),
 ];
 
+/* Click a summary box to see what happened (William 12-18): the test-room log behind each number */
+const EVENTS = {
+  alert: { title: 'Alerts (1)', rows: [['Priya S.', '9:42', 'Left the test screen. The alert showed on your Test Room.', 'Cleared 9:43: Helped, all fine']] },
+  help: { title: 'Help hands (2)', rows: [['Kavya L.', '9:24 (before the start)', 'Pressed HELP', 'Cleared 9:25: Student asked a question'], ['Avni S.', '9:56', 'Pressed HELP: computer problem', 'Cleared 9:58: Computer problem, fixed. Added 5 minutes']] },
+  absent: { title: 'Absent (1)', rows: [['Saanvi R.', '9:30', 'Did not arrive', 'Marked absent 9:35. Gets a retest date']] },
+  sending: { title: 'Answers still sending', rows: [['Avni S.', '10:35', 'Finished, answers still sending', 'Leave the computer on: it keeps sending for up to 24 hours']] },
+};
+
 export default function SessionReport() {
   const [waiting, setWaiting] = useState(1), [notes, setNotes] = useState(''), [signed, setSigned] = useState(''), [more, setMore] = useState('');
   useEffect(() => { const t = setTimeout(() => setWaiting(0), 6000); return () => clearTimeout(t); }, []);
-  useEffect(() => { const s = getStep(); if (s >= 4) setSigned('14 Jan, 10:41'); else if (s < 3) setStep(3); }, []);
+  useEffect(() => { const s = getStep(); if (s >= 5) setSigned('14 Jan, 10:41'); else if (s < 4) setStep(4); }, []);
+  const [pop, setPop] = useState<'' | keyof typeof EVENTS>('');
   const finished = ROWS.filter(r => r.fin).length, absent = ROWS.length - finished;
 
   return (
     <div className="trep">
       <h2>Session <em>Report</em></h2>
       <p className="tmeta"><b>Thursday 14 January 2027</b> &middot; 9:30 to 10:30 &middot; Computer Lab 1 &middot; Class 9 &middot; AI, CBSE 417 &middot; Teacher: Mr. Ravi Kumar</p>
-      <StepStrip at={3} compact />
+      <StepStrip at={4} compact />
       <div className="tsum">
         <div><b>{finished}</b><small>Finished</small></div>
-        <div><b>{absent}</b><small>Absent</small></div>
-        <div className={waiting ? 'warn' : 'ok'}><b>{waiting ? waiting : '✓'}</b><small>{waiting ? 'Answers still sending' : 'All answers sent'}</small></div>
-        <div><b>1</b><small>Alert</small></div>
-        <div><b>2</b><small>Help hands</small></div>
+        <button className="tsumb" onClick={() => setPop('absent')}><b>{absent}</b><small>Absent &middot; see who</small></button>
+        <button className={'tsumb ' + (waiting ? 'warn' : 'ok')} onClick={() => setPop('sending')}><b>{waiting ? waiting : '✓'}</b><small>{waiting ? 'Answers still sending' : 'All answers sent'} &middot; see</small></button>
+        <button className="tsumb" onClick={() => setPop('alert')}><b>1</b><small>Alert &middot; see what happened</small></button>
+        <button className="tsumb" onClick={() => setPop('help')}><b>2</b><small>Help hands &middot; see what happened</small></button>
       </div>
+      {pop && (
+        <div className="tpop" role="dialog" aria-label={EVENTS[pop].title}>
+          <div className="tpophead"><b>{EVENTS[pop].title}</b><button className="mini2" onClick={() => setPop('')}>Close</button></div>
+          <table className="tbl"><thead><tr><th>Student</th><th>Time</th><th>What happened</th><th>How it was cleared</th></tr></thead>
+            <tbody>{EVENTS[pop].rows.filter(r => pop !== 'sending' || waiting).map(r => <tr key={r[0] + r[1]}><td>{r[0]}</td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td></tr>)}</tbody></table>
+          {pop === 'sending' && !waiting && <p className="tnote">All 39 computers have sent their answers.</p>}
+          <p className="tnote">Everything here is part of the session log that goes to your principal and SVAI when you sign off.</p>
+        </div>
+      )}
       {waiting > 0 && <p className="twait">1 computer has not sent its answers yet (Avni S.). Leave it switched on: it keeps sending for up to 24 hours. You can still sign off.</p>}
       <div className="cols2 trepcols">
         <div className="box">
@@ -56,7 +74,7 @@ export default function SessionReport() {
           {!signed ? (<>
             <textarea value={notes} onChange={e => setNotes(e.target.value)} placeholder="Power cut, noise, a computer that was slow... (optional)" />
             <p className="tnote">Signing off sends this report to your principal and SVAI. After that it can’t be changed; you can only add a dated note.</p>
-            <div className="trow"><button className="btn gold" onClick={() => { setSigned('14 Jan, 10:41'); setStep(4); }}>Sign off <Arrow /></button><button className="btn line mini" onClick={() => print()}>Print</button></div>
+            <div className="trow"><button className="btn gold" onClick={() => { setSigned('14 Jan, 10:41'); setStep(5); }}>Sign off <Arrow /></button><button className="btn line mini" onClick={() => print()}>Print</button></div>
           </>) : (<>
             <p className="tdone2">Report sent. Thank you. <small>Signed off {signed}</small></p>
             {notes && <p className="tnote">Your note: “{notes}”</p>}
