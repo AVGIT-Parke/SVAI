@@ -1199,3 +1199,4 @@ body.stud .tan.on{background:#2f56b8;box-shadow:inset 0 0 0 2px var(--gold2)}
 .qbar.saf b{background:var(--saf)}.qbar.red b{background:#ff6b5a}
 .sclockbox .sclock{font-size:28px}.sclockbox .sclock small{margin-bottom:1px}
 .stud-main:has(.tcard){gap:10px}.tcard .tq{margin-bottom:12px}.tcard .tans{gap:8px}.tcard .tfoot{margin-top:12px}
+.tprog{height:16px}.tprog span{line-height:16px;font-size:12px}.sclockbox{margin-top:4px}
