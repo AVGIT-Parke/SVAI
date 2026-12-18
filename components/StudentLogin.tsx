@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Arrow from './Arrow';
 import { useRouter } from 'next/navigation';
-import { StudTop } from './student/StudFrame';
+import { StudTop, Draft, screenParam } from './student/StudFrame';
 import { clearRun } from '@/lib/studSample';
 
 type Step = 'A' | 'B' | 'C' | 'go';
@@ -16,6 +16,8 @@ export default function StudentLogin() {
   const [msg, setMsg] = useState(''), [help, setHelp] = useState(false), [online, setOnline] = useState(true);
   const code = useRef<HTMLInputElement>(null);
   const router = useRouter();
+  // review file: open a sub-screen directly (?s=b getting ready, ?s=c test code)
+  useEffect(() => { const k = screenParam(); if (k === 'b') setStep('B'); if (k === 'c') { setPct(100); setTeacher(true); } }, []);
 
   useEffect(() => { document.body.classList.add('stud'); return () => document.body.classList.remove('stud'); }, []);
   useEffect(() => {
@@ -37,13 +39,14 @@ export default function StudentLogin() {
   };
   const begin = (e: React.FormEvent) => {
     e.preventDefault(); const v = (code.current?.value || '').trim();
-    if (!/^[A-Za-z]{6}$/.test(v)) return setMsg('That code is not right. Check the board.');
+    if (!/^[A-Za-z0-9]{6}$/.test(v)) return setMsg('That code is not right. Check the board.');
     setMsg(''); clearRun(); router.push('/student-test');
   };
 
   return (
     <>
       <StudTop />
+      <Draft tag={'STUD-30' + step.toLowerCase()} />
 
       <div className="stud-main">
         <div className="fcard scard">
@@ -73,8 +76,8 @@ export default function StudentLogin() {
           {step === 'C' && (
             <form onSubmit={begin} noValidate>
               <p className="hello"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></i>Hello, Ananya</p>
-              <p className="sub">Your teacher has opened the room. Type the test code from the board.</p>
-              <label className="f codebox"><span>Test code</span><input ref={code} maxLength={6} autoComplete="off" placeholder="______" /></label>
+              <p className="sub">Your teacher has opened the room. Type the 6-character test code your teacher gives you (letters and numbers).</p>
+              <label className="f codebox"><span>Test code</span><input ref={code} maxLength={6} autoComplete="off" placeholder="K7M4PX" /></label>
               <p className="smsg" role="alert">{msg}</p>
               <button className="btn green" type="submit" style={{ marginTop: 8 }}>Begin test <Arrow /></button>
             </form>
@@ -86,7 +89,7 @@ export default function StudentLogin() {
         <span className={'dot' + (online ? '' : ' off')}><i />{online ? 'Online' : 'No internet, but your test is safe on this computer.'}</span>
         <button className={'helpbtn' + (help ? ' on' : '')} onClick={() => setHelp(true)}>{help ? 'Your teacher is coming' : 'Help'}</button>
       </footer>
-      <div className="demo">Sales demo: any school code, teacher and badge work. Test code: any 6 letters.</div>
+      <div className="demo">Sales demo: any school code, teacher and badge work. Test code: any 6 letters or numbers. Step B moves on by itself after a few seconds.</div>
     </>
   );
 }

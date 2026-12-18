@@ -4,11 +4,11 @@
    LOCKED once the student moves on (so no Back, no Flag, no question map; spec v1 had those before this decision).
    Answers are saved on the computer the moment they are chosen and sent to SVAI in the background (offline-safe).
    Clock turns saffron at 10 minutes left and red at 2 minutes. Leaving full screen blanks the test and tells the teacher.
-   The teacher can stop the clock for everyone (TEACH-41). Sales demo: sample questions, demo buttons at the bottom. */
+   The teacher can stop the clock for everyone (TEACH-42). Sales demo: sample questions, demo buttons at the bottom. */
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { STUD, question, loadRun, saveRun, Run } from '@/lib/studSample';
-import { StudTop, StudBase, useOnline, useStudBody } from './StudFrame';
+import { StudTop, StudBase, useOnline, useStudBody, Draft, screenParam } from './StudFrame';
 import Arrow from '../Arrow';
 
 const L = ['A', 'B', 'C', 'D'];
@@ -30,6 +30,9 @@ export default function StudentTest() {
   useEffect(() => {
     let r = loadRun();
     if (!r || r.stopped) { r = { answers: Array(STUD.total).fill(null), endsAt: Date.now() + STUD.minutes * 60000 }; saveRun(r); }
+    const k = screenParam();
+    if (k === 'b') { r = { ...r, endsAt: Date.now() + 600400 }; saveRun(r); }
+    if (k === 'c') setAway(true);
     setRun(r);
   }, []);
   const n = run ? Math.min(run.answers.findIndex(a => a === null) + 1 || STUD.total + 1, STUD.total + 1) : 1;
@@ -72,7 +75,7 @@ export default function StudentTest() {
     if (n >= STUD.total) { end.current = false; saveRun({ ...r, stopped: 'finish' }); router.push('/student-finished'); }
   };
   // demo shortcuts
-  const jump = (secs: number) => { if (!run) return; const r = { ...run, endsAt: Date.now() + secs * 1000 }; saveRun(r); setRun(r); };
+  const jump = (secs: number) => { if (!run) return; const r = { ...run, endsAt: Date.now() + secs * 1000 + 400 }; saveRun(r); setRun(r); };
   const nearEnd = () => { if (!run) return; const answers = run.answers.map((a, i) => (i < STUD.total - 3 ? (a ?? i % 4) : a)); const r = { ...run, answers }; saveRun(r); setRun(r); setPick(null); };
 
   const q = question(Math.min(n, STUD.total));
@@ -84,6 +87,7 @@ export default function StudentTest() {
       <StudTop middle={<>{STUD.first} &middot; Computer {STUD.computer}</>}
         right={<div className={'sclock ' + clk} aria-live="off"><small>Time left</small>{fmt(left)}</div>} />
 
+      <Draft tag={away ? 'STUD-31c' : left <= 600 ? 'STUD-31b' : 'STUD-31a'} />
       <div className="stud-main">
         <div className="tcard" key={anim}>
           <div className="tqhead"><span>Question {Math.min(n, STUD.total)} of {STUD.total}</span><span className="tpace">About 30 seconds each</span></div>
@@ -110,7 +114,7 @@ export default function StudentTest() {
       )}
 
       <StudBase online={online} offText="No internet. Keep going, your answers are safe." left={saved && <span className="tsaved">Last saved {saved}</span>} />
-      <div className="demo">Sales demo: <button onClick={() => jump(605)}>10 minutes left</button><button onClick={() => jump(125)}>2 minutes left</button><button onClick={nearEnd}>Skip to question 118</button><button onClick={() => finish('teacher')}>Teacher stops the clock</button></div>
+      <div className="demo">Sales demo: <button onClick={() => jump(600)}>10 minutes left</button><button onClick={() => jump(120)}>2 minutes left</button><button onClick={nearEnd}>Skip to question 118</button><button onClick={() => finish('teacher')}>Teacher stops the clock</button></div>
     </>
   );
 }

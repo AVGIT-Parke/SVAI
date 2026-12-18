@@ -6,24 +6,28 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { STUD, loadRun, clearRun } from '@/lib/studSample';
-import { StudTop, StudBase, useOnline, useStudBody } from './StudFrame';
+import { StudTop, StudBase, useOnline, useStudBody, Draft, screenParam } from './StudFrame';
 import Arrow from '../Arrow';
 
 const WHY = { finish: '', time: 'Time is up. Your answers are saved.', teacher: 'Your teacher has stopped the test. Your answers are saved.' } as const;
 
 export default function TestFinished() {
   useStudBody();
-  const online = useOnline();
+  const real = useOnline();
   const [sent, setSent] = useState(false);
+  const [mode, setMode] = useState('');  // review file: ?s=a hold on sending, ?s=b sent, ?s=c no internet
+  const online = real && mode !== 'c';
   const [answered, setAnswered] = useState(STUD.total), [why, setWhy] = useState<keyof typeof WHY>('finish');
   useEffect(() => {
+    const k = screenParam(); setMode(k); if (k === 'b') setSent(true);
     const r = loadRun(); if (r) { setAnswered(r.answers.filter(a => a !== null).length); setWhy(r.stopped || 'finish'); }
   }, []);
-  useEffect(() => { if (!online) return; const t = setTimeout(() => setSent(true), 3200); return () => clearTimeout(t); }, [online]);
+  useEffect(() => { if (!online || mode === 'a' || mode === 'b') return; const t = setTimeout(() => setSent(true), 3200); return () => clearTimeout(t); }, [online, mode]);
 
   return (
     <>
       <StudTop />
+      <Draft tag={sent ? 'STUD-32b' : online ? 'STUD-32a' : 'STUD-32c'} />
       <div className="stud-main">
         <div className="fcard fincard">
           {WHY[why] && <p className="finwhy">{WHY[why]}</p>}

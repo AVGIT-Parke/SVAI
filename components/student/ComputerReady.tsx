@@ -5,18 +5,20 @@
    on check-in day and on test day before a student logs in. The teacher spots the one that is not green, and students can call
    out "computer 6, 7, 8" as a roll call. A computer with a problem shows red with the reason. Draft: sample data. */
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { STUD } from '@/lib/studSample';
-import { useOnline, useStudBody } from './StudFrame';
+import { useOnline, useStudBody, Draft, screenParam } from './StudFrame';
 import Arrow from '../Arrow';
 
 export default function ComputerReady() {
   useStudBody('stud-green');
   const online = useOnline();
   const [bad, setBad] = useState(false);
+  useEffect(() => { if (screenParam() === 'b') setBad(true); }, []);
   const ok = online && !bad;
   return (
     <div className={'cready ' + (ok ? 'ok' : 'bad')}>
+      <Draft tag={ok ? 'STUD-33a' : 'STUD-33b'} />
       <img className="crlogo" src="/img/banner.webp" alt="Silicon Valley AI" />
       <p className="crlab">{STUD.school} &middot; {STUD.lab}</p>
       <p className="crword">Computer</p>
