@@ -7,7 +7,8 @@ import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 import AreaShell from '@/components/AreaShell';
 import TeachCrumbs from '@/components/TeachCrumbs';
-const ITEMS = [{ href: '/teacher', label: 'Dashboard' }, { href: '/teacher/message', label: 'Message SVAI' }];
+/* Sidebar order (William 12-18): Set up computers (done long before test day), Today's tests, then the 4 test-day steps, then Message SVAI */
+const ITEMS = [{ href: '/teacher/stations', label: 'Set up computers' }, { href: '/teacher', label: 'Today\u2019s tests' }];
 
 export default function TeachShell({ children }: { children: React.ReactNode }) {
   const path = usePathname() || '';

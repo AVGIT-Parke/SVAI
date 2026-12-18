@@ -20,7 +20,7 @@ export const TEACH_SCREENS: [string, string, string][] = [
 ];
 export default function TeachCrumbs() {
   const path = usePathname() || ''; const router = useRouter();
-  const trail = NAME[path] ? [{ label: 'Teacher dashboard', href: '/teacher' }, { label: NAME[path] }] : [];
+  const trail = NAME[path] ? [{ label: 'Today\u2019s tests', href: '/teacher' }, { label: NAME[path] }] : [];
   const go = (h: string) => { if (document.getElementById('root')?.dataset.onefile) location.hash = h; else router.push(h); };
   return <><Crumbs items={trail} />{NUM[path] && (
     <span className="pgtag pgjump" title="Page number (draft only)">{NUM[path]}

@@ -29,6 +29,7 @@ export function SideSteps() {
         const body = <><i>{done ? '✓' : st.n}</i><span>{st.name}<small>{href || done ? st.sub : LOCK[st.n]}</small></span></>;
         return href ? <Link key={st.n} href={href} className={cls}>{body}</Link> : <div key={st.n} className={cls}>{body}</div>;
       })}
+      <nav className="navafter" aria-label="More"><Link href="/teacher/message" className={path === '/teacher/message' ? 'on' : undefined}>Message SVAI</Link></nav>
     </div>
   );
 }
