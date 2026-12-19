@@ -1,8 +1,9 @@
 'use client';
 /* PRIN-26 Computers checked in v1 (12-11, 7C T27). Step 6 of the principal setup.
    One picture per computer lab (labs and computer counts come from Step 1, PRIN-21). Each numbered square is one test computer.
-   v2 (T28): no seat numbers on desks. Each computer numbers itself in the order it checks in (Computer 1, 2, 3...)
-   and the site remembers that machine. A checked-in computer shows a full green screen with its number, so the
+   v2 (T28) / 7F (William 12-18): the TEACHER gives each computer its number once (TEACH-45 Set up computers),
+   matching a numbered sticker on the machine; the site remembers that machine. The principal SEES the numbers only
+   (no adding or removing here: the teacher owns the lab's numbers). A checked-in computer shows a full green screen with its number, so the
    teacher spots the one that isn't green. Each lab also has the teacher's computer (normal browser, Test Room page).
    Nothing is typed by the principal.
    Draft: sample data. */
@@ -35,7 +36,7 @@ export default function ComputerCheckin() {
   return (
     <div className="tplan comp">
       <h2>Computers <em>checked in</em></h2>
-      <p className="welcome">Step 6. Your teachers set up each test computer. Each square turns green when it&rsquo;s ready for test day.</p>
+      <p className="welcome">Step 6. Your teachers give each test computer its number. You see them here; each square turns green when it&rsquo;s ready for test day.</p>
       <div className="complabs">
         {labs.map(l => {
           const r = l.seats.filter(s => s === 'ok').length;
@@ -46,7 +47,7 @@ export default function ComputerCheckin() {
               <div className="front">Student test computers</div>
               <div className="seats">
                 {l.seats.map((s, i) => (
-                  <span key={i} className={'seat ' + s} title={'Computer ' + (i + 1) + ': ' + (s === 'ok' ? 'Ready' : s === 'bad' ? (PROBLEM[l.name + '-' + (i + 1)] || 'Problem') : 'Not checked in yet')}>{i + 1}</span>
+                  <span key={i} className={'seat ' + s} title={'Computer ' + (i + 1) + ': ' + (s === 'ok' ? 'Ready' : s === 'bad' ? (PROBLEM[l.name + '-' + (i + 1)] || 'Problem') : 'Not set up yet')}>{i + 1}</span>
                 ))}
               </div>
             </div>
@@ -57,17 +58,17 @@ export default function ComputerCheckin() {
         <div className="box">
           <h4>How a computer checks in</h4>
           <ol>
-            <li><b>Open Safe Exam Browser</b> on each student computer and log in with the school setup code.</li>
-            <li><b>A practice log in runs.</b> The computer numbers itself and turns green here and on its own screen.</li>
+            <li><b>A teacher opens Safe Exam Browser</b> on each student computer and types the lab setup code from their Set up computers page.</li>
+            <li><b>The teacher taps the number on the computer&rsquo;s sticker.</b> The computer shows its number, and its square turns green here.</li>
             <li><b>Teacher&rsquo;s computer:</b> just open the Test Room page in a normal browser.</li>
           </ol>
-          <p className="tshint">Finish by 6 January. This page fills in by itself.</p>
+          <p className="tshint">Finish by 6 January. This page fills in by itself. Adding or removing a computer is done by the teacher.</p>
         </div>
         <div className="box">
           <h4>Needs attention <span className={'paybadge ' + (probs.length + tLeft ? 'bad' : 'ok')}>{probs.length + tLeft ? probs.length + tLeft + ' computers' : 'None'}</span></h4>
           {probs.length || tLeft ? <ul className="probs">{labs.filter(l => !l.teach).map(l => <li key={l.name + 't'}><b>{l.name}, teacher&rsquo;s computer:</b> not checked in yet</li>)}{probs.map(p => <li key={p.lab + p.n}><b>{p.lab}, computer {p.n}:</b> {PROBLEM[p.lab + '-' + p.n]}</li>)}</ul>
             : <p className="tshint">No problems.</p>}
-          <p className="legend"><span className="seat ok">&nbsp;</span> Ready <span className="seat bad">&nbsp;</span> Problem <span className="seat wait">&nbsp;</span> Not checked in yet</p>
+          <p className="legend"><span className="seat ok">&nbsp;</span> Ready <span className="seat bad">&nbsp;</span> Problem <span className="seat wait">&nbsp;</span> Not set up yet</p>
         </div>
       </div>
       <div className="sgfoot">
